@@ -107,7 +107,7 @@
   .pop{animation:pop .5s}
   @keyframes pop{50%{transform:scale(1.12)}}
 
-  /* 昨天的漢堡 */
+  /* 回到課文漢堡 */
   .yest{display:grid;grid-template-columns:1.2fr 1fr;gap:28px;align-items:center}
   .burger{display:flex;flex-direction:column;gap:6px}
   .say{font-family:var(--title);font-size:30px;line-height:1.6}
@@ -217,9 +217,9 @@
 <body class="notts">
 <header>
   <h1 data-go="home">🍔 漢堡偵探社</h1>
-  <div class="grp"><span class="gl">第1節</span><button class="nb" data-go="l1">課文漢堡出餐</button></div>
-  <div class="grp"><span class="gl">第2節</span>
-    <button class="nb" data-go="yest">昨天的漢堡</button>
+  <div class="grp"><span class="gl">準備活動</span><button class="nb" data-go="l1">課文漢堡出餐</button></div>
+  <div class="grp"><span class="gl">綜合活動</span>
+    <button class="nb" data-go="yest">回到課文漢堡</button>
     <button class="nb" data-go="cmp">比一比</button>
     <button class="nb" data-go="l2">植物漢堡出餐</button>
     <button class="nb" data-go="chant">口訣變身秀</button>
@@ -322,8 +322,8 @@ function go(k){ stopAll(); curPage=k; nav(k); ({door, setup, home, l1, yest, cmp
 /* ================= 課文內容 ================= */
 const TOP = '在挫折中勇往直前，才能磨練出堅強的意志。';
 const TOP_A = '只有在每一次的挫折中勇往直前，接受困境的考驗，才能磨練出堅強的意志。';
-const BOT = '以正向的心態面對逆境，化危機為轉機。';
-const BOT_A = '以正向的心態面對逆境，從中發現自己的不足，並尋求解決問題的方法。';
+const BOT = '正向面對逆境，調整自己，進而成長壯大。';
+const BOT_A = BOT;
 const PL3 = [
   {n:'仙人掌', i:'🌵', c:'綠色', hard:'高溫又缺水',
    howB:'🌵 發展出肥厚的莖存放水分，葉片變成針刺狀', howA:'發展出肥厚的莖存放水分，葉片也演化為針刺狀來降低水分蒸發',
@@ -480,8 +480,8 @@ function home(){
         <div class="row" style="justify-content:center;margin-top:8px"><button class="btn ghost" id="decoBtn">🛠️ 布置店面</button></div></div>
       <div class="doors">
         <div class="team">今天上班的偵探：${S.players.map((p,i)=>`<span style="--pc:${PCOL[i%6]}">${esc(p.name)}</span>`).join('')}</div>
-        <button class="door" data-k="l1"><div class="e">🍔</div><div class="k">第1節</div><div class="t">課文漢堡出餐</div><div class="d">四段課文，誰是麵包、誰是料？把整篇文章疊成一個漢堡。</div></button>
-        <button class="door" data-k="yest"><div class="e">🔍</div><div class="k">第2節</div><div class="t">植物偵探結案報告</div><div class="d">打開昨天漢堡的「植物」那一層，找出三種植物在挫折中成長的祕密。</div></button>
+        <button class="door" data-k="l1"><div class="e">🍔</div><div class="k">準備活動</div><div class="t">課文漢堡出餐</div><div class="d">四段課文，誰是麵包、誰是料？把整篇文章疊成一個漢堡。</div></button>
+        <button class="door" data-k="yest"><div class="e">🔍</div><div class="k">綜合活動</div><div class="t">植物偵探結案報告</div><div class="d">打開課文漢堡的「植物」那一層，找出三種植物在挫折中成長的祕密。</div></button>
       </div>
     </div>
     <div id="decoArea" style="margin-top:18px"></div>`;
@@ -679,7 +679,7 @@ function confetti(){
   document.body.appendChild(box); setTimeout(()=>box.remove(), 2600);
 }
 
-/* ================= 第2節：比一比 ================= */
+/* ================= 綜合活動：比一比 ================= */
 function cmp(){
   // 找句子給「進階」的偵探，二選一給「基礎」的偵探
   const N = S.players.length;
@@ -708,7 +708,7 @@ function cmp(){
 }
 
 
-/* ================= 第1節：課文漢堡出餐 ================= */
+/* ================= 準備活動：課文漢堡出餐（複習課文架構） ================= */
 function l1(){
   const BAD = {t:'🗑️ 遇到失敗，就宣告放棄。', bad:true};
   shop({
@@ -734,9 +734,9 @@ function l1(){
        layer:t=>({label:'人物例子<br>（第2段）', html:'🥊 陳念琴'}), okSay:'陳念琴這層很有力量！'},
       {slot:'pla',
        b:{title:'料②：第3段舉的是什麼例子？', opts:[{t:'🌿 植物的例子', ok:true},{t:'🐾 動物的例子', why:'第3段有提到動物，但只是拿來和植物比較喔！'}],
-          hints:['仙人掌、落葉樹、椰子，它們是什麼？','看第3段，用螢光筆圈起來的名字。'], ex:'料②是植物例子，在第3段。'},
+          hints:['仙人掌、落葉樹、椰子，它們是什麼？','看第3段裡出現的名字。'], ex:'料②是植物例子，在第3段。'},
        a:{title:'料②：第3段舉的是什麼例子？', opts:[{t:'🌿 植物的例子', ok:true},{t:'🐾 動物的例子', why:'第3段有提到動物，但只是拿來和植物比較喔！'},{t:'🔭 科學家伽利略的例子', why:'伽利略在第4段，而且是引用他說的話，不是例子。'}],
-          hints:['第3段講了仙人掌、落葉樹、椰子，它們是什麼？','看第3段，用螢光筆圈起來的名字。'], ex:'料②是植物例子，在第3段。動物只是拿來和植物比一比：植物不能像動物一樣自由移動。'},
+          hints:['第3段講了仙人掌、落葉樹、椰子，它們是什麼？','看第3段裡出現的名字。'], ex:'料②是植物例子，在第3段。動物只是拿來和植物比一比：植物不能像動物一樣自由移動。'},
        layer:()=>({label:'植物例子<br>（第3段）', html:'🌿 植物'}), okSay:'植物也不放棄，好料！'},
       {slot:'bot',
        b:{title:'下層麵包：哪一張是「再說一次道理」？', opts:[{t:'🍞 '+BOT, ok:true},{t:'🌵 沙漠中的仙人掌，對抗高溫又缺水的環境。', why:'這是第3段的例子，不是再說一次道理喔！'}],
@@ -752,7 +752,7 @@ function l1(){
   });
 }
 
-/* ================= 第2節：昨天的漢堡 ================= */
+/* ================= 綜合活動：回到課文漢堡 ================= */
 function yest(){
   app.innerHTML = `
     <div class="yest">
@@ -763,15 +763,15 @@ function yest(){
         <div class="layer l-bot l-dim"><div class="t">再說一次道理<br>（第4段）</div><div class="c">${BOT}</div></div>
       </div>
       <div>
-        <p class="say">這是昨天我們一起做好的課文漢堡。${spkBtn('這是昨天我們一起做好的課文漢堡。')}</p>
-        <p class="say">今天，偵探們要打開會發亮的那一層——<span style="color:var(--accent)">植物例子</span>，找出三種植物在挫折中成長的祕密！${spkBtn('今天，偵探們要打開會發亮的那一層，植物例子，找出三種植物在挫折中成長的祕密！')}</p>
+        <p class="say">這是上課一開始，我們一起複習的課文漢堡。${spkBtn('這是上課一開始，我們一起複習的課文漢堡。')}</p>
+        <p class="say">現在，偵探們要打開會發亮的那一層——<span style="color:var(--accent)">植物例子</span>，說出三種植物在挫折中成長的祕密！${spkBtn('現在，偵探們要打開會發亮的那一層，植物例子，說出三種植物在挫折中成長的祕密！')}</p>
         <div class="row" style="margin-top:20px"><button class="btn" id="nx">開始調查 →</button></div>
       </div>
     </div>`;
   $('#nx').onclick = () => go('cmp');
 }
 
-/* ================= 第2節：植物漢堡出餐 ================= */
+/* ================= 綜合活動：植物漢堡出餐 ================= */
 // 「怎麼做」「結果」輪流回答（兩人時：仙人掌 1做2果、落葉樹 2做1果、椰子 1做2果）
 function l2(){
   const steps = [];
@@ -804,7 +804,7 @@ function l2(){
        hints:['三種植物用的方法，有什麼一樣的地方？','想想「比一比」找到的那一句。'], ex:'三種植物都「接受環境給予的挫折，進而調適改變自己」，這就是把它們黏在一起的醬汁。'},
     layer:()=>({label:'醬汁', html:'🔄 調適改變自己'}), okSay:'這個醬汁最對味！'});
   shop({
-    assign:'l2', guest:'🐰', order:'老闆，昨天的麵包烤好了！請從上往下，夾進三層植物料，再淋上醬汁！',
+    assign:'l2', guest:'🐰', order:'老闆，課文漢堡的麵包烤好了！請從上往下，夾進三層植物料，再淋上醬汁！',
     slots:[
       {id:'top', cls:'l-top', label:'道理<br>（第1段）', pre:TOP},
       ...PL3.map((p,k)=>({id:'p'+k, cls:'l-pla', empty:`${p.i} ${p.n}`})),
@@ -819,7 +819,7 @@ function l2(){
   });
 }
 
-/* ================= 第2節：口訣變身秀 ================= */
+/* ================= 綜合活動：口訣變身秀 ================= */
 const CH = [
   {w:'接受挫折', act:'🤲', how:'雙手接住', hide:[2,3]},
   {w:'改變自己', act:'🔄', how:'原地轉一圈', hide:[0,1]},
