@@ -126,6 +126,9 @@
   .seg.right{background:var(--okbg);border-bottom-color:var(--ok);color:#1E5E3A}
   .seg.no{background:#F6E9D8;color:#A89780}
   .two{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+  .big.long{font-size:26px;line-height:1.5;text-align:left}
+  .task.lockd{opacity:.55;pointer-events:none}
+  .task.lockd .para{filter:blur(7px);user-select:none}
   .big{font-family:var(--title);font-size:38px;padding:22px;border-radius:20px;border:3px solid var(--line);background:#fff;color:var(--ink);cursor:pointer}
   .big.right{background:var(--okbg);border-color:var(--ok);color:#1E5E3A}
   .big.no{background:#F6E9D8;color:#A89780}
@@ -328,14 +331,23 @@ const PL3 = [
   {n:'仙人掌', i:'🌵', c:'綠色', hard:'高溫又缺水',
    howB:'🌵 發展出肥厚的莖存放水分，葉片變成針刺狀', howA:'發展出肥厚的莖存放水分，葉片也演化為針刺狀來降低水分蒸發',
    resB:'🌵 在沙漠中生存下來', resA:'在沙漠中生存下來', bad:'🗑️ 放棄不管，慢慢枯掉', infer:true,
+   howX:{t:'🌵 在沙漠中生存下來', why:'「在沙漠中生存下來」是仙人掌最後的結果，不是它怎麼做喔！'},
+   resX:{t:'🌵 發展出肥厚的莖存放水分，葉片變成針刺狀', why:'這是仙人掌「怎麼做」，不是最後的結果喔！'},
+   howH:'這張是「怎麼做」還是「結果」？', resH:'這張是「怎麼做」還是「結果」？',
    howS:'莖存水、葉變針刺', resS:'在沙漠中生存下來'},
   {n:'落葉樹', i:'🍂', c:'橘色', hard:'低溫',
    howB:'🍂 秋冬時節落葉，將能量存起來', howA:'秋冬時節落葉，減少樹葉消耗養分，將能量存起來',
-   resB:'🌱 開春時節給予幼芽養分', resA:'開春時節給予幼芽養分', bad:'🗑️ 冬天一到就放棄，不再長葉子',
+   resB:'🍂 開春時節給予幼芽養分', resA:'開春時節給予幼芽養分', bad:'🗑️ 冬天一到就放棄，不再長葉子',
+   howX:{t:'🍂 開春時節給予幼芽養分', why:'這是落葉樹最後的結果，不是它怎麼做喔！'},
+   resX:{t:'🍂 秋冬時節落葉，將能量存起來', why:'這是落葉樹「怎麼做」，不是最後的結果喔！'},
+   howH:'這張是「怎麼做」還是「結果」？', resH:'這張是「怎麼做」還是「結果」？',
    howS:'秋冬落葉，存起能量', resS:'開春給幼芽養分'},
   {n:'椰子', i:'🥥', c:'藍色', hard:'被潮水帶進海裡，漂流數月',
    howB:'🥥 靠厚厚的外皮保護，種子泡在海水也不會腐爛', howA:'靠著厚厚的外皮保護，種子即使泡在海水也不會腐爛',
-   resB:'🌴 被海浪沖上沙灘，就可以生根發芽', resA:'被海浪沖上了沙灘，就可以生根發芽', bad:'🗑️ 直接放棄，沉到海底',
+   resB:'🥥 被海浪沖上沙灘，就可以生根發芽', resA:'被海浪沖上了沙灘，就可以生根發芽', bad:'🗑️ 直接放棄，沉到海底',
+   howX:{t:'🥥 靠薄薄的外皮保護，種子泡在海水也不會腐爛', why:'椰子的外皮是「厚厚的」！你敲過椰子殼，是不是很硬？'},
+   resX:{t:'🥥 靠厚厚的外皮保護，種子泡在海水也不會腐爛', why:'這是椰子「怎麼做」，不是最後的結果喔！'},
+   howH:'兩張很像，仔細比一比哪裡不一樣。', resH:'這張是「怎麼做」還是「結果」？',
    howS:'厚外皮保護種子', resS:'沖上沙灘，生根發芽'},
 ];
 const SEGS = [
@@ -681,29 +693,31 @@ function confetti(){
 
 /* ================= 綜合活動：比一比 ================= */
 function cmp(){
-  // 找句子給「進階」的偵探，二選一給「基礎」的偵探
+  // 二選一給「基礎」的偵探先答，「進階」的偵探再到課文找句子驗證
   const N = S.players.length;
   let A = S.players.findIndex(p=>p.lv==='a'); if(A<0) A = N>1 ? 1 : 0;
   let B = S.players.findIndex((p,i)=>p.lv==='b' && i!==A); if(B<0) B = N>1 ? (A+1)%N : 0;
   const Q = '仙人掌、落葉樹、椰子用的方法，有什麼一樣的地方？';
+  const OPT = [{a:'1', t:'🌵🍂🥥 接受環境給予的挫折，進而調適改變自己'},{a:'0', t:'🌵🍂🥥 接受環境給予的挫折，進而等待環境改變'}];
   app.innerHTML = `
     <p class="q">${Q}${spkBtn(Q)}</p>
     <div class="plants">${PL3.map(p=>`<div class="pl"><div class="i">${p.i}</div><div class="n">${p.n}</div><div class="d">${p.howS}</div></div>`).join('')}</div>
-    <div class="task"><h2>任務1：第三段有一句話告訴我們答案，點點看！<span class="who turn" style="font-size:18px">🔍 ${pchip(A)}</span>${spkBtn('任務1：第三段有一句話告訴我們答案，點點看！')}</h2>
+    <div class="task" id="t1"><h2>任務1：它們的方法是哪一個？<span class="who turn" style="font-size:18px">🔍 ${pchip(B)}</span>${spkBtn('任務1：它們的方法是哪一個？'+OPT.map(o=>o.t.replace('🌵🍂🥥 ','')).join('，還是'))}</h2>
+      <div class="two">${shuffle(OPT).map(o=>`<button class="big long" data-a="${o.a}">${o.t}</button>`).join('')}</div><div id="fb2"></div></div>
+    <div class="task lockd" id="t2"><h2>任務2：第三段有一句話可以證明答案，點點看！<span class="who turn" style="font-size:18px">🔍 ${pchip(A)}</span><span id="wait" style="font-size:17px;color:var(--muted)">（等任務1答對後開始）</span>${spkBtn('任務2：第三段有一句話可以證明答案，點點看！')}</h2>
       <div class="para">${SEGS.map((s,j)=>`<span class="seg" data-j="${j}">${s.t}</span>`).join('')}${spkBtn(SEGS.map(s=>s.t).join(''))}</div><div id="fb1"></div></div>
-    <div class="task"><h2>任務2：它們的方法是哪一個？<span class="who turn" style="font-size:18px">🔍 ${pchip(B)}</span>${spkBtn('任務2：它們的方法是哪一個？改變自己，還是放棄不管？')}</h2>
-      <div class="two"><button class="big" data-a="1">改變自己</button><button class="big" data-a="0">放棄不管</button></div><div id="fb2"></div></div>
     <div class="row" id="ctl"></div>`;
-  let done = 0;
-  const fin = () => { if(++done===2){ $('#ctl').innerHTML='<div class="msg ok" style="width:100%">兩個任務都完成了！三種植物都「調適改變自己」，才能在逆境中生存下來。</div><button class="btn" id="nx">下一步：植物漢堡出餐 →</button>'; $('#nx').onclick=()=>go('l2'); } };
+  const fin = () => { $('#ctl').innerHTML='<div class="msg ok" style="width:100%">兩個任務都完成了！三種植物都「調適改變自己」，才能在逆境中生存下來。</div><button class="btn" id="nx">下一步：植物漢堡出餐 →</button>'; $('#nx').onclick=()=>go('l2'); };
   const fb1 = makeFb($('#fb1'), ['哪一句說出植物「靠什麼」才能活這麼久？','在「植物卻能在地球存活超過三十億年」的後面找找看。'], ()=>app.querySelector('.seg[data-j="5"]').classList.add('marker'));
-  const fb2 = makeFb($('#fb2'), ['三種植物遇到困難，有放棄嗎？','看看上面三種植物「怎麼做」。'], ()=>app.querySelector('.big[data-a="1"]').classList.add('marker'));
+  const fb2 = makeFb($('#fb2'), ['植物可以像動物一樣自由移動嗎？它們有辦法讓環境改變嗎？','看看上面三種植物「怎麼做」：它們改變的是環境，還是自己？'], ()=>app.querySelector('.big[data-a="1"]').classList.add('marker'));
   app.querySelectorAll('.seg').forEach(el => el.onclick = () => { if(app.querySelector('.seg.right')) return;
     if(SEGS[+el.dataset.j].same){ el.classList.remove('marker'); el.classList.add('right'); award(10, el);
-      fb1.right('找到了！就是這一句。', '植物能在地球存活超過三十億年，靠的就是「接受環境給予的挫折，進而調適改變自己」。這就是三種植物一樣的地方。'); fin(); }
+      fb1.right('找到了！就是這一句。', '植物能在地球存活超過三十億年，靠的就是「接受環境給予的挫折，進而調適改變自己」。這句證明任務1的答案是對的，也就是三種植物一樣的地方。'); fin(); }
     else { el.classList.add('no'); flash(el,'shake'); fb1.wrong(); } });
   app.querySelectorAll('.big').forEach(b => b.onclick = () => { if(app.querySelector('.big.right')) return;
-    if(b.dataset.a==='1'){ b.classList.remove('marker'); b.classList.add('right'); award(10, b); fb2.right('答對了！', '仙人掌、落葉樹、椰子都沒有放棄，它們都改變了自己，才活了下來。'); fin(); }
+    if(b.dataset.a==='1'){ b.classList.remove('marker'); b.classList.add('right'); award(10, b);
+      fb2.right('答對了！', '植物沒辦法讓環境改變，也不能像動物一樣自由移動，所以仙人掌、落葉樹、椰子都改變了自己，才活了下來。');
+      $('#t2').classList.remove('lockd'); const w=$('#wait'); if(w) w.remove(); }
     else { b.classList.add('no'); flash(b,'shake'); fb2.wrong(); } });
 }
 
@@ -721,8 +735,8 @@ function l1(){
     ],
     steps:[
       {slot:'top',
-       b:{title:'上層麵包：哪一張是整篇文章的道理？', opts:[{t:'🍞 '+TOP, ok:true}, BAD],
-          hints:['上層麵包要放「道理」。哪一張在說道理？','看第1段的最後一句。'], ex:'上層麵包是道理（論點），在第1段。'},
+       b:{title:'上層麵包：哪一張是整篇文章的道理？', opts:[{t:'🍞 '+TOP, ok:true}, {t:'🍞 在挫折中選擇逃避，才能磨練出堅強的意志。', why:'課文說要「勇往直前」，不是「選擇逃避」喔！'}],
+          hints:['兩張很像，仔細比一比哪裡不一樣。','看第1段的最後一句：作者要我們勇往直前，還是選擇逃避？'], ex:'上層麵包是道理（論點），在第1段。'},
        a:{title:'上層麵包：哪一句是整篇文章的道理（論點）？', opts:[{t:TOP_A, ok:true},{t:'植物無法像動物一樣自由移動。', why:'這句在第3段，是在介紹植物，不是整篇的道理。'}, BAD],
           hints:['道理（論點）是作者最想說服大家的話，不是在介紹東西。','看第1段的最後一句。'], ex:'這句是第1段的最後一句，也是整篇文章最想說服我們的道理（論點），所以放在上層麵包。'},
        layer:t=>({label:'道理<br>（第1段）', html:esc(t.replace('🍞 ',''))}), okSay:'嗯，麵包很香！'},
@@ -733,8 +747,8 @@ function l1(){
           hints:['料①要放「人」的例子，而且是面對挫折的做法。','看第2段。'], ex:'料①是人物例子：陳念琴遇到挫折，調適心情、堅持訓練，在第2段。'},
        layer:t=>({label:'人物例子<br>（第2段）', html:'🥊 陳念琴'}), okSay:'陳念琴這層很有力量！'},
       {slot:'pla',
-       b:{title:'料②：第3段舉的是什麼例子？', opts:[{t:'🌿 植物的例子', ok:true},{t:'🐾 動物的例子', why:'第3段有提到動物，但只是拿來和植物比較喔！'}],
-          hints:['仙人掌、落葉樹、椰子，它們是什麼？','看第3段裡出現的名字。'], ex:'料②是植物例子，在第3段。'},
+       b:{title:'料②：第3段舉的是什麼例子？', opts:[{t:'🌿 植物的例子', ok:true},{t:'🥊 人物的例子', why:'人物的例子是陳念琴，在第2段，已經是料①了喔！'}],
+          hints:['第2段是陳念琴，第3段講了仙人掌、落葉樹、椰子，它們是什麼？','看第3段裡出現的名字。'], ex:'料②是植物例子，在第3段。'},
        a:{title:'料②：第3段舉的是什麼例子？', opts:[{t:'🌿 植物的例子', ok:true},{t:'🐾 動物的例子', why:'第3段有提到動物，但只是拿來和植物比較喔！'},{t:'🔭 科學家伽利略的例子', why:'伽利略在第4段，而且是引用他說的話，不是例子。'}],
           hints:['第3段講了仙人掌、落葉樹、椰子，它們是什麼？','看第3段裡出現的名字。'], ex:'料②是植物例子，在第3段。動物只是拿來和植物比一比：植物不能像動物一樣自由移動。'},
        layer:()=>({label:'植物例子<br>（第3段）', html:'🌿 植物'}), okSay:'植物也不放棄，好料！'},
@@ -779,16 +793,16 @@ function l2(){
     const others = PL3.filter(q=>q!==p);
     const banner = `${p.i} <b>${p.n}</b> 遇到的困難：<b>${p.hard}</b>`;
     steps.push({kind:'how', slot:'p'+k, banner,
-      b:{title:`${p.n}怎麼做？`, opts:[{t:p.howB, ok:true},{t:p.bad, bad:true}],
-         hints:[`${p.n}遇到「${p.hard}」，它有放棄嗎？它做了什麼？`, `看白板上${p.n}的四格表，或課本第3段${p.c}螢光筆圈起來的地方。`], ex:`${p.n}的方法：${p.howS}。`},
+      b:{title:`${p.n}怎麼做？`, opts:[{t:p.howB, ok:true}, p.howX],
+         hints:[`${p.n}遇到「${p.hard}」，它做了什麼來面對？${p.howH}`, `看白板上${p.n}的四格表，或課本第3段${p.c}螢光筆圈起來的地方。`], ex:`${p.n}的方法：${p.howS}。`},
       a:{title:`${p.n}怎麼做？`, opts:[{t:p.howA, ok:true},{t:others[k%2].howA, why:`這是${others[k%2].n}的方法，不是${p.n}的喔！`},{t:p.bad, bad:true}],
          hints:[`${p.n}為了面對「${p.hard}」，改變了自己的哪些地方？`, `看課本第3段講${p.n}的句子（${p.c}螢光筆）。`], ex:`${p.n}遇到「${p.hard}」，${p.howA}。這就是它調適改變自己的方法。`},
       okSay:'嗯，這個方法不錯！'});
     const resLayer = () => ({label:`${p.i} ${p.n}`, html:`${p.howS}<br>→ ${p.resS}`});
     const resHint2 = p.infer ? '看第3段最後的總結句。' : `看課本第3段講${p.n}那幾句的最後一句。`;
     steps.push({kind:'res', slot:'p'+k, banner,
-      b:{title:`${p.n}的結果是什麼？`, opts:[{t:p.resB, ok:true},{t:others[(k+1)%2].resB, why:`這是${others[(k+1)%2].n}的結果，不是${p.n}的喔！`}],
-         hints:[`${p.n}最後變得怎麼樣？這張是${p.n}的嗎？`, p.infer ? '看白板上仙人掌的四格表，虛線框那一格。' : `看白板上${p.n}的四格表。`], ex: p.infer ? INFER_EX : `${p.n}的結果：${p.resS}。`},
+      b:{title:`${p.n}的結果是什麼？`, opts:[{t:p.resB, ok:true}, p.resX],
+         hints:[`${p.n}最後變得怎麼樣？${p.resH}`, p.infer ? '看白板上仙人掌的四格表，虛線框那一格。' : `看白板上${p.n}的四格表。`], ex: p.infer ? INFER_EX : `${p.n}的結果：${p.resS}。`},
       a:{title:`${p.n}的結果是什麼？`, opts:[{t:p.resA, ok:true}, ...others.map(q=>({t:q.resA, why:`這是${q.n}的結果，不是${p.n}的喔！`}))],
          hints:[p.infer ? '課文有直接寫仙人掌的結果嗎？沒有的話，要往哪裡找？' : `${p.n}改變自己以後，最後怎麼樣了？`, resHint2], ex: p.infer ? '' : `${p.n}遇到困難、調適改變自己，結果：${p.resA}。`},
       layer:resLayer, okSay:['仙人掌這層好有嚼勁！','落葉樹這層香香的！','椰子這層好特別！'][k]});
@@ -798,8 +812,8 @@ function l2(){
       okSay:'偵探果然厲害，有證據！'});
   });
   steps.push({kind:'sauce', slot:'sauce',
-    b:{title:'淋上醬汁！什麼醬汁能把三種植物黏在一起？', opts:[{t:'🔄 調適改變自己', ok:true},{t:'🗑️ 放棄不管', bad:true}],
-       hints:['三種植物用的方法，有什麼一樣的地方？','想想「比一比」找到的那一句。'], ex:'三種植物都「接受環境給予的挫折，進而調適改變自己」，這就是把它們黏在一起的醬汁。'},
+    b:{title:'淋上醬汁！什麼醬汁能把三種植物黏在一起？', opts:[{t:'🌵🍂🥥 調適改變自己', ok:true},{t:'🌵🍂🥥 像動物一樣，移動到舒服的地方', why:'第3段說植物「無法像動物一樣自由移動」，所以它們是改變自己喔！'}],
+       hints:['植物可以像動物一樣自由移動嗎？','想想「比一比」找到的那一句。'], ex:'三種植物都「接受環境給予的挫折，進而調適改變自己」，這就是把它們黏在一起的醬汁。'},
     a:{title:'淋上醬汁！什麼醬汁能把三種植物黏在一起？（它們的共同點）', opts:[{t:'調適改變自己', ok:true},{t:'🗑️ 放棄不管', bad:true},{t:'等別人來幫忙', why:'課文說植物是靠自己調適改變，不是等別人幫忙喔！'}],
        hints:['三種植物用的方法，有什麼一樣的地方？','想想「比一比」找到的那一句。'], ex:'三種植物都「接受環境給予的挫折，進而調適改變自己」，這就是把它們黏在一起的醬汁。'},
     layer:()=>({label:'醬汁', html:'🔄 調適改變自己'}), okSay:'這個醬汁最對味！'});
