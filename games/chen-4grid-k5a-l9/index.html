@@ -87,6 +87,8 @@
   .tok.r{background:var(--c-r);color:#fff;border-bottom-color:transparent}
   .pu{color:#8A97A3}
   .nw{white-space:nowrap}
+  .mg tr.dim{opacity:.35}
+  .rbtn.on{background:#2E7D4F;color:#fff;border-color:#2E7D4F}
   .pnote{font-size:17px;color:#7A5A00;background:#FFF7C2;border-radius:999px;padding:2px 12px;margin-left:8px;font-family:var(--body,inherit)}
   .mpt{font-size:18px;color:var(--muted);margin-right:8px}
   .tip{font-size:19px;color:var(--muted);min-height:26px}
@@ -175,21 +177,23 @@ const passHTML = (tok, r) => { let h = ''; for(let i = r.from; i < r.to; i++){ c
   h += pu ? `<span class="nw">${tok(w,i)}<span class="pu">${pu}</span></span>` : tok(w,i); } return h; };
 const CELLS = ROWS.flatMap(r => COLS.map(([c]) => r.id + c));
 const emptyPick = () => Object.fromEntries(CELLS.map(k => [k, []]));
-/* ===== 字卡（6張正確、1張干擾） ===== */
+/* ===== 字卡（每一輪 3 張正確、1 張干擾） ===== */
 const CARDS = [
   {id:'nk', t:'在里約奧運十六強止步，後來又不幸得到癌症。'},
   {id:'nh', t:'調適心情，接受失敗的事實，治療時仍堅持不斷的訓練。'},
   {id:'nr', t:'找回當初的自信，終於在巴黎奧運獲得銅牌。'},
+  {id:'nx', t:'覺得太難過，從此不再比賽。'},
   {id:'tk', t:'對抗高溫又缺水的環境。'},
   {id:'th', t:'發展出肥厚的莖存放水分，葉片也演化為針刺狀。'},
   {id:'tr', t:'在沙漠中生存下來。'},
-  {id:'x',  t:'覺得太難過，從此不再比賽。'},
+  {id:'tx', t:'調適心情，治療時仍堅持不斷的訓練。'},
 ];
 
 /* ===== 存檔：重新整理也不會不見 ===== */
 const KEY = 'chencactus4grid.v1';
-let S = {role:null, A:{place:{}, order:null, done:false}, B:{pick:emptyPick(), checks:[false,false,false], done:false}};
+let S = {role:null, round:0, A:{place:{}, order:null, done:{}}, B:{pick:emptyPick(), checks:{}, done:{}}};
 try{ const raw = localStorage.getItem(KEY); if(raw) S = Object.assign(S, JSON.parse(raw)); }catch(e){}
+if(typeof S.A.done !== 'object') S.A.done = {}; if(typeof S.B.done !== 'object') S.B.done = {}; if(Array.isArray(S.B.checks) || !S.B.checks) S.B.checks = {};
 CELLS.forEach(k => { if(!S.B.pick[k]) S.B.pick[k] = []; });
 const save = () => { try{ localStorage.setItem(KEY, JSON.stringify(S)); }catch(e){} publish(); };
 /* 掃 QR code 開啟（網址帶 ?who=A 或 ?who=B）時，直接進到該學生的作答畫面 */
@@ -262,8 +266,8 @@ function publish(now){
   if(!DB || BOARD || !S.role) return;
   clearTimeout(pubTimer);
   pubTimer = setTimeout(() => {
-    const st = S.role==='A' ? {place:S.A.place||{}, order:S.A.order||[], done:!!S.A.done}
-                            : {pick:S.B.pick, checks:S.B.checks, done:!!S.B.done};
+    const st = S.role==='A' ? {place:S.A.place||{}, order:S.A.order||[], done:S.A.done}
+                            : {pick:S.B.pick, checks:S.B.checks, done:S.B.done};
     DB.update(S.role, {...st, name:ROLES[S.role].name, online:true, at:Date.now()});
   }, now ? 0 : 120);
 }
@@ -287,13 +291,14 @@ function goOnline(){
   // 老師在大屏按「清空兩人作答」時，平板也一起清空
   DB.watch(who, v => {
     if(S.role !== who) return;
+    if(typeof v.round === 'number' && v.round !== S.round){ S.round = v.round; try{ localStorage.setItem(KEY, JSON.stringify(S)); }catch(e){} render(); }
     const r = v.reset || 0;
     if(S.lastReset === undefined){ S.lastReset = r; try{ localStorage.setItem(KEY, JSON.stringify(S)); }catch(e){} return; }
     if(r !== S.lastReset){ S.lastReset = r; resetRole(who); }
   });
 }
 function resetRole(who){
-  if(who==='A') S.A = {place:{}, order:null, done:false}; else S.B = {pick:emptyPick(), checks:[false,false,false], done:false};
+  if(who==='A') S.A = {place:{}, order:null, done:{}}; else S.B = {pick:emptyPick(), checks:{}, done:{}};
   save(); render();
 }
 
@@ -333,26 +338,27 @@ const whoCell = r => `<td class="wcell"><span class="e">${r.e}</span>${r.name}</
 const doneBar = locked => locked
   ? `<div class="banner">✔ 完成了！等一下和老師一起討論 <button class="tbtn" id="edit" style="margin-left:10px">我要修改</button></div>`
   : `<div class="row" style="justify-content:center"><button class="done" id="done">完成 ✔</button></div>`;
-function bindDone(st){
-  if($('#done')) $('#done').onclick = () => { st.done = true; save(); render(); };
-  if($('#edit')) $('#edit').onclick = () => { st.done = false; save(); render(); };
+function bindDone(st, k){
+  if($('#done')) $('#done').onclick = () => { st.done[k] = true; save(); render(); };
+  if($('#edit')) $('#edit').onclick = () => { st.done[k] = false; save(); render(); };
 }
 
 /* ===== 版本A：拖曳字卡 ===== */
 function viewA(){
   const A = S.A;
-  if(!A.order) { A.order = shuffle(CARDS.map(c=>c.id)); save(); }
-  const T = '找出陳念琴和仙人掌的「遇到的困難」「怎麼做」「結果」，把字卡拖到對的格子裡。';
+  if(!A.order || A.order.length !== CARDS.length) { A.order = shuffle(CARDS.map(c=>c.id)); save(); }
+  const row = ROWS[S.round] || ROWS[0], D = !!A.done[row.id];
+  const T = `找出${row.name}的「遇到的困難」「怎麼做」「結果」，把字卡拖到對的格子裡。`;
   const placed = Object.values(A.place);
   const cardHTML = id => { const c = CARDS.find(x=>x.id===id); return `<div class="card" data-c="${id}"><span class="tx">${esc(c.t)}</span>${spk(c.t)}</div>`; };
-  app.innerHTML = `<div class="${A.done?'locked':''}" style="display:flex;flex-direction:column;gap:12px">
+  app.innerHTML = `<div class="${D?'locked':''}" style="display:flex;flex-direction:column;gap:12px">
     <div class="task">${esc(T)}${spk(T)}</div>
-    <table class="grid">${gridHead()}${ROWS.map(r=>`<tr>${whoCell(r)}${COLS.map(([c])=>`<td class="drop ${c}" data-cell="${r.id+c}">${A.place[r.id+c]?cardHTML(A.place[r.id+c]):''}</td>`).join('')}</tr>`).join('')}</table>
-    <div class="tray" id="tray">${A.order.filter(id=>!placed.includes(id)).map(cardHTML).join('') || '<span class="tip" style="align-self:center">字卡都放好了！把字卡拖回這裡可以重新放。</span>'}</div>
+    <table class="grid">${gridHead()}${[row].map(r=>`<tr>${whoCell(r)}${COLS.map(([c])=>`<td class="drop ${c}" data-cell="${r.id+c}">${A.place[r.id+c]?cardHTML(A.place[r.id+c]):''}</td>`).join('')}</tr>`).join('')}</table>
+    <div class="tray" id="tray">${A.order.filter(id=>id[0]===row.id && !placed.includes(id)).map(cardHTML).join('') || '<span class="tip" style="align-self:center">字卡都放好了！把字卡拖回這裡可以重新放。</span>'}</div>
     <div class="say">唸一唸：<span class="bl"></span>遇到<span class="bl" style="min-width:190px"></span>，<span class="bl" style="min-width:190px"></span>，結果<span class="bl" style="min-width:190px"></span>。</div>
-    ${doneBar(A.done)}</div>`;
-  bindDone(A);
-  if(A.done) return;
+    ${doneBar(D)}</div>`;
+  bindDone(A, row.id);
+  if(D) return;
 
   // 點一下選卡、再點格子；或直接拖曳
   let sel = null;
@@ -402,23 +408,24 @@ let actCell = 'nk';
 const MAX = 2;
 function viewB(){
   const B = S.B;
-  const T = '先點一格，再到課文點選關鍵詞（每一格 1～2 個）。陳念琴看第二段，仙人掌看第三段。';
+  const T = '先點一格，再到課文點選關鍵詞（每一格 1～2 個）。';
   const owner = i => CELLS.find(k => B.pick[k].includes(i));
-  const row = ROWS.find(r => r.id === actCell[0]);
-  const CHECKS = ['我選的關鍵詞都可以在課文裡找到','「怎麼做」選的是陳念琴、仙人掌自己做的事','「結果」選的是最後發生的事'];
-  app.innerHTML = `<div class="${B.done?'locked':''}" style="display:flex;flex-direction:column;gap:12px">
+  const row = ROWS[S.round] || ROWS[0]; if(actCell[0] !== row.id) actCell = row.id + 'k';
+  const D = !!B['done'][row.id]; if(!B.checks[row.id]) B.checks[row.id] = [false,false,false]; const CK = B.checks[row.id];
+  const CHECKS = ['我選的關鍵詞都可以在課文裡找到',`「怎麼做」選的是${row.name}自己做的事`,'「結果」選的是最後發生的事'];
+  app.innerHTML = `<div class="${D?'locked':''}" style="display:flex;flex-direction:column;gap:12px">
     <div class="task">${esc(T)}${spk(T)}</div>
-    <table class="grid gridB">${gridHead()}${ROWS.map(r=>`<tr>${whoCell(r)}${COLS.map(([c])=>{ const k=r.id+c; return `<td class="pick ${c} ${actCell===k && !B.done?'act':''}" data-cell="${k}">
-      <div class="cnt">${actCell===k && !B.done ? '👉 現在選這一格' : '點這裡選這一格'}（${B.pick[k].length}/${MAX}）</div>
+    <table class="grid gridB">${gridHead()}${[row].map(r=>`<tr>${whoCell(r)}${COLS.map(([c])=>{ const k=r.id+c; return `<td class="pick ${c} ${actCell===k && !D?'act':''}" data-cell="${k}">
+      <div class="cnt">${actCell===k && !D ? '👉 現在選這一格' : '點這裡選這一格'}（${B.pick[k].length}/${MAX}）</div>
       <div class="chips">${B.pick[k].slice().sort((a,b)=>a-b).map(i=>`<span class="chip ${c}">${esc(PASSAGE[i])}</span>`).join('')}</div></td>`; }).join('')}</tr>`).join('')}</table>
     <div class="two">
       <div class="passage"><div class="ph"><span>${row.title}</span>${spk(rowText(row))}${row.note ? `<span class="pnote">💡 ${row.note}</span>` : ''}</div>${passHTML((w,i)=>`<span class="tok ${owner(i) ? owner(i).slice(1) : ''}" data-i="${i}">${esc(w)}</span>`, row)}</div>
-      <div class="checks"><h3>自我檢查：</h3>${CHECKS.map((t,i)=>`<div class="ck ${B.checks[i]?'on':''}" data-i="${i}"><span class="bx">${B.checks[i]?'✔':''}</span>${t}</div>`).join('')}</div>
+      <div class="checks"><h3>自我檢查：</h3>${CHECKS.map((t,i)=>`<div class="ck ${CK[i]?'on':''}" data-i="${i}"><span class="bx">${CK[i]?'✔':''}</span>${t}</div>`).join('')}</div>
     </div>
     <div class="tip" id="tip"></div>
-    ${doneBar(B.done)}</div>`;
-  bindDone(B);
-  if(B.done) return;
+    ${doneBar(D)}</div>`;
+  bindDone(B, row.id);
+  if(D) return;
   app.querySelectorAll('td.pick').forEach(td => td.onclick = () => { actCell = td.dataset.cell; viewB(); });
   app.querySelectorAll('.tok').forEach(el => el.onclick = () => {
     const i = +el.dataset.i, o = owner(i);
@@ -426,18 +433,21 @@ function viewB(){
     if(B.pick[actCell].length >= MAX){ const tip=$('#tip'); tip.textContent = `這一格已經選了 ${MAX} 個，想換的話先點一下要拿掉的詞。`; return; }
     B.pick[actCell].push(i); save(); viewB();
   });
-  app.querySelectorAll('.ck').forEach(el => el.onclick = () => { const i=+el.dataset.i; B.checks[i] = !B.checks[i]; save(); viewB(); });
+  app.querySelectorAll('.ck').forEach(el => el.onclick = () => { const i=+el.dataset.i; CK[i] = !CK[i]; save(); viewB(); });
 }
 
 
+let bRound = 0;
 /* ===== 大屏（老師）：先顯示 QR code，學生連上後自動切換成他的作答畫面 ===== */
 function board(){
   document.body.classList.add('boardmode');
   document.title = '陳念琴＋仙人掌四格表｜大屏';
   $('#who').hidden = true; $('#reset').hidden = true; $('#back').hidden = true; $('#net').hidden = true;
   const hb = $('.hb');
-  hb.innerHTML = `<button class="tbtn" id="clearAll">清空兩人作答</button><button class="tbtn" id="fs">全螢幕</button><button class="tbtn" id="leave">離開大屏</button>`;
+  hb.innerHTML = `${ROWS.map((r,i)=>`<button class="tbtn rbtn" data-rd="${i}">第${i+1}輪：${r.e} ${r.name}</button>`).join('')}<button class="tbtn" id="clearAll">清空兩人作答</button><button class="tbtn" id="fs">全螢幕</button><button class="tbtn" id="leave">離開大屏</button>`;
   confirmBtn($('#clearAll'), '清空兩人作答', () => { if(!DB) return; const t = Date.now(); DB.set('A','reset',t); DB.set('B','reset',t); });
+  const markR = () => hb.querySelectorAll('.rbtn').forEach(b => b.classList.toggle('on', +b.dataset.rd === bRound));
+  hb.querySelectorAll('.rbtn').forEach(b => b.onclick = () => { bRound = +b.dataset.rd; markR(); if(DB){ DB.set('A','round',bRound); DB.set('B','round',bRound); } draw('A'); draw('B'); });
   $('#fs').onclick = () => { const d = document.documentElement; (d.requestFullscreen || d.webkitRequestFullscreen || (()=>{})).call(d); };
   $('#leave').onclick = () => { location.href = location.pathname + (MOCK ? '?mock=1' : ''); };
   app.innerHTML = (DB ? '' : `<div class="warn">⚠️ 目前沒有連上雲端，大屏只能顯示 QR code，看不到學生作答。請確認網路，或改用 AirPlay 投影。</div>`)
@@ -447,17 +457,19 @@ function board(){
     const v = st[w], r = ROLES[w], on = !!v.online, pane = $('#pane'+w);
     pane.style.setProperty('--pc', r.color); pane.classList.toggle('on', on);
     const status = !on ? '<span class="st"><span class="wait">⏳</span> 等待連線…</span>'
-      : v.done ? '<span class="st done">✔ 已完成</span>' : '<span class="st on">🟢 已連線・作答中</span>';
+      : (v.done && v.done[ROWS[bRound].id]) ? '<span class="st done">✔ 已完成</span>' : '<span class="st on">🟢 已連線・作答中</span>';
     const body = (!on || showQR[w])
       ? `<div class="qrbox">${qrSVG(w)}<div class="h" style="color:${r.color}">${r.name}　請用 iPad 相機掃描</div><div class="s">${on ? '已經連上了，按右上角「看作答」回到作答畫面' : '連上後，這裡會自動切換成你的作答畫面'}</div></div>`
       : (w==='A' ? liveA(v) : liveB(v));
     pane.innerHTML = `<div class="ph2"><span class="nm">${r.name}</span>${status}${on ? `<button class="tbtn" data-t="${w}">${showQR[w] ? '看作答' : '顯示 QR code'}</button>` : ''}</div>${body}`;
     const t = pane.querySelector('[data-t]'); if(t) t.onclick = () => { showQR[w] = !showQR[w]; draw(w); };
   };
+  markR();
   ['A','B'].forEach(w => {
     draw(w);
     if(DB) DB.watch(w, v => {
       st[w] = v || {};
+      if(typeof st[w].round === 'number' && st[w].round !== bRound){ bRound = st[w].round; markR(); draw(w==='A'?'B':'A'); }
       const on = !!st[w].online;
       if(on && !was[w]){ showQR[w] = false; setTimeout(()=>{ const p=$('#pane'+w); p.classList.remove('pop'); void p.offsetWidth; p.classList.add('pop'); }, 0); }
       was[w] = on; draw(w);
@@ -468,18 +480,18 @@ const cellOf = (obj, c) => obj && obj[c];
 function liveA(v){
   const place = v.place || {}, placed = Object.values(place);
   const txt = id => (CARDS.find(c=>c.id===id) || {}).t || '';
-  const left = (v.order || CARDS.map(c=>c.id)).filter(id => !placed.includes(id));
+  const left = (v.order || CARDS.map(c=>c.id)).filter(id => id[0]===ROWS[bRound].id && !placed.includes(id));
   return `<table class="mg"><tr><th class="w">誰</th>${COLS.map(([c,t])=>`<th class="${c}">${t}</th>`).join('')}</tr>
-    ${ROWS.map(r=>`<tr><td class="wc">${r.e}<br>${r.name}</td>${COLS.map(([c])=>`<td class="${place[r.id+c]?'filled':''}">${esc(txt(place[r.id+c]))}</td>`).join('')}</tr>`).join('')}</table>
+    ${ROWS.map(r=>`<tr class="${r===ROWS[bRound]?'':'dim'}"><td class="wc">${r.e}<br>${r.name}</td>${COLS.map(([c])=>`<td class="${place[r.id+c]?'filled':''}">${esc(txt(place[r.id+c]))}</td>`).join('')}</tr>`).join('')}</table>
     <div class="mini">${left.length ? left.map(id=>`<span>${esc(txt(id))}</span>`).join('') : '<span style="border:none;background:none;color:var(--muted)">字卡都放好了</span>'}</div>`;
 }
 function liveB(v){
   const pick = v.pick || {}, get = c => (pick[c] ? Object.values(pick[c]) : []).map(Number).sort((a,b)=>a-b);
   const owner = i => CELLS.find(k => get(k).includes(i));
-  const checks = v.checks ? Object.values(v.checks) : [];
+  const ck = v.checks && v.checks[ROWS[bRound].id]; const checks = ck ? Object.values(ck) : [];
   return `<table class="mg"><tr><th class="w">誰</th>${COLS.map(([c,t])=>`<th class="${c}">${t}</th>`).join('')}</tr>
-    ${ROWS.map(r=>`<tr><td class="wc">${r.e}<br>${r.name}</td>${COLS.map(([c])=>{ const k=r.id+c; return `<td class="${get(k).length?'filled':''}"><div class="chips">${get(k).map(i=>`<span class="chip ${c}" style="font-size:24px">${esc(PASSAGE[i])}</span>`).join('')}</div></td>`; }).join('')}</tr>`).join('')}</table>
-    ${ROWS.map(r=>`<div class="mp"><b class="mpt">${r.title}</b>${passHTML((w,i)=>`<span class="tok ${owner(i) ? owner(i).slice(1) : ''}">${esc(w)}</span>`, r)}</div>`).join('')}
+    ${ROWS.map(r=>`<tr class="${r===ROWS[bRound]?'':'dim'}"><td class="wc">${r.e}<br>${r.name}</td>${COLS.map(([c])=>{ const k=r.id+c; return `<td class="${get(k).length?'filled':''}"><div class="chips">${get(k).map(i=>`<span class="chip ${c}" style="font-size:24px">${esc(PASSAGE[i])}</span>`).join('')}</div></td>`; }).join('')}</tr>`).join('')}</table>
+    ${[ROWS[bRound]].map(r=>`<div class="mp"><b class="mpt">${r.title}</b>${passHTML((w,i)=>`<span class="tok ${owner(i) ? owner(i).slice(1) : ''}">${esc(w)}</span>`, r)}</div>`).join('')}
     <div class="mck">自我檢查：已勾 <b>${checks.filter(Boolean).length}</b> / 3 項</div>`;
 }
 
