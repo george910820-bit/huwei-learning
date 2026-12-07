@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>道理還是例子？｜在挫折中成長</title>
+<style>
+  :root{--bg:#FFF8EC;--ink:#3A2A1A;--muted:#8A7B6A;--bread:#EBA94E;--bread-d:#C98432;--meat:#94522A;--meat-d:#5F2F12;--ok:#2E7D32;--no:#C0392B;
+    --title:'Noto Sans CJK TC','Noto Sans TC','PingFang TC','Microsoft JhengHei',sans-serif}
+  *{box-sizing:border-box}
+  html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font-family:var(--title);-webkit-user-select:none;user-select:none}
+  header{display:flex;align-items:center;gap:16px;padding:14px 24px;background:#fff;border-bottom:3px solid #F0E2CC}
+  h1{margin:0;font-size:34px}
+  .sp{flex:1}
+  .btn{font-family:var(--title);font-size:22px;border:3px solid #D9C7AA;background:#fff;color:var(--ink);border-radius:14px;padding:8px 18px;cursor:pointer}
+  .btn.main{background:#E07A3B;border-color:#C2622A;color:#fff;font-size:30px;padding:14px 40px;border-radius:999px}
+  .chips{display:flex;gap:8px;align-items:center;font-size:22px}
+  .chip{padding:6px 16px;border-radius:999px;background:#F3E9DA;border:3px solid transparent;cursor:pointer}
+  .chip.on{background:#E07A3B;color:#fff}
+  .chip.turn{border-color:#E07A3B;box-shadow:0 0 0 4px #FFD9BF}
+  #app{height:calc(100% - 76px);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:18px 24px;gap:18px}
+  .q{font-size:30px;color:var(--muted)}
+  .stage{width:100%;max-width:1500px;display:grid;grid-template-columns:1fr 1.25fr 1fr;gap:28px;align-items:center}
+  .bin{height:420px;border-radius:36px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;cursor:pointer;
+    border:6px solid;transition:transform .15s, box-shadow .15s;position:relative;overflow:hidden}
+  .bin:active{transform:scale(.97)}
+  .bin .ic{font-size:96px;line-height:1}
+  .bin .big{font-size:76px;font-weight:900;letter-spacing:6px}
+  .bin .sub{font-size:28px;font-weight:700;opacity:.85}
+  .bin .cnt{position:absolute;bottom:14px;font-size:24px;opacity:.8}
+  .bin.dl{background:var(--bread);border-color:var(--bread-d);color:#3A2408;border-radius:180px 180px 36px 36px / 120px 120px 36px 36px}
+  .bin.ex{background:var(--meat);border-color:var(--meat-d);color:#fff}
+  .bin.glow{box-shadow:0 0 0 10px #FFE45C}
+  .bin.hit{animation:hit .5s}
+  @keyframes hit{0%{transform:scale(1)}40%{transform:scale(1.07)}100%{transform:scale(1)}}
+  .card{background:#fff;border:5px solid #D9C7AA;border-radius:28px;padding:34px 34px;min-height:300px;display:flex;flex-direction:column;justify-content:center;gap:16px;
+    box-shadow:0 10px 0 #E9DCC6;font-size:44px;line-height:1.5;font-weight:700;text-align:center;position:relative;touch-action:none;cursor:grab}
+  .card.pop{animation:pop .45s cubic-bezier(.2,1.4,.4,1) both}
+  @keyframes pop{0%{transform:scale(.3);opacity:0}100%{transform:scale(1);opacity:1}}
+  .card.shake{animation:shake .45s}
+  @keyframes shake{20%{transform:translateX(-14px)}40%{transform:translateX(14px)}60%{transform:translateX(-9px)}80%{transform:translateX(9px)}}
+  .card.flyL{transition:transform .45s ease-in, opacity .45s;transform:translateX(-120%) scale(.3);opacity:0}
+  .card.flyR{transition:transform .45s ease-in, opacity .45s;transform:translateX(120%) scale(.3);opacity:0}
+  .spk{font-size:30px;border:none;background:#F3E9DA;border-radius:999px;width:56px;height:56px;cursor:pointer;align-self:center}
+  .fb{min-height:64px;font-size:30px;text-align:center;max-width:1200px}
+  .fb.ok{color:var(--ok)} .fb.no{color:var(--no)}
+  .row{display:flex;gap:14px;justify-content:center;align-items:center}
+  .dots{display:flex;gap:8px}
+  .dot{width:22px;height:22px;border-radius:50%;background:#E9DCC6}
+  .dot.done{background:#7DBF3B}.dot.now{background:#E07A3B}
+  .start{text-align:center;display:flex;flex-direction:column;gap:22px;align-items:center}
+  .start .big{font-size:64px;font-weight:900}
+  .start p{font-size:30px;margin:0;color:var(--muted)}
+  .rule{display:flex;gap:30px;font-size:30px}
+  .rule div{padding:16px 28px;border-radius:22px}
+  .end{width:100%;max-width:1500px;display:grid;grid-template-columns:1fr 1fr;gap:28px}
+  .col{border-radius:28px;padding:22px 26px}
+  .col h2{margin:0 0 10px;font-size:40px}
+  .col li{font-size:28px;line-height:1.5;margin:6px 0}
+  .ghost{position:fixed;pointer-events:none;z-index:9;opacity:.9;max-width:520px}
+</style>
+</head>
+<body>
+<header>
+  <h1>🍔 道理還是例子？</h1>
+  <div class="chips" id="who"></div>
+  <span class="sp"></span>
+  <div class="dots" id="dots"></div>
+  <button class="btn" id="restart">重新開始</button>
+</header>
+<div id="app"></div>
+
+<script>
+/* ===== 題目：課文第1、4段的「道理」與第2、3段的「例子」 ===== */
+const CARDS = [
+  {t:'只有在每一次的挫折中勇往直前，才能磨練出堅強的意志。', a:'dl'},
+  {t:'人生的道路上往往崎嶇不平，甚至困境重重。', a:'dl'},
+  {t:'當挫折來臨時，可以接受挫折的敲擊鍛鍊，以正向的心態面對逆境。', a:'dl'},
+  {t:'正向面對逆境，調整自己，進而成長壯大。', a:'dl'},
+  {t:'陳念琴在里約奧運十六強止步，陷入低潮。', a:'ex'},
+  {t:'陳念琴治療癌症時，仍堅持不斷的訓練。', a:'ex'},
+  {t:'陳念琴終於在巴黎奧運獲得銅牌。', a:'ex'},
+  {t:'仙人掌發展出肥厚的莖存放水分。', a:'ex'},
+  {t:'落葉樹在秋冬時節落葉，將能量存起來。', a:'ex'},
+  {t:'椰子靠著厚厚的外皮保護種子。', a:'ex'},
+];
+const NAME = {dl:'道理', ex:'例子'};
+const HINT = {
+  dl:['這句話有說到某一個人或某一種植物嗎？','這句話是在告訴「每個人」遇到挫折時應該怎麼做，所以是…？'],
+  ex:['這句話有說到某一個人或某一種植物嗎？是誰？','有說到「誰」做了什麼事，就是在舉例子喔！'],
+};
+const PLAYERS = ['吃炮','林哲'];
+const $ = s => document.querySelector(s);
+const app = $('#app');
+const shuffle = a => { a = a.slice(); for(let i=a.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; } return a; };
+const esc = s => s.replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+/* 朗讀 */
+let voice = null;
+const pickVoice = () => { const vs = speechSynthesis.getVoices(); voice = vs.find(v=>/zh[-_]TW/i.test(v.lang)) || vs.find(v=>/zh/i.test(v.lang)) || null; };
+if('speechSynthesis' in window){ pickVoice(); speechSynthesis.onvoiceschanged = pickVoice; }
+const speak = t => { try{ speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(t); u.lang='zh-TW'; u.rate=.85; if(voice) u.voice=voice; speechSynthesis.speak(u); }catch(e){} };
+
+/* 音效 */
+let ac = null;
+const tone = (f, d, type='sine', when=0) => { try{ ac = ac || new (window.AudioContext||window.webkitAudioContext)(); const o=ac.createOscillator(), g=ac.createGain();
+  o.type=type; o.frequency.value=f; g.gain.setValueAtTime(.18, ac.currentTime+when); g.gain.exponentialRampToValueAtTime(.001, ac.currentTime+when+d);
+  o.connect(g); g.connect(ac.destination); o.start(ac.currentTime+when); o.stop(ac.currentTime+when+d); }catch(e){} };
+const ding = () => { tone(784,.15); tone(1047,.25,'sine',.12); };
+const buzz = () => tone(180,.25,'square');
+
+/* 狀態 */
+let S;
+let usePlayers = [true, true];
+const players = () => PLAYERS.filter((_,i)=>usePlayers[i]);
+function reset(){ S = {deck: shuffle(CARDS), i:0, wrong:0, sorted:{dl:[], ex:[]}, turn:0}; }
+
+function drawWho(){
+  const ps = players();
+  $('#who').innerHTML = PLAYERS.map((p,i)=>`<span class="chip ${usePlayers[i]?'on':''} ${usePlayers[i] && S && S.i < S.deck.length && ps[S.turn % ps.length]===p ? 'turn':''}" data-i="${i}">🔍 ${p}</span>`).join('');
+  document.querySelectorAll('#who .chip').forEach(c => c.onclick = () => { const i=+c.dataset.i; usePlayers[i]=!usePlayers[i]; if(!usePlayers.some(Boolean)) usePlayers[i]=true; drawWho(); });
+}
+function drawDots(){
+  $('#dots').innerHTML = S.deck.map((_,k)=>`<span class="dot ${k<S.i?'done':k===S.i?'now':''}"></span>`).join('');
+}
+
+function startScreen(){
+  reset(); drawWho(); drawDots();
+  app.innerHTML = `<div class="start">
+    <div class="big">這句話是「道理」還是「例子」？</div>
+    <div class="rule"><div style="background:var(--bread)">🍞 <b>道理</b>：告訴大家應該怎麼做（麵包）</div>
+      <div style="background:var(--meat);color:#fff">🥩 <b>例子</b>：說「誰」做了什麼事（料）</div></div>
+    <p>點一下左邊或右邊，也可以把句子拖過去。</p>
+    <button class="btn main" id="go">開始 ▶</button></div>`;
+  $('#go').onclick = () => { speak('這句話是道理還是例子？'); play(); };
+}
+
+function play(){
+  if(S.i >= S.deck.length) return endScreen();
+  S.wrong = 0;
+  const c = S.deck[S.i], ps = players(), who = ps[S.turn % ps.length];
+  drawWho(); drawDots();
+  app.innerHTML = `
+    <div class="q">輪到 <b style="color:#E07A3B">${who}</b>：這句話是道理還是例子？</div>
+    <div class="stage">
+      <div class="bin dl" data-a="dl"><div class="ic">🍞</div><div class="big">道理</div><div class="sub">麵包（論點）</div><div class="cnt">${S.sorted.dl.length} 張</div></div>
+      <div class="card pop" id="card"><div>${esc(c.t)}</div><button class="spk" id="spk" title="唸給我聽">🔊</button></div>
+      <div class="bin ex" data-a="ex"><div class="ic">🥩</div><div class="big">例子</div><div class="sub">料（論據）</div><div class="cnt">${S.sorted.ex.length} 張</div></div>
+    </div>
+    <div class="fb" id="fb"></div>
+    <div class="row" id="ctl"><button class="btn" id="hint">💡 提示</button></div>`;
+  $('#spk').onclick = e => { e.stopPropagation(); speak(c.t); };
+  document.querySelectorAll('.bin').forEach(b => b.onclick = () => answer(b.dataset.a));
+  $('#hint').onclick = () => { const h = HINT[c.a][Math.min(S.wrong, 1)]; $('#fb').className='fb'; $('#fb').textContent='💡 '+h; speak(h); };
+  bindDrag(c);
+}
+
+function answer(a){
+  const c = S.deck[S.i], card = $('#card'), fb = $('#fb');
+  if(!card || card.dataset.done) return;
+  if(a === c.a){
+    card.dataset.done = 1; ding();
+    const bin = document.querySelector(`.bin[data-a="${a}"]`); bin.classList.add('hit');
+    card.classList.add(a==='dl' ? 'flyL' : 'flyR');
+    S.sorted[a].push(c.t);
+    const msg = a==='dl' ? '答對了！這句在告訴我們應該怎麼做，是「道理」。' : '答對了！這句在說「誰」做了什麼事，是「例子」。';
+    fb.className='fb ok'; fb.textContent='✔ '+msg; speak(msg.replace('！','，'));
+    $('#ctl').innerHTML = `<button class="btn main" id="nx">${S.i+1 < S.deck.length ? '下一句 ▶' : '看結果 ▶'}</button>`;
+    $('#nx').onclick = () => { S.i++; S.turn++; play(); };
+  }else{
+    S.wrong++; buzz(); card.classList.remove('shake'); void card.offsetWidth; card.classList.add('shake');
+    const h = HINT[c.a][Math.min(S.wrong-1, 1)];
+    fb.className='fb no'; fb.textContent='再想想看：'+h; speak('再想想看，'+h);
+    if(S.wrong >= 2) document.querySelector(`.bin[data-a="${c.a}"]`).classList.add('glow');
+  }
+}
+
+/* 拖曳：拖到左邊或右邊的框放開就作答 */
+function bindDrag(c){
+  const card = $('#card'); let ghost = null, sx = 0, sy = 0, moved = false;
+  card.addEventListener('pointerdown', e => {
+    if(e.target.closest('.spk')) return;
+    sx = e.clientX; sy = e.clientY; moved = false;
+    const move = ev => {
+      if(!moved && Math.hypot(ev.clientX-sx, ev.clientY-sy) < 12) return;
+      if(!moved){ moved = true; ghost = card.cloneNode(true); ghost.classList.remove('pop'); ghost.classList.add('ghost'); ghost.style.width = card.offsetWidth*0.7+'px'; ghost.style.fontSize='32px'; document.body.appendChild(ghost); card.style.opacity=.35; }
+      ghost.style.left = (ev.clientX - ghost.offsetWidth/2) + 'px'; ghost.style.top = (ev.clientY - 60) + 'px';
+      document.querySelectorAll('.bin').forEach(b => { const r=b.getBoundingClientRect(); b.classList.toggle('glow', ev.clientX>r.left && ev.clientX<r.right && ev.clientY>r.top && ev.clientY<r.bottom); });
+    };
+    const up = ev => {
+      window.removeEventListener('pointermove', move); window.removeEventListener('pointerup', up);
+      if(!moved) return;
+      if(ghost) ghost.remove(); card.style.opacity='';
+      let hit = null;
+      document.querySelectorAll('.bin').forEach(b => { const r=b.getBoundingClientRect(); if(ev.clientX>r.left && ev.clientX<r.right && ev.clientY>r.top && ev.clientY<r.bottom) hit=b.dataset.a; b.classList.remove('glow'); });
+      if(hit) answer(hit);
+    };
+    window.addEventListener('pointermove', move); window.addEventListener('pointerup', up);
+  });
+}
+
+function endScreen(){
+  drawWho(); drawDots();
+  app.innerHTML = `
+    <div class="q" style="font-size:40px;color:var(--ink)">🎉 全部分好了！</div>
+    <div class="end">
+      <div class="col" style="background:var(--bread)"><h2>🍞 道理（麵包）</h2><ul>${S.sorted.dl.map(t=>`<li>${esc(t)}</li>`).join('')}</ul></div>
+      <div class="col" style="background:var(--meat);color:#fff"><h2>🥩 例子（料）</h2><ul>${S.sorted.ex.map(t=>`<li>${esc(t)}</li>`).join('')}</ul></div>
+    </div>
+    <div class="fb ok">道理放在上下兩片麵包（論點、重申論點），例子是中間的料（論據）。</div>
+    <div class="row"><button class="btn main" id="again">再玩一次 ↻</button></div>`;
+  speak('全部分好了！道理是麵包，例子是中間的料。');
+  $('#again').onclick = () => { reset(); play(); };
+}
+
+$('#restart').onclick = startScreen;
+startScreen();
+</script>
+</body>
+</html>
