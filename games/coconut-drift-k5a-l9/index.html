@@ -43,7 +43,18 @@
   <radialGradient id="gGlow"><stop offset="0" stop-color="#FFF1B0" stop-opacity=".9"/><stop offset="1" stop-color="#FFF1B0" stop-opacity="0"/></radialGradient>
   <linearGradient id="gRay" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF" stop-opacity=".22"/><stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/></linearGradient>
   <filter id="soft" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="6"/></filter>
-  <clipPath id="cutClip"><rect x="0" y="-200" width="200" height="400"/></clipPath>
+  <clipPath id="clipL"><rect x="-200" y="-200" width="200" height="400"/></clipPath>
+  <clipPath id="clipR"><rect x="0" y="-200" width="200" height="400"/></clipPath>
+  <g id="xsec">
+    <circle r="150" fill="#4E6B2A"/>
+    <circle r="142" fill="url(#gHusk)"/>
+    <g id="fibers"></g>
+    <path id="wet" fill="#3D8DB8" opacity="0" fill-rule="evenodd"/>
+    <circle r="88" fill="#5A3A1E"/>
+    <circle r="76" fill="url(#gMeat)"/>
+    <circle r="58" fill="url(#gWater)"/>
+    <circle id="seedGlow" r="120" fill="url(#gGlow)" opacity="0"/>
+  </g>
   <clipPath id="underClip"><rect x="-400" y="470" width="2400" height="500"/></clipPath>
   <g id="cocoShape">
     <ellipse rx="27" ry="24" fill="url(#gCocoG)"/>
@@ -104,17 +115,9 @@
       <path d="M-95,-80 Q-40,-128 30,-132" stroke="#C9D28A" stroke-width="12" fill="none" opacity=".35" stroke-linecap="round"/>
       <circle cx="96" cy="-20" r="10" fill="#33260F" opacity=".55"/>
     </g>
-    <g id="cut" opacity="0" clip-path="url(#cutClip)">
-      <circle r="150" fill="#4E6B2A"/>
-      <circle r="142" fill="url(#gHusk)"/>
-      <g id="fibers"></g>
-      <path id="wet" fill="#3D8DB8" opacity="0" fill-rule="evenodd"/>
-      <circle r="88" fill="#5A3A1E"/>
-      <circle r="76" fill="url(#gMeat)"/>
-      <circle r="58" fill="url(#gWater)"/>
-      <circle id="seedGlow" r="120" fill="url(#gGlow)" opacity="0"/>
-      <line x1="0" y1="-150" x2="0" y2="150" stroke="#2F2210" stroke-width="3" opacity=".5"/>
-    </g>
+    <g id="halfL" opacity="0"><g clip-path="url(#clipL)"><use href="#xsec"/></g><line x1="0" y1="-150" x2="0" y2="150" stroke="#3A2A12" stroke-width="3" opacity=".35"/></g>
+    <g id="halfR" opacity="0"><g clip-path="url(#clipR)"><use href="#xsec"/></g><line x1="0" y1="-150" x2="0" y2="150" stroke="#3A2A12" stroke-width="3" opacity=".35"/></g>
+    <line id="cutLine" x1="0" y1="-160" x2="0" y2="-160" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round" opacity="0"/>
   </g>
   <g clip-path="url(#underClip)"><rect x="-400" y="460" width="2400" height="500" fill="#0D5A8A" opacity=".28"/></g>
   <path id="surf" fill="none" stroke="#FFFFFF" stroke-width="4" opacity=".7"/>
@@ -130,7 +133,6 @@
   <button class="btn" data-s="1">第2段</button>
   <button class="btn" data-s="2">第3段</button>
   <button class="btn" id="pause">⏸ 暫停</button>
-  <button class="btn" id="snd">🔊 音效：開</button>
   <div class="prog"><span><i></i></span><span><i></i></span><span><i></i></span></div>
 </div>
 </div>
@@ -273,7 +275,12 @@ function scene2(t){
   const tilt = Math.sin(t*1.3)*5 - hit*14;
   $('#bigCoco').setAttribute('transform', `translate(800,${(W0 + 10 + bob).toFixed(1)}) rotate(${tilt.toFixed(1)})`);
   // 切面：看到厚厚的外皮
-  $('#cut').setAttribute('opacity', ease(seg(t, 4.4, 5.8)).toFixed(3));
+  const cl = seg(t, 4.0, 4.7), op = ease(seg(t, 4.7, 5.6)), sep = ease(seg(t, 4.8, 6.0))*95;
+  $('#cutLine').setAttribute('y2', (-160 + cl*320).toFixed(1));
+  $('#cutLine').setAttribute('opacity', (cl > 0 ? (1 - op) : 0).toFixed(2));
+  $('#cocoOuter').setAttribute('opacity', (1 - op).toFixed(2));
+  $('#halfL').setAttribute('opacity', op.toFixed(2)); $('#halfR').setAttribute('opacity', op.toFixed(2));
+  $('#halfL').setAttribute('transform', `translate(${(-sep).toFixed(1)},0)`); $('#halfR').setAttribute('transform', `translate(${sep.toFixed(1)},0)`);
   // 海水只滲進外皮，到不了裡面的種子
   const wet = ease(seg(t, 6.2, 9.6)); const rin = lerp(142, 92, wet);
   $('#wet').setAttribute('d', `M142,0 A142,142 0 1,0 -142,0 A142,142 0 1,0 142,0 Z M${rin},0 A${rin},${rin} 0 1,1 ${-rin},0 A${rin},${rin} 0 1,1 ${rin},0 Z`);
@@ -383,17 +390,17 @@ function start(s, all){
 function markBtn(){
   document.querySelectorAll('[data-s]').forEach(b => b.classList.toggle('on', playing && !playAll && +b.dataset.s === cur));
   $('#all').classList.toggle('on', playing && playAll);
-  $('#pause').textContent = (!playing && pausedAt !== null) ? '▶ 繼續' : '⏸ 暫停';
+  $('#pause').textContent = playing ? '⏸ 暫停' : '▶ 播放';
 }
 $('#all').onclick = () => start(0, true);
 document.querySelectorAll('[data-s]').forEach(b => b.onclick = () => start(+b.dataset.s, false));
 $('#pause').onclick = () => {
   if(playing){ playing = false; pausedAt = performance.now() - t0; cancelAnimationFrame(raf); if(AC) AC.suspend(); }
   else if(pausedAt !== null){ playing = true; t0 = performance.now() - pausedAt; pausedAt = null; if(AC) AC.resume(); raf = requestAnimationFrame(frame); }
+  else start(playAll ? 0 : cur, playAll || cur === 0 && !lastT);
   markBtn();
 };
-$('#snd').onclick = () => { soundOn = !soundOn; $('#snd').textContent = soundOn ? '🔊 音效：開' : '🔇 音效：關'; if(master) master.gain.setTargetAtTime(soundOn ? .9 : 0, AC.currentTime, .1); };
-scene1(0);
+scene1(0); markBtn();
 </script>
 </body>
 </html>
