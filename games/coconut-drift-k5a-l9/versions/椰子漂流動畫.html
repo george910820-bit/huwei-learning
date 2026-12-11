@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>椰子漂流動畫｜在挫折中成長</title>
+<style>
+  :root{--title:'Noto Sans CJK TC','Noto Sans TC','PingFang TC','Microsoft JhengHei',sans-serif}
+  html,body{margin:0;height:100%;background:#0E2A3F;font-family:var(--title);overflow:hidden}
+  #wrap{position:fixed;inset:0;display:flex;flex-direction:column}
+  svg{flex:1;width:100%;height:100%;display:block}
+  #bar{display:flex;gap:14px;justify-content:center;align-items:center;padding:12px;background:rgba(255,255,255,.92)}
+  .btn{font-family:var(--title);font-size:24px;padding:10px 22px;border-radius:999px;border:3px solid #D9C7AA;background:#fff;color:#3A2A1A;cursor:pointer}
+  .btn.main{background:#E07A3B;border-color:#C2622A;color:#fff}
+  .btn.on{outline:4px solid #FFE45C}
+  .prog{display:flex;gap:8px;margin-left:12px}
+  .prog span{width:70px;height:12px;border-radius:999px;background:#E9DCC6;overflow:hidden;position:relative}
+  .prog span i{position:absolute;inset:0;width:0;background:#7DBF3B}
+</style>
+</head>
+<body>
+<div id="wrap">
+<svg id="sv" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="skyDay" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7EC8F2"/><stop offset="1" stop-color="#D8F1FF"/></linearGradient>
+    <linearGradient id="sea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2E9CCA"/><stop offset="1" stop-color="#145B86"/></linearGradient>
+    <radialGradient id="cocoG" cx=".4" cy=".35" r=".7"><stop offset="0" stop-color="#9A6A3A"/><stop offset="1" stop-color="#5E3A1A"/></radialGradient>
+    <radialGradient id="huskG" cx=".5" cy=".5" r=".5"><stop offset=".55" stop-color="#C9A46A"/><stop offset="1" stop-color="#7A5226"/></radialGradient>
+    <clipPath id="halfR"><rect x="0" y="-400" width="400" height="800"/></clipPath>
+  </defs>
+
+  <!-- 天空與日夜 -->
+  <rect width="1600" height="900" fill="url(#skyDay)"/>
+  <circle id="sun" cx="1300" cy="160" r="70" fill="#FFD54A"/>
+  <rect id="night" width="1600" height="900" fill="#0B1E3A" opacity="0"/>
+  <g id="moonG" opacity="0"><circle cx="0" cy="0" r="55" fill="#FFF6C8"/><circle cx="22" cy="-12" r="48" fill="#0B1E3A"/></g>
+  <g id="stars" opacity="0"></g>
+
+  <!-- 場景一、三的沙灘與椰子樹 -->
+  <g id="beachL">
+    <path d="M-50,900 L-50,600 Q220,560 520,640 Q620,670 700,900 Z" fill="#F2D59A"/>
+    <path d="M300,640 C290,520 300,420 330,300" stroke="#8A5A2B" stroke-width="26" fill="none" stroke-linecap="round"/>
+    <g transform="translate(330,300)">
+      <path d="M0,0 C-80,-40 -160,-10 -210,50" stroke="#3E8E2F" stroke-width="22" fill="none" stroke-linecap="round"/>
+      <path d="M0,0 C80,-50 170,-20 220,40" stroke="#3E8E2F" stroke-width="22" fill="none" stroke-linecap="round"/>
+      <path d="M0,0 C-40,-90 -120,-120 -170,-110" stroke="#4FA33B" stroke-width="20" fill="none" stroke-linecap="round"/>
+      <path d="M0,0 C50,-90 130,-120 180,-100" stroke="#4FA33B" stroke-width="20" fill="none" stroke-linecap="round"/>
+      <circle cx="-18" cy="14" r="20" fill="url(#cocoG)"/><circle cx="16" cy="18" r="20" fill="url(#cocoG)"/>
+    </g>
+  </g>
+  <g id="beachR" transform="translate(1800,0)">
+    <path d="M1700,900 L1700,605 Q1350,570 1010,650 Q930,672 880,900 Z" fill="#F2D59A"/>
+  </g>
+
+  <!-- 海 -->
+  <path id="seaBack" fill="#4BB3DD" opacity=".85"/>
+  <g id="cocoSmall"><circle r="26" fill="url(#cocoG)"/><circle cx="-8" cy="-9" r="6" fill="#B88B58" opacity=".6"/></g>
+  <g id="sprout" opacity="0"></g>
+  <path id="seaFront" fill="url(#sea)"/>
+  <g id="splashS"></g>
+
+  <!-- 場景二：特寫 -->
+  <g id="close" opacity="0">
+    <rect width="1600" height="900" fill="#1B6FA0"/>
+    <path id="cSeaBack" fill="#2A8CC2"/>
+    <g id="cCoco">
+      <circle r="170" fill="url(#cocoG)"/>
+      <path d="M-120,-60 Q-60,-140 30,-150" stroke="#B88B58" stroke-width="14" fill="none" opacity=".45" stroke-linecap="round"/>
+      <g id="cut" opacity="0" clip-path="url(#halfR)">
+        <circle r="170" fill="url(#huskG)"/>
+        <g id="fibers"></g>
+        <circle r="78" fill="#6B4423"/>
+        <circle r="66" fill="#FFFDF4"/>
+        <circle id="seedGlow" r="66" fill="none" stroke="#FFE45C" stroke-width="8" opacity="0"/>
+      </g>
+    </g>
+    <path id="cSeaFront" fill="#145B86" opacity=".92"/>
+    <g id="drops"></g>
+    <g id="cSplash"></g>
+  </g>
+</svg>
+<div id="bar">
+  <button class="btn main" id="all">▶ 播放全部</button>
+  <button class="btn" data-s="0">第1段</button>
+  <button class="btn" data-s="1">第2段</button>
+  <button class="btn" data-s="2">第3段</button>
+  <button class="btn" id="pause">⏸ 暫停</button>
+  <div class="prog"><span><i></i></span><span><i></i></span><span><i></i></span></div>
+</div>
+</div>
+
+<script>
+const $ = s => document.querySelector(s);
+const NS = 'http://www.w3.org/2000/svg';
+const el = (tag, at, parent) => { const e = document.createElementNS(NS, tag); for(const k in at) e.setAttribute(k, at[k]); if(parent) parent.appendChild(e); return e; };
+const clamp = (x,a=0,b=1) => Math.max(a, Math.min(b, x));
+const ease = x => x<.5 ? 2*x*x : 1-Math.pow(-2*x+2,2)/2;
+const seg = (t, a, b) => clamp((t-a)/(b-a));
+const DUR = [14, 11, 12];
+
+/* 星星、椰子纖維 */
+for(let i=0;i<60;i++) el('circle', {cx: Math.random()*1600, cy: Math.random()*420, r: Math.random()*2.2+.8, fill:'#fff'}, $('#stars'));
+for(let a=0;a<360;a+=9){ const r1=90, r2=165, rad=a*Math.PI/180;
+  el('line', {x1: Math.cos(rad)*r1, y1: Math.sin(rad)*r1, x2: Math.cos(rad+.08)*r2, y2: Math.sin(rad+.08)*r2, stroke:'#8A6033', 'stroke-width':3, opacity:.55}, $('#fibers')); }
+
+function wavePath(base, amp, len, phase, h=900){
+  let d = `M-20,${h} L-20,${base}`;
+  for(let x=-20; x<=1640; x+=20) d += ` L${x},${(base + Math.sin(x/len + phase)*amp).toFixed(1)}`;
+  return d + ` L1640,${h} Z`;
+}
+const seaY = (x, base, amp, len, phase) => base + Math.sin(x/len + phase)*amp;
+
+/* 日夜：k 從 0 到 n 循環 */
+function dayNight(k){
+  const c = (k % 1); const night = Math.sin(c*Math.PI); // 0 白天 → 1 夜晚 → 0
+  $('#night').setAttribute('opacity', (night*.78).toFixed(3));
+  $('#stars').setAttribute('opacity', (night*.9).toFixed(3));
+  const mx = 300 + c*1000, my = 260 - Math.sin(c*Math.PI)*120;
+  $('#moonG').setAttribute('transform', `translate(${mx},${my})`); $('#moonG').setAttribute('opacity', night.toFixed(3));
+  $('#sun').setAttribute('opacity', (1-night).toFixed(3));
+}
+function resetSky(){ $('#night').setAttribute('opacity',0); $('#stars').setAttribute('opacity',0); $('#moonG').setAttribute('opacity',0); $('#sun').setAttribute('opacity',1); $('#sun').setAttribute('cx',1300); }
+
+function splash(g, x, y, p, big){
+  g.innerHTML = ''; if(p<=0 || p>=1) return;
+  const n = big ? 9 : 6;
+  for(let i=0;i<n;i++){ const ang = Math.PI*(1 + i/(n-1)); const r = (big?220:70)*p;
+    el('circle', {cx: x + Math.cos(ang)*r, cy: y + Math.sin(ang)*r*(big?1.1:1.3) , r: (big?22:9)*(1-p*.6), fill:'#E8F7FF', opacity: (1-p).toFixed(2)}, g); }
+}
+
+/* 場景一：掉進海裡、漂流好幾個月（困難） */
+function scene1(t){
+  $('#close').setAttribute('opacity',0); resetSky();
+  const ph = t*1.6;
+  // 沙灘往左移（漂離岸邊）
+  const pan = ease(seg(t, 5, 9)) * -900;
+  $('#beachL').setAttribute('transform', `translate(${pan},0)`);
+  $('#beachR').setAttribute('transform', 'translate(1800,0)');
+  // 潮水：先漲到沙灘上
+  const tide = 700 - ease(seg(t, 2.4, 4.2))*60;
+  $('#seaBack').setAttribute('d', wavePath(tide-18, 10, 70, ph+1));
+  $('#seaFront').setAttribute('d', wavePath(tide, 14, 90, ph));
+  // 椰子：樹上 → 掉到沙上 → 被潮水捲走 → 海上漂
+  let x, y;
+  if(t < 1.2){ x = 312 + pan; y = 314; }
+  else if(t < 2.2){ const p = (t-1.2)/1; x = 312 + p*60 + pan; y = 314 + p*p*306; }
+  else if(t < 2.6){ const p = (t-2.2)/.4; x = 372 + p*20 + pan; y = 620 - Math.sin(p*Math.PI)*25; }
+  else { const p = ease(seg(t, 2.8, 6)); x = 392 + p*420 + pan*0 + (t>2.8 ? 0 : 0); x = 392 + p*420; y = seaY(x, tide, 14, 90, ph) - 14; }
+  if(t >= 2.8 && t < 6){ x = x + pan * (1 - seg(t,2.8,6)) * 0; }
+  $('#cocoSmall').setAttribute('transform', `translate(${x},${y}) rotate(${(t*40)%360})`);
+  $('#sprout').setAttribute('opacity', 0);
+  // 日夜交替三次（好幾個月）
+  if(t > 6){ const k = seg(t, 6, 14) * 3; dayNight(k); $('#sun').setAttribute('cx', 300 + (k%1)*1000); }
+  splash($('#splashS'), x, y, seg(t, 2.6, 3.4), false);
+}
+
+/* 場景二：浪打不壞，厚厚的外皮保護種子（怎麼做） */
+function scene2(t){
+  $('#close').setAttribute('opacity', clamp(t/0.6));
+  const ph = t*1.4;
+  const bob = Math.sin(t*2.2)*14;
+  $('#cSeaBack').setAttribute('d', wavePath(560, 22, 110, ph+2));
+  $('#cSeaFront').setAttribute('d', wavePath(600, 26, 130, ph));
+  $('#cCoco').setAttribute('transform', `translate(800,${470+bob}) rotate(${Math.sin(t)*6})`);
+  // 大浪一次次打過來
+  const hits = [0.8, 2.3, 3.8];
+  let sp = 0, sx = 800; hits.forEach((h,i) => { const p = seg(t, h, h+1.1); if(p>0 && p<1){ sp = p; sx = i%2 ? 960 : 640; } });
+  splash($('#cSplash'), sx, 360+bob, sp, true);
+  // 切面：厚外皮＋裡面的種子
+  const cut = ease(seg(t, 5, 6.2));
+  $('#cut').setAttribute('opacity', cut.toFixed(3));
+  // 水滴打到外皮就彈開
+  const g = $('#drops'); g.innerHTML = '';
+  if(t > 6.4){
+    for(let i=0;i<7;i++){
+      const life = ((t - 6.4) * 0.9 + i/7) % 1;
+      const ang = -Math.PI/2 + (i-3)*0.32;
+      const R0 = 360, Rhit = 175;
+      let r = life < .55 ? R0 - (R0-Rhit)*(life/.55) : Rhit + (life-.55)/.45*120;
+      const out = life >= .55;
+      const a2 = out ? ang + (i%2?.25:-.25)*(life-.55)*2 : ang;
+      el('ellipse', {cx: 800 + Math.cos(a2)*r, cy: 470 + bob + Math.sin(a2)*r, rx: 10, ry: 15, fill:'#6FC8F5', opacity: (out ? 1-(life-.55)/.45 : 1).toFixed(2)}, g);
+    }
+    $('#seedGlow').setAttribute('opacity', (0.5 + Math.sin(t*4)*0.4).toFixed(2));
+  } else $('#seedGlow').setAttribute('opacity', 0);
+}
+
+/* 場景三：沖上沙灘、生根發芽（結果） */
+function scene3(t){
+  $('#close').setAttribute('opacity', 1 - clamp(t/0.6));
+  resetSky();
+  $('#beachL').setAttribute('transform', 'translate(-1800,0)');
+  const ph = t*1.6;
+  const come = ease(seg(t, 0, 4));
+  $('#beachR').setAttribute('transform', `translate(${(1-come)*900},0)`);
+  const tide = 700;
+  $('#seaBack').setAttribute('d', wavePath(tide-18, 10, 70, ph+1));
+  $('#seaFront').setAttribute('d', wavePath(tide, 14, 90, ph));
+  // 椰子被浪推上沙灘
+  let x, y;
+  const bx = (1-come)*900;
+  if(t < 4){ x = 520 + come*560; y = seaY(x, tide, 14, 90, ph) - 14; }
+  else if(t < 5){ const p = ease(seg(t, 4, 5)); x = 1080 + p*70; y = (seaY(1080, tide, 14, 90, ph) - 14)*(1-p) + 628*p; }
+  else { x = 1150; y = 628; }
+  $('#cocoSmall').setAttribute('transform', `translate(${x},${y}) rotate(${t<5 ? (t*40)%360 : 200})`);
+  splash($('#splashS'), 1100, 650, seg(t, 3.8, 4.8), false);
+  // 發芽長成小椰子樹
+  const g = $('#sprout'); g.innerHTML = '';
+  const gr = ease(seg(t, 5.5, 11.5));
+  g.setAttribute('opacity', t > 5.5 ? 1 : 0);
+  if(gr > 0){
+    const h = 20 + gr*230;
+    el('path', {d:`M${x+6},${y-18} C${x+10},${y-18-h*.4} ${x-6},${y-18-h*.7} ${x+4},${y-18-h}`, stroke:'#6B8E23', 'stroke-width': 6+gr*10, fill:'none', 'stroke-linecap':'round'}, g);
+    const tx = x+4, ty = y-18-h, L = 30 + gr*120;
+    [[-1,-.2],[1,-.25],[-.7,-.9],[.7,-.95],[0,-1.2]].forEach(([dx,dy],i) => {
+      const lp = clamp(gr*1.6 - i*.12);
+      if(lp<=0) return;
+      el('path', {d:`M${tx},${ty} q${dx*L*.5*lp},${dy*L*.6*lp - 10} ${dx*L*lp},${(dy*L*.3+ 25)*lp}`, stroke:'#3E8E2F', 'stroke-width': 8+gr*8, fill:'none', 'stroke-linecap':'round'}, g);
+    });
+    // 根
+    if(gr > .2) for(let i=0;i<3;i++) el('path', {d:`M${x-4+i*6},${y+16} q${(i-1)*14},${18*gr} ${(i-1)*26},${34*gr}`, stroke:'#C9A46A', 'stroke-width':4, fill:'none', opacity:.9}, g);
+  }
+}
+
+const SCENES = [scene1, scene2, scene3];
+
+/* 播放控制 */
+let cur = 0, t0 = 0, playing = false, playAll = false, pausedAt = null, raf = 0;
+const bars = [...document.querySelectorAll('.prog i')];
+function frame(now){
+  if(!playing) return;
+  let t = (now - t0) / 1000;
+  if(t >= DUR[cur]){
+    SCENES[cur](DUR[cur]); bars[cur].style.width = '100%';
+    if(playAll && cur < 2){ cur++; t0 = now; t = 0; markBtn(); }
+    else { playing = false; markBtn(); return; }
+  }
+  SCENES[cur](t);
+  bars[cur].style.width = (t/DUR[cur]*100).toFixed(1) + '%';
+  raf = requestAnimationFrame(frame);
+}
+function start(s, all){
+  cancelAnimationFrame(raf); cur = s; playAll = all; playing = true; pausedAt = null;
+  bars.forEach((b,i) => b.style.width = (all ? (i < s ? '100%' : '0') : (i===s ? '0' : b.style.width)));
+  if(!all) bars.forEach((b,i) => { if(i!==s) b.style.width = '0'; });
+  t0 = performance.now(); markBtn(); raf = requestAnimationFrame(frame);
+}
+function markBtn(){
+  document.querySelectorAll('[data-s]').forEach(b => b.classList.toggle('on', playing && !playAll && +b.dataset.s === cur));
+  $('#all').classList.toggle('on', playing && playAll);
+  $('#pause').textContent = (playing || pausedAt===null) ? '⏸ 暫停' : '▶ 繼續';
+}
+$('#all').onclick = () => start(0, true);
+document.querySelectorAll('[data-s]').forEach(b => b.onclick = () => start(+b.dataset.s, false));
+$('#pause').onclick = () => {
+  if(playing){ playing = false; pausedAt = performance.now() - t0; cancelAnimationFrame(raf); }
+  else if(pausedAt !== null){ playing = true; t0 = performance.now() - pausedAt; pausedAt = null; raf = requestAnimationFrame(frame); }
+  markBtn();
+};
+// 開始畫面：椰子還在樹上
+scene1(0);
+</script>
+</body>
+</html>
