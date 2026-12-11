@@ -197,7 +197,18 @@ button{font-family:inherit;touch-action:manipulation}
 .hint{height:56px;padding:0 18px;border-radius:16px;border:0;background:#e1eecc;color:#3d472b;font-size:20px;font-weight:700;cursor:pointer}
 .nextbtn{position:absolute;right:110px;bottom:30px;width:96px;height:96px;border-radius:50%;border:0;background:#728157;box-shadow:0 6px 0 #56633f;display:grid;place-items:center;cursor:pointer;animation:pulse2 1.6s ease-in-out infinite}
 @keyframes pulse2{0%,100%{transform:scale(1)}50%{transform:scale(1.07)}}
-.bigx{position:absolute;inset:0;display:grid;place-items:center;font-size:300px;color:rgba(178,98,45,.55);font-weight:800;pointer-events:none;z-index:20}
+.bigx{position:absolute;inset:0;display:grid;place-items:center;font-size:300px;color:rgba(220,38,38,.8);font-weight:800;pointer-events:none;z-index:20}
+.tframe{position:absolute;display:grid;grid-template-columns:repeat(5,58px);grid-template-rows:repeat(2,58px);border:4px solid #c67139;border-radius:12px;background:#fff;overflow:hidden;z-index:2;transition:box-shadow .3s}
+.tframe i{border-right:2px solid #e0b38f;border-bottom:2px solid #e0b38f;transition:background .3s}
+.tframe i:nth-child(5n){border-right:0}.tframe i:nth-child(n+6){border-bottom:0}
+.tframe.on{box-shadow:0 0 0 8px rgba(198,113,57,.25)}
+.titem{position:absolute;z-index:4;cursor:grab;touch-action:none;border-radius:20px;background:#fff;border:3px solid #dcd3c4;box-shadow:0 5px 0 #dcd3c4;padding:8px;box-sizing:border-box}
+.titem.tg{border-color:var(--g);box-shadow:0 5px 0 var(--gd)}.titem.tb{border-color:var(--b);box-shadow:0 5px 0 var(--bd)}
+.titem img{width:100%;height:100%;display:block;pointer-events:none}
+.tpile{position:absolute;border-radius:16px;z-index:1;box-shadow:0 0 0 10px #ffc6a5,0 0 24px #f6a06b;background:#fff4ea}
+.dragimg{position:absolute;width:64px;height:64px;z-index:30;pointer-events:none;opacity:.9}
+.dragimg img{width:100%;height:100%}
+.item.inf .badge{min-width:22px;height:22px;font-size:14px;right:-6px;top:-9px;border-radius:11px}
 .side{position:fixed;right:10px;bottom:10px;z-index:60;display:flex;flex-direction:column;gap:8px}
 .sbtn{width:52px;min-height:48px;border-radius:12px;border:2px solid #dcd3c4;background:#f9f4ed;color:#645c50;font-size:13px;line-height:1.15;padding:4px 2px;cursor:pointer}
 .sbtn.on{border-color:#8fa073;background:#e1eecc;color:#3d472b}
@@ -214,7 +225,7 @@ button{font-family:inherit;touch-action:manipulation}
 .chip{min-height:44px;padding:8px 16px;border-radius:999px;border:2px solid #dcd3c4;background:#fff;color:#201e1d;font-size:16px;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
 .chip.big{min-height:54px;font-size:18px}
 .chip.sel{background:#c67139;border-color:#8c491a;color:#fff}
-.chip.ghost{background:transparent}
+.chip.ghost{background:transparent;position:static;width:auto;height:auto;z-index:auto;pointer-events:auto;opacity:1}
 .chip.same{align-self:flex-start;background:#e1eecc;border-color:#aebf92}
 .reward{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:20px;box-sizing:border-box}
 .rwtitle{font-family:"Caprasimo","PingFang TC","Noto Sans TC",serif;font-size:56px;color:#a8501c}
@@ -222,7 +233,7 @@ button{font-family:inherit;touch-action:manipulation}
 .rwimg{max-width:min(800px,92vw);max-height:62vh;border-radius:24px;box-shadow:0 12px 32px rgba(46,43,37,.22)}
 .again{height:64px;padding:0 34px;border-radius:999px;border:0;background:#c67139;color:#fff;font-size:24px;font-weight:700;box-shadow:0 5px 0 #8c491a;cursor:pointer}
 .teacher{max-width:900px;margin:0 auto;padding:20px 16px 60px;box-sizing:border-box;-webkit-user-select:text;user-select:text}
-.thead{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px}
+.thead{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:-20px -16px 14px;padding:14px 16px 12px;position:sticky;top:0;z-index:50;background:#f5ead8;box-shadow:0 6px 10px -8px rgba(46,43,37,.35)}
 .thead h1{font-family:"Caprasimo","PingFang TC","Noto Sans TC",serif;font-weight:400;color:#a8501c;margin:0;font-size:32px}
 .start{height:56px;padding:0 26px;border-radius:999px;border:0;background:#c67139;color:#fff;font-size:20px;font-weight:700;cursor:pointer;box-shadow:0 4px 0 #8c491a}
 .tcard{background:#fffaf2;border-radius:22px;padding:18px 20px;margin-bottom:16px;box-shadow:0 3px 10px rgba(46,43,37,.12)}
@@ -231,6 +242,24 @@ button{font-family:inherit;touch-action:manipulation}
 .ttitle{font-weight:700;margin:12px 0 6px}
 .tnote{font-size:14px;color:#645c50;margin:0 0 8px;line-height:1.5}
 .tnote.warn{color:#b2622d}
+.pick{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;padding:24px;box-sizing:border-box}
+.picktitle{font-family:"Caprasimo","PingFang TC","Noto Sans TC",serif;font-weight:400;font-size:52px;color:#a8501c;margin:0}
+.picklist{display:flex;flex-wrap:wrap;gap:18px;justify-content:center;max-width:900px}
+.pickbtn{min-width:200px;min-height:96px;padding:12px 26px;border-radius:26px;border:3px solid #dcd3c4;background:#fff;color:#201e1d;font-size:34px;font-weight:700;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;box-shadow:0 4px 0 #dcd3c4}
+.pickbtn.last{border-color:#c67139;background:#fff4ea;box-shadow:0 4px 0 #c67139}
+.pickbtn small{font-size:15px;font-weight:600;color:#a8501c}
+.pickform{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:center;background:#fffaf2;border-radius:22px;padding:16px 18px;box-shadow:0 3px 10px rgba(46,43,37,.12);max-width:640px}
+.pickform .tnote{width:100%;text-align:center;font-size:16px;margin:0}
+.tinput{min-height:44px;padding:6px 14px;border-radius:14px;border:2px solid #dcd3c4;background:#fff;font-size:18px;font-family:inherit;width:180px;box-sizing:border-box}
+.modechip{flex-direction:column;border-radius:18px;padding:8px 8px 6px;gap:4px}
+.modechip img{width:180px;height:auto;border-radius:10px;display:block;border:1px solid #e3d9c8;pointer-events:none}
+.modechip.sel img{border-color:#fff}
+.modesec{margin:18px 0 6px;padding:12px 16px 4px;border-radius:18px;background:#fff;border:2px solid #eadfcd}
+.modehead{display:flex;align-items:center;gap:12px;font-size:19px;font-weight:800;color:#a8501c;margin-bottom:2px}
+.modehead img{width:96px;border-radius:8px;border:1px solid #e3d9c8}
+.srow{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:10px 0;border-bottom:1px dashed #e3d9c8}
+.srow.hid{opacity:.55}
+.sbtn.who{font-weight:700;color:#8c491a;border-color:#e0a56a;background:#fff4ea;word-break:break-all}
 .toggle{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:6px 0;cursor:pointer}
 .track{flex:none;width:60px;height:34px;border-radius:17px;background:#dcd3c4;position:relative;transition:background .2s}
 .track i{position:absolute;left:4px;top:4px;width:26px;height:26px;border-radius:50%;background:#fff;transition:left .2s}
@@ -763,6 +792,161 @@ window.makeTangram = function (React) {
   };
 };
 </script>
+<script>/* 雲端同步（一年級數學遊戲共用）— 只新增鍵 tj.sync.v1、tj.device.v1，不改任何原有鍵名。
+   同步網址與同步碼不寫在程式裡：老師專區輸入，或用「設定連結」（#tjsync=…）存進這台裝置。 */
+window.TJSync = (function () {
+  'use strict';
+  const K = 'tj.sync.v1', KD = 'tj.device.v1', KST = 'tj.students.v1';
+  const SLOTS = [7, 16];            // 每天自動同步時間（點）
+  const MAXR = 2000;
+  const lsGet = (k, d) => { try { const v = localStorage.getItem(k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } };
+  const lsSet = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); return true; } catch (e) { return false; } };
+  const hash = s => { let x = 2166136261; for (let i = 0; i < s.length; i++) { x ^= s.charCodeAt(i); x = Math.imul(x, 16777619); } return (x >>> 0).toString(36); };
+  const strip = r => { const o = { ...r }; delete o.sid; return o; };
+  let cfg = null, running = false, timer = null, nextTry = 0;
+  const st = () => { const s = lsGet(K, {}) || {}; s.games = s.games || {}; return s; };
+  const save = s => lsSet(K, s);
+  const g = s => { const x = s.games[cfg.game] = s.games[cfg.game] || {}; x.since = x.since || 0; x.pushed = x.pushed || {}; x.cut = x.cut || {}; x.setU = x.setU || {}; return x; };
+  function dev() { let d = lsGet(KD, null); if (!d) { d = 'd' + Math.random().toString(36).slice(2, 8); lsSet(KD, d); } return d; }
+  function configured() { const s = st(); return !!(s.url && s.code); }
+  function notify() { if (cfg && cfg.onStatus) try { cfg.onStatus(); } catch (e) {} }
+  function setStatus(ok, msg, extra) { const s = st(); s.last = { t: Date.now(), ok, msg, ...(extra || {}) }; if (ok) s.okT = Date.now(); save(s); notify(); }
+  function readSetupHash() {
+    const m = /[#&]tjsync=([^&]+)/.exec(location.hash || ''); if (!m) return;
+    try { const o = JSON.parse(decodeURIComponent(m[1])); if (o && o.u && o.c) { const s = st(); s.url = String(o.u); s.code = String(o.c); save(s); } } catch (e) {}
+    try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {}
+  }
+  async function call(body) {
+    const s = st();
+    const res = await fetch(s.url, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ ...body, code: s.code }), redirect: 'follow' });
+    const j = await res.json();
+    if (!j || !j.ok) throw new Error(j && j.err === 'code' ? '同步碼不對' : '雲端回應錯誤');
+    return j;
+  }
+  const lastSlot = now => { const d = new Date(now); for (let back = 0; back < 2; back++) { for (let i = SLOTS.length - 1; i >= 0; i--) { const t = new Date(d.getFullYear(), d.getMonth(), d.getDate() - back, SLOTS[i]).getTime(); if (t <= now) return t; } } return 0; };
+  function tick() {
+    if (!cfg || running || !configured()) return;
+    const now = Date.now(); if (now < nextTry) return;
+    if ((st().okT || 0) < lastSlot(now)) sync(true);
+  }
+  async function sync(auto) {
+    if (!cfg || running) return;
+    if (!configured()) { setStatus(false, '還沒設定同步網址和同步碼'); return; }
+    if (navigator.onLine === false) { nextTry = Date.now() + 10 * 60000; setStatus(false, '沒連上網路，紀錄還在這台，等一下再試'); return; }
+    running = true; notify();
+    try {
+      const D = dev();
+      /* 1. 學生名單：沒有雲端代號的先用姓名配對 */
+      let ro = lsGet(KST, null) || {}; ro.list = Array.isArray(ro.list) ? ro.list : [];
+      if (!ro.list.some(x => x && x.id === 's1')) ro.list.unshift({ id: 's1', name: '', group: '', hidden: false });
+      const named = ro.list.filter(x => x && x.name);
+      const sr = await call({ op: 'students', list: named.map(x => ({ lid: x.id, uid: x.uid || null, name: x.name, group: x.group || '', hidden: !!x.hidden, u: x.u || 0 })) });
+      ro = lsGet(KST, null) || ro; ro.list = Array.isArray(ro.list) ? ro.list : [];
+      ro.list.forEach(x => { if (x && !x.uid && sr.map[x.id]) x.uid = sr.map[x.id]; });
+      let rosterChanged = false;
+      (sr.list || []).forEach(c => {
+        let x = ro.list.find(y => y.uid === c.uid);
+        if (!x) { // 其他裝置建立的學生：本機加一位
+          if (ro.list.some(y => y.name === c.name)) return;
+          const n = Math.max(1, ...ro.list.map(y => parseInt(String(y.id).slice(1), 10) || 0)) + 1;
+          x = { id: 's' + n, name: c.name, group: c.group || '', hidden: !!c.hidden, uid: c.uid, u: c.u || 0 }; ro.list.push(x); rosterChanged = true; return;
+        }
+        if ((c.u || 0) > (x.u || 0) && !ro.list.some(y => y !== x && y.name === c.name)) { x.name = c.name; x.group = c.group || ''; x.hidden = !!c.hidden; x.u = c.u; rosterChanged = true; }
+      });
+      lsSet(KST, ro);
+      /* 2. 紀錄與設定：推送新的或改過的 */
+      const s = st(), G = g(s);
+      const stus = ro.list.filter(x => x.uid);
+      const recs = [], sets = [], local = {};
+      stus.forEach(x => {
+        const key = cfg.recKey(x.id); let arr = lsGet(key, []); if (!Array.isArray(arr)) arr = [];
+        let stamped = false;
+        arr = arr.map(r => { if (r && typeof r === 'object' && !r.dev) { stamped = true; return { ...r, dev: D }; } return r; }).filter(r => r && typeof r === 'object' && r.t);
+        if (stamped) lsSet(key, arr);
+        local[x.uid] = { x, key, arr };
+        arr.forEach(r => { const k = r.dev + '_' + r.t, j = JSON.stringify(strip(r)), hh = hash(j); if (G.pushed[k] !== hh) recs.push({ k, uid: x.uid, t: r.t, dev: r.dev, j, h: hh, c: cfg.cols ? cfg.cols(r) : [] }); });
+        const sv = lsGet(cfg.setKey(x.id), null);
+        if (sv && sv._u && sv._u > (G.setU[x.uid] || 0)) sets.push({ uid: x.uid, u: sv._u, j: JSON.stringify(sv) });
+      });
+      const dr = await call({ op: 'data', game: cfg.game, title: cfg.title, colNames: cfg.colNames || [], dev: D, since: G.since, records: recs, settings: sets });
+      recs.forEach(r => { G.pushed[r.k] = r.h; });
+      sets.forEach(x => { G.setU[x.uid] = Math.max(G.setU[x.uid] || 0, x.u); });
+      /* 3. 拉取其他裝置的紀錄並合併（同一筆＝裝置代號＋作答時間） */
+      let down = 0, changed = rosterChanged;
+      const byUid = {};
+      (dr.records || []).forEach(c => { (byUid[c.uid] = byUid[c.uid] || []).push(c); });
+      Object.keys(byUid).forEach(uid => {
+        let L = local[uid];
+        if (!L) { const x = ro.list.find(y => y.uid === uid); if (!x) return; const key = cfg.recKey(x.id); L = local[uid] = { x, key, arr: lsGet(key, []) || [] }; }
+        const idx = {}; L.arr.forEach((r, i) => { idx[r.dev + '_' + r.t] = i; });
+        const cut = G.cut[L.key] || 0; let ch = false;
+        byUid[uid].forEach(c => {
+          let r; try { r = JSON.parse(c.j); } catch (e) { return; }
+          if (!r || !r.t || r.t < cut) return;
+          const hh = hash(c.j); r.sid = L.x.id;
+          const i = idx[c.k];
+          if (i == null) { L.arr.push(r); idx[c.k] = L.arr.length - 1; down++; ch = true; }
+          else if (hash(JSON.stringify(strip(L.arr[i]))) !== hh) { L.arr[i] = r; down++; ch = true; }
+          G.pushed[c.k] = hh;
+        });
+        if (ch) { L.arr.sort((a, b) => b.t - a.t); lsSet(L.key, L.arr.slice(0, MAXR)); changed = true; }
+      });
+      (dr.settings || []).forEach(c => {
+        const x = ro.list.find(y => y.uid === c.uid); if (!x) return;
+        const sk = cfg.setKey(x.id), sv = lsGet(sk, null);
+        if ((c.u || 0) > ((sv && sv._u) || 0)) { try { const o = JSON.parse(c.j); lsSet(sk, o); changed = true; } catch (e) {} }
+        G.setU[c.uid] = Math.max(G.setU[c.uid] || 0, c.u || 0);
+      });
+      G.since = dr.now || G.since;
+      save(s);
+      if (changed && cfg.onApplied) try { cfg.onApplied(); } catch (e) {}
+      const un = ro.list.filter(x => !x.name && !x.hidden).map(x => '學生' + String(x.id).slice(1));
+      running = false; nextTry = 0;
+      setStatus(true, (auto ? '自動同步完成' : '同步完成') + `：上傳 ${recs.length} 筆、下載 ${down} 筆` + (un.length ? `（${un.join('、')} 還沒有名字，取名後才會同步）` : ''));
+    } catch (e) {
+      running = false; nextTry = Date.now() + 10 * 60000;
+      setStatus(false, '同步沒有成功（' + (e && e.message ? e.message : '連線失敗') + '），紀錄還在這台，等一下再試');
+    }
+  }
+  function init(c) {
+    cfg = c; readSetupHash(); dev();
+    if (timer) clearInterval(timer);
+    timer = setInterval(tick, 60000);
+    setTimeout(tick, 3000);
+    window.addEventListener('online', () => { nextTry = 0; tick(); });
+    window.addEventListener('hashchange', () => { readSetupHash(); notify(); });
+  }
+  function cleared(key) { if (!cfg) return; const s = st(); g(s).cut[key] = Date.now(); save(s); }
+  function setConfig(url, code) { const s = st(); s.url = String(url || '').trim(); s.code = String(code || '').trim(); save(s); notify(); }
+  function clearConfig() { const s = st(); delete s.url; delete s.code; save(s); notify(); }
+  function setupLink() {
+    const s = st(); if (!s.url || !/^https?:/.test(location.protocol)) return '';
+    return location.origin + location.pathname + '#tjsync=' + encodeURIComponent(JSON.stringify({ u: s.url, c: s.code }));
+  }
+  const fmt = t => { const d = new Date(t), p = x => String(x).padStart(2, '0'); return `${p(d.getMonth() + 1)}/${p(d.getDate())} ${p(d.getHours())}:${p(d.getMinutes())}`; };
+  /* 老師專區卡片（h＝React.createElement） */
+  function panel(h, ui) {
+    const s = st(), on = configured();
+    const kids = [h('h2', { key: 'h' }, '☁️ 雲端同步')];
+    if (!on) {
+      kids.push(h('div', { key: 'n', className: 'tnote' }, '把這台的紀錄、學生名單和題目設定存到老師的 Google 試算表，大屏和平板就能看到同一份紀錄。請貼上試算表的同步網址和同步碼（只存在這台裝置）。'));
+      kids.push(h('div', { key: 'f', className: 'chips', style: { marginTop: 10 } },
+        h('input', { key: 'u', id: 'tjs-url', className: 'tinput', placeholder: '同步網址（https://script.google.com/…）', style: { minWidth: 320 } }),
+        h('input', { key: 'c', id: 'tjs-code', className: 'tinput', placeholder: '同步碼' }),
+        h('button', { key: 'b', className: 'chip sel', onClick: () => { const u = document.getElementById('tjs-url').value, c = document.getElementById('tjs-code').value; if (/^https:\/\//.test(u.trim()) && c.trim()) { setConfig(u, c); sync(false); } else setStatus(false, '請貼上 https 開頭的網址和同步碼'); } }, '儲存並同步')));
+    } else {
+      kids.push(h('div', { key: 'n', className: 'tnote' }, `下課按「立即同步」：上傳這台的新紀錄，同時下載其他裝置的紀錄。每天 ${SLOTS.map(x => x + ':00').join('、')} 過後，遊戲開著或第一次打開時會自動同步一次。測試帳號的紀錄和獎勵圖片不會上傳。`));
+      kids.push(h('div', { key: 'b', className: 'chips', style: { marginTop: 10 } },
+        h('button', { key: 's', className: 'chip sel', disabled: running, onClick: () => sync(false) }, running ? '同步中…' : '☁️ 立即同步'),
+        setupLink() ? h('button', { key: 'l', className: 'chip', onClick: () => { const l = setupLink(); try { navigator.clipboard.writeText(l); setStatus(true, '設定連結已複製：用 LINE 傳給自己，在平板打開一次就設定好（網站上的遊戲都適用）'); } catch (e) { setStatus(false, '無法自動複製'); } } }, '複製設定連結（給平板）') : null,
+        h('button', { key: 'x', className: 'chip ghost', onClick: () => { if (ui && ui.confirm) { clearConfig(); ui.done(); } else if (ui) ui.ask(); } }, ui && ui.confirm ? '再按一次確認' : '清除這台的同步設定')));
+    }
+    if (s.last) kids.push(h('div', { key: 'st', className: 'tnote' + (s.last.ok ? '' : ' warn'), style: { marginTop: 8 } }, fmt(s.last.t) + '　' + s.last.msg));
+    return h('div', { className: 'tcard', key: 'tjsync' }, kids);
+  }
+  return { init, sync, panel, cleared, dev, configured, isRunning: () => running };
+})();
+</script>
 <script>/* 加一加遊戲（U6）— 紀錄鍵名 jiayijia.*；共用 fenhe.rewards.v1、tj.pp.* */
 (function () {
 'use strict';
@@ -770,10 +954,25 @@ const h = React.createElement;
 const CN = ['零','一','二','三','四','五','六','七','八','九','十'];
 const cn = n => CN[n] != null ? CN[n] : String(n);
 const LS_S = 'jiayijia.settings.v1', LS_R = 'jiayijia.records.v1', LS_RW = 'fenhe.rewards.v1';
+/* 學生名單（一年級數學遊戲共用）：tj.students.v1 = { list:[{id,name,group,hidden}], cur }
+   學生1（s1）沿用原本的鍵（舊紀錄就是學生1的紀錄）；s2、s3… 在原鍵尾加 .s2、.s3。
+   姓名只存在這台裝置的瀏覽器，程式裡不寫任何真名。 */
+const LS_ST = 'tj.students.v1';
+const sfx = id => (!id || id === 's1') ? '' : '.' + id;
 const rnd = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
 const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = rnd(0, i); [a[i], a[j]] = [a[j], a[i]]; } return a; };
 const lsGet = (k, d) => { try { const v = localStorage.getItem(k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } };
 const lsSet = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); return true; } catch (e) { return false; } };
+function loadRoster() {
+  const r = lsGet(LS_ST, null) || {};
+  const list = (Array.isArray(r.list) ? r.list : []).filter(x => x && typeof x.id === 'string' && /^s\d+$/.test(x.id))
+    .map(x => ({ ...x, name: typeof x.name === 'string' ? x.name : '', group: typeof x.group === 'string' ? x.group : '', hidden: !!x.hidden }));
+  if (!list.some(x => x.id === 's1')) list.unshift({ id: 's1', name: '', group: '', hidden: false });
+  const cur = list.some(x => x.id === r.cur) ? r.cur : 's1';
+  return { ...r, list, cur };
+}
+const stuName = st => st ? (st.name || '學生' + st.id.slice(1)) : '學生';
+const cleanName = n => String(n || '').replace(/[\\/:*?"<>|]/g, '').trim().slice(0, 12);
 
 /* ---------- 圖形 ---------- */
 const COL = { g: ['#5bb04a', '#2f7a24'], b: ['#4a8fdc', '#2b5e99'], n: ['#e0a56a', '#8c491a'] };
@@ -821,9 +1020,16 @@ const ICON = {
 
 /* ---------- 版面 ---------- */
 const SW = 1000, SH = 720;
-const BOX = { L: { x: 24, y: 112, w: 276, h: 222 }, R: { x: 368, y: 112, w: 276, h: 222 }, A: { x: 712, y: 112, w: 264, h: 222 } };
+const BOX = { L: { x: 24, y: 112, w: 262, h: 222 }, R: { x: 350, y: 112, w: 262, h: 222 }, A: { x: 676, y: 112, w: 300, h: 222 } };
 const SLOT_Y = 352, SLOT_H = 100;
-const SLOTX = [{ x: 24, w: 276 }, { x: 304, w: 60 }, { x: 368, w: 276 }, { x: 648, w: 60 }, { x: 712, w: 264 }];
+const TF_C = 58; /* 十格框每格大小 */
+const TF = { x: BOX.A.x + Math.round((BOX.A.w - (TF_C * 5 + 8)) / 2), y: BOX.A.y + Math.round((BOX.A.h - (TF_C * 2 + 8)) / 2) };
+const tfPos = i => ({ x: TF.x + 4 + (i % 5) * TF_C + 5, y: TF.y + 4 + Math.floor(i / 5) * TF_C + 5 });
+const TF_SZ = TF_C - 10, SRC_S = 88, SRC_Y = 478;
+const srcPos = g => ({ x: (g ? BOX.R : BOX.L).x + (g ? BOX.R : BOX.L).w / 2 - SRC_S / 2, y: SRC_Y });
+/* 十格框底色（同高組學習單）：full 深色、light 淺色、second 只塗第二個數、off 不塗 */
+const TF_TINT = { full: { g: '#c9e4bd', b: '#c5d9f2', n: '#ecdcc4' }, light: { g: '#e6f2df', b: '#e2ecf8', n: '#f5ece0' }, second: { g: '', b: '#e2ecf8', n: '#f5ece0' } };
+const SLOTX = [{ x: 24, w: 262 }, { x: 290, w: 56 }, { x: 350, w: 262 }, { x: 616, w: 56 }, { x: 676, w: 300 }];
 function grid(n, bx) {
   if (n <= 0) return { pos: [], size: 0 };
   const cols = n <= 3 ? n : n === 4 ? 2 : n <= 6 ? 3 : n <= 8 ? 4 : 5;
@@ -836,8 +1042,9 @@ function grid(n, bx) {
 }
 
 const MODES = { picture: '看圖列式', listen: '聽語音列式', calc: '看算式計算' };
+const MODE_THUMB = {"picture": "data:image/jpeg;base64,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", "listen": "data:image/jpeg;base64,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"};
 const ANS = { c2: '2 選 1', c3: '3 選 1', pad: '數字鍵盤' };
-const DEFAULTS = { count: 5, modes: { picture: true, listen: false, calc: false }, order: 'seq', maxSum: 5, zero: false, double: false, color: true, mustCount: true, answer: 'c2', listenLv: 1, calcLv: 'all', symSelf: false, symPoint: true, pairs: { animal: true, shape: true, starheart: false }, countSay: true, autoSpeak: true, prompt: true, wrongFx: 'soft', wrongSound: 'soft', rewardMode: 'puzzle', puzzleN: 6, puzzleHint: true, tanLevel: 'lines', tanCount: 5 };
+const DEFAULTS = { count: 5, tfDrag: false, tfTint: 'full', modes: { picture: true, listen: false, calc: false }, order: 'seq', maxSum: 5, zero: false, double: false, color: true, mustCount: true, answer: 'c2', listenLv: 1, calcLv: 'all', symSelf: false, symPoint: true, pairs: { animal: true, shape: true, starheart: false }, countSay: true, autoSpeak: true, prompt: true, wrongFx: 'soft', wrongSound: 'soft', rewardMode: 'puzzle', puzzleN: 6, puzzleHint: true, tanLevel: 'lines', tanCount: 5 };
 
 const PP_AM = [['獨立', '自己完成'], ['輕度', '一句話提醒'], ['中度', '重複提醒＋指示'], ['高度', '不斷複誦＋指示'], ['全協助', '手把手帶做']];
 const PP_ME = [['point', '手勢提示'], ['say', '口語提示'], ['visual', '視覺提示'], ['model', '示範'], ['hand', '肢體協助']];
@@ -904,26 +1111,59 @@ let JIG = null, TAN = null;
 class Game extends React.Component {
   constructor(p) {
     super(p);
-    const sv = lsGet(LS_S, {}) || {};
-    const settings = { ...DEFAULTS, ...sv, modes: { ...DEFAULTS.modes, ...(sv.modes || {}) }, pairs: { ...DEFAULTS.pairs, ...(sv.pairs || {}) } };
+    this.roster = loadRoster(); this.sid = this.roster.cur;
+    const settings = this.loadSettings();
     this.testMode = lsGet(LS_R + '.who', 'student') === 'test';
     const rw = { custom: [], off: [], ...(lsGet(LS_RW, {}) || {}) };
     this.timers = []; this.posHist = []; this.stageRef = React.createRef();
-    this.state = { view: 'game', settings, records: this.loadRecs(), rw, questions: [], q: 0, cur: null, lock: false, fx: null, scale: 1, confirmClear: false, rewardSrc: '', rewardNote: '', ppT: null, ppPend: null, ppPage: false };
+    this.state = { view: 'pick', roster: this.roster, newName: '', adding: false, nameNote: '', settings, records: this.loadRecs(), rw, questions: [], q: 0, cur: null, lock: false, fx: null, scale: 1, confirmClear: false, rewardSrc: '', rewardNote: '', ppT: null, ppPend: null, ppPage: false };
   }
   loadRecs() { const r = lsGet(this.recKey(), []); return Array.isArray(r) ? r.filter(x => x && typeof x === 'object') : []; }
-  recKey() { return LS_R + (this.testMode ? '.test' : ''); }
+  recKey() { return LS_R + (this.testMode ? '.test' : sfx(this.sid)); }
+  loadSettings() { const sv = lsGet(LS_S + sfx(this.sid), {}) || {}; return { ...DEFAULTS, ...sv, modes: { ...DEFAULTS.modes, ...(sv.modes || {}) }, pairs: { ...DEFAULTS.pairs, ...(sv.pairs || {}) } }; }
+  ppLastKey() { return 'tj.pp.last' + sfx(this.sid); }
+  stu() { return this.state.roster.list.find(x => x.id === this.sid); }
+  /* ----- 學生名單 ----- */
+  saveRoster(ro) { lsSet(LS_ST, ro); this.roster = ro; this.setState({ roster: ro }); }
+  useStudent(sid) {
+    const ro = loadRoster(); if (!ro.list.some(x => x.id === sid)) return;
+    ro.cur = sid; this.sid = sid; this.saveRoster(ro);
+    this.setState({ settings: this.loadSettings(), records: this.loadRecs(), confirmClear: false, ppT: null, ppPage: false });
+  }
+  pickStudent(sid) { this.useStudent(sid); this.setState({ view: 'game' }, () => this.newRound()); }
+  goPick() { this.clearTimers(); if (window.speechSynthesis) speechSynthesis.cancel(); this.setState({ view: 'pick', lock: false, ppT: null, ppPage: false, adding: false, newName: '', nameNote: '', roster: loadRoster() }); }
+  nameTaken(ro, name, except) { return ro.list.some(x => x.id !== except && stuName(x) === name); }
+  addStudent(name) {
+    name = cleanName(name); const ro = loadRoster();
+    if (!name) { this.setState({ nameNote: '請輸入姓名' }); return null; }
+    if (this.nameTaken(ro, name)) { this.setState({ nameNote: '已經有「' + name + '」了' }); return null; }
+    const n = Math.max(1, ...ro.list.map(x => parseInt(x.id.slice(1), 10) || 0)) + 1;
+    const st = { id: 's' + n, name, group: '', hidden: false, u: Date.now() };
+    ro.list.push(st); this.saveRoster(ro); this.setState({ newName: '', adding: false, nameNote: '' }); return st.id;
+  }
+  editStudent(id, patch) {
+    const ro = loadRoster(); const st = ro.list.find(x => x.id === id); if (!st) return;
+    if (patch.name != null) { const nm = cleanName(patch.name); if (!nm || this.nameTaken(ro, nm, id)) { this.setState({ nameNote: nm ? '已經有「' + nm + '」了' : '' }); this.setState({ roster: ro }); return; } patch = { ...patch, name: nm }; }
+    if (patch.hidden && ro.list.filter(x => !x.hidden && x.id !== id).length === 0) { this.setState({ nameNote: '至少要留一位學生顯示' }); return; }
+    Object.assign(st, patch, { u: Date.now() }); this.saveRoster(ro); this.setState({ nameNote: '' });
+  }
   componentDidMount() {
     this.fit = () => this.setState({ scale: Math.min(window.innerWidth / SW, window.innerHeight / SH) });
     this.fit(); window.addEventListener('resize', this.fit);
     if (window.speechSynthesis) speechSynthesis.getVoices();
-    this.newRound();
+    if (window.TJSync) TJSync.init({ game: 'jiayijia', title: '加一加', recKey: id => LS_R + sfx(id), setKey: id => LS_S + sfx(id),
+      colNames: ['題型', '題目', '一次答對', '提示量與方式'], cols: r => [MODES[r.mode] || r.mode || '', r.a + '+' + r.b + '=' + r.sum, first(r) ? '是' : '否', ppText(r)],
+      onStatus: () => this.forceUpdate(), onApplied: () => this.reloadFromStorage() });
+  }
+  reloadFromStorage() {
+    this.roster = loadRoster(); if (!this.roster.list.some(x => x.id === this.sid)) this.sid = this.roster.cur;
+    this.setState({ roster: this.roster, settings: this.loadSettings(), records: this.loadRecs() });
   }
   componentWillUnmount() { window.removeEventListener('resize', this.fit); this.clearTimers(); }
   later(fn, ms) { const t = setTimeout(fn, ms); this.timers.push(t); return t; }
   clearTimers() { this.timers.forEach(clearTimeout); this.timers = []; }
   S() { return this.state.settings; }
-  saveSettings(settings) { this.setState({ settings }); lsSet(LS_S, settings); }
+  saveSettings(settings) { settings = { ...settings, _u: Date.now() }; this.setState({ settings }); lsSet(LS_S + sfx(this.sid), settings); }
   setS(patch) { this.saveSettings({ ...this.state.settings, ...patch }); }
 
   speak(text) {
@@ -945,7 +1185,7 @@ class Game extends React.Component {
   /* ----- 出題 ----- */
   genQuestions() {
     const s = this.S();
-    let modes = ['picture', 'listen', 'calc'].filter(k => s.modes[k]); if (!modes.length) modes = ['picture'];
+    let modes = ['picture', 'listen'].filter(k => s.modes[k]); if (!modes.length) modes = ['picture'];
     let pairs = Object.keys(PAIRS).filter(k => s.pairs[k]); if (!pairs.length) pairs = ['animal'];
     const pool = [];
     for (let a = s.zero ? 0 : 1; a <= s.maxSum; a++) for (let b = s.zero ? 0 : 1; a + b <= s.maxSum; b++) {
@@ -967,7 +1207,7 @@ class Game extends React.Component {
   build(qd) {
     const s = this.S();
     const base = { ...qd, step: 1, sub: 'count', cntL: [], cntR: [], cntA: [], merged: false, shownL: qd.mode === 'picture' ? qd.a : 0, shownR: qd.mode === 'picture' ? qd.b : 0, slots: [null, '+', null, '=', null], opts: [], wrongNow: [], glow: null, errors: 0, prompted: false, hints: 0, wrongs: [], done: false, color: s.color, mustCount: s.mustCount };
-    if (qd.mode === 'picture') { base.symSelf = !!s.symSelf; if (base.symSelf) base.slots = [null, null, null, null, null]; base.sub = (!s.mustCount || qd.a === 0) ? 'choose' : 'count'; if (base.sub === 'choose') base.opts = this.makeOpts(qd.a, 1, qd); }
+    if (qd.mode === 'picture') { base.tfDrag = !!s.tfDrag; base.tfTint = TF_TINT[s.tfTint] || s.tfTint === 'off' ? s.tfTint : 'full'; base.tf = []; base.tfErr = 0; base.symSelf = !!s.symSelf; if (base.symSelf) base.slots = [null, null, null, null, null]; base.sub = (!s.mustCount || qd.a === 0) ? 'choose' : 'count'; if (base.sub === 'choose') base.opts = this.makeOpts(qd.a, 1, qd); }
     if (qd.mode === 'calc') { base.sub = 'tapnum'; base.slots = [qd.a, '+', qd.b, '=', null]; base.calcLv = s.calcLv; }
     if (qd.mode === 'listen') { base.lv = s.listenLv; base.slots = s.listenLv === 1 ? [null, '+', null, '=', null] : [null, null, null, null, null]; base.active = 0; base.seg = -1; base.step = 0; }
     return base;
@@ -1020,6 +1260,7 @@ class Game extends React.Component {
     if (c.sub === 'sym') return '要放什麼符號？';
     if (c.step === 1) return c.sub === 'count' ? `數一數，有幾${m}${A}？` : `有幾${m}${A}？`;
     if (c.step === 2) return c.sub === 'count' ? `數一數，有幾${m}${B}？` : `有幾${m}${B}？`;
+    if (c.sub === 'drag') return this.tfWant(c) === 0 ? `把${cn(c.a)}${m}${A}拉進十格框` : `再把${cn(c.b)}${m}${B}拉進十格框`;
     if (c.step === 3) return '合起來，數一數';
     return `合起來有幾${m}？`;
   }
@@ -1061,6 +1302,10 @@ class Game extends React.Component {
   }
   toStep(step) {
     const c = this.state.cur;
+    if (step === 3 && c.mode === 'picture' && c.tfDrag) {
+      this.setCur({ step: 3, sub: 'drag', merged: false, tf: [], opts: [], wrongNow: [], glow: null });
+      this.later(() => this.speak(this.prompt(this.state.cur)), 400); return;
+    }
     if (step === 2) {
       const sub = c.mode === 'calc' ? 'tapnum' : (!c.mustCount || c.b === 0) ? 'choose' : 'count';
       const nc = { ...c, step: 2, sub, opts: sub === 'choose' ? this.makeOpts(c.b, 2, c) : [], wrongNow: [], glow: null };
@@ -1080,6 +1325,42 @@ class Game extends React.Component {
   toStep4() {
     const c = this.state.cur; const nc = { ...c, step: 4, sub: 'choose', opts: this.makeOpts(c.sum, 4, c), wrongNow: [], glow: null };
     this.setState({ cur: nc, lock: false }); this.speak(this.prompt(nc));
+  }
+  /* ----- 拖進十格框 ----- */
+  tfWant(c) { return (c.tf || []).filter(x => x === 0).length < c.a ? 0 : 1; }
+  startDrag(e, g) {
+    const { cur: c, lock } = this.state; if (!c || lock || c.sub !== 'drag' || c.done) return;
+    e.preventDefault();
+    const st = this.stageRef.current; if (!st) return;
+    const r = st.getBoundingClientRect(), sc = this.state.scale || 1;
+    const toStage = ev => ({ x: (ev.clientX - r.left) / sc, y: (ev.clientY - r.top) / sc });
+    const p0 = toStage(e); let moved = false;
+    this.setState({ drag: { g, ...p0 } });
+    const mv = ev => { const p = toStage(ev); if (Math.abs(p.x - p0.x) + Math.abs(p.y - p0.y) > 10) moved = true; this.setState({ drag: { g, ...p } }); };
+    const up = ev => {
+      window.removeEventListener('pointermove', mv); window.removeEventListener('pointerup', up); window.removeEventListener('pointercancel', up);
+      const p = toStage(ev); this.setState({ drag: null }); if (ev.type === 'pointercancel') return;
+      const inA = p.x > BOX.A.x - 30 && p.x < BOX.A.x + BOX.A.w + 30 && p.y > BOX.A.y - 30 && p.y < BOX.A.y + BOX.A.h + 30;
+      if (inA || !moved) this.dropTF(g);
+    };
+    window.addEventListener('pointermove', mv); window.addEventListener('pointerup', up); window.addEventListener('pointercancel', up);
+  }
+  dropTF(g) {
+    const { cur: c, lock } = this.state; if (!c || c.done || lock || c.sub !== 'drag') return;
+    const want = this.tfWant(c), s = this.S(), P = PAIRS[c.pair];
+    if (g !== want) {
+      this.setCur(cc => ({ tfErr: (cc.tfErr || 0) + 1 }));
+      this.wrong('tf' + g, () => { this.setCur({ glow: 'pile' + want, prompted: true }); this.setState({ lock: false }); this.speak(this.prompt(this.state.cur)); }, '十格框放錯' + (g ? P.b[1] : P.a[1]));
+      return;
+    }
+    const tf = [...c.tf, g], nk = tf.filter(x => x === g).length;
+    this.setCur({ tf, glow: null, wrongNow: [] }); if (s.countSay) this.speak(cn(nk));
+    if (tf.length === c.sum) {
+      this.setState({ lock: true });
+      this.later(() => { this.setState({ lock: false }); this.setCur({ merged: true, sub: 'count' }); if (!c.mustCount) { this.toStep4(); return; } this.speak(this.prompt(this.state.cur)); }, 900);
+      return;
+    }
+    if (g === 0 && nk === c.a) this.later(() => this.speak(this.prompt(this.state.cur)), 700);
   }
   /* 看算式：點數字長出圖 */
   tapNum(slot) {
@@ -1124,9 +1405,9 @@ class Game extends React.Component {
     }
     this.wrong(v, () => this.demoThenGlow());
   }
-  wrong(v, after) {
+  wrong(v, after, label) {
     const s = this.S();
-    this.setState(st => ({ lock: true, cur: { ...st.cur, errors: st.cur.errors + 1, wrongNow: [...st.cur.wrongNow, v], wrongs: [...st.cur.wrongs, (st.cur.mode === 'listen' ? '第' + (st.cur.active + 1) + '格' : '步驟' + st.cur.step) + '選' + v] } }));
+    this.setState(st => ({ lock: true, cur: { ...st.cur, errors: st.cur.errors + 1, wrongNow: [...st.cur.wrongNow, v], wrongs: [...st.cur.wrongs, label || ((st.cur.mode === 'listen' ? '第' + (st.cur.active + 1) + '格' : '步驟' + st.cur.step) + '選' + v)] } }));
     if (s.wrongSound) this.playWrong(s.wrongSound);
     let wait = 300;
     if (s.wrongFx === 'strong') { this.setState({ fx: { v, big: true, sdx: 0 } }); [-24, 24, -18, 18, -10, 10, -5, 0].forEach((sdx, k) => this.later(() => this.setState(st => ({ fx: st.fx && { ...st.fx, sdx } })), 60 * (k + 1))); this.later(() => this.setState({ fx: null }), 1000); wait = 1100; }
@@ -1167,6 +1448,7 @@ class Game extends React.Component {
     if (c.sub === 'point') { this.setCur(cc => ({ glow: 'p' + cc.pointWant, prompted: true, hints: cc.hints + 1 })); this.speak(c.pointWant === '+' ? '這是加號' : '這是等於'); return; }
     if (c.mode === 'listen') { const want = this.listenWant(c); this.setCur(cc => ({ glow: want, prompted: true, hints: cc.hints + 1 })); this.listenPlay(); return; }
     if (c.sub === 'sym') { this.setCur(cc => ({ glow: this.expected(cc), prompted: true, hints: cc.hints + 1 })); this.speak(this.expected(c) === '+' ? '加' : '等於'); return; }
+    if (c.sub === 'drag') { const w = this.tfWant(c); this.setCur(cc => ({ glow: 'pile' + w, prompted: true, hints: cc.hints + 1 })); this.speak(this.prompt(c)); return; }
     if (c.sub === 'choose') { this.setCur(cc => ({ glow: this.expected(cc), prompted: true, hints: cc.hints + 1 })); this.speak(cn(this.expected(c))); return; }
     if (c.sub === 'tapnum') { this.setCur(cc => ({ glow: 'num', prompted: true, hints: cc.hints + 1 })); this.speak('點一下這個數字'); return; }
     this.hintCount();
@@ -1229,7 +1511,7 @@ class Game extends React.Component {
     this.setState({ cur: done, lock: false });
     this.later(() => this.speak(this.sentence(c)), 300);
     const t = Date.now();
-    const rec = { t, mode: c.mode, a: c.a, b: c.b, sum: c.sum, pair: c.pair, answer: c.mode === 'listen' ? 'cards' : s.answer, color: !!c.color, level: c.mode === 'listen' ? 'L' + c.lv : c.mode === 'calc' ? c.calcLv : (c.mustCount ? 'count' : 'free'), errors: c.errors, prompted: c.prompted, hints: c.hints, wrongs: c.wrongs, pointErr: c.sub === 'point' || c.pointErr != null ? (c.pointErr || 0) : null, sym: c.mode === 'picture' ? (c.symSelf ? 'self' : 'given') : c.mode === 'listen' ? (c.lv >= 2 ? 'self' : 'given') : 'given' };
+    const rec = { t, mode: c.mode, a: c.a, b: c.b, sum: c.sum, pair: c.pair, answer: c.mode === 'listen' ? 'cards' : s.answer, color: !!c.color, level: c.mode === 'listen' ? 'L' + c.lv : c.mode === 'calc' ? c.calcLv : (c.mustCount ? 'count' : 'free'), errors: c.errors, prompted: c.prompted, hints: c.hints, wrongs: c.wrongs, pointErr: c.sub === 'point' || c.pointErr != null ? (c.pointErr || 0) : null, sym: c.mode === 'picture' ? (c.symSelf ? 'self' : 'given') : c.mode === 'listen' ? (c.lv >= 2 ? 'self' : 'given') : 'given', tf: c.mode === 'picture' ? (c.tfDrag ? 1 : 0) : null, tfErr: c.tfDrag ? (c.tfErr || 0) : null, tfTint: c.mode === 'picture' ? (c.tfTint || 'full') : null, sid: this.testMode ? 'test' : this.sid };
     const records = [rec, ...this.state.records].slice(0, 2000);
     this.setState({ records, ppPend: t }); lsSet(this.recKey(), records);
   }
@@ -1239,7 +1521,7 @@ class Game extends React.Component {
   setPP(patch) {
     const st = this.state, records = st.records.map(r => r.t === st.ppT ? { ...r, ...patch } : r);
     this.setState({ records }); lsSet(this.recKey(), records);
-    const rec = records.find(r => r.t === st.ppT); if (rec) lsSet('tj.pp.last', { pl: rec.pl, pm: rec.pm || [] });
+    const rec = records.find(r => r.t === st.ppT); if (rec) lsSet(this.ppLastKey(), { pl: rec.pl, pm: rec.pm || [] });
   }
   setUser(test) {
     this.testMode = test; lsSet(LS_R + '.who', test ? 'test' : 'student');
@@ -1259,8 +1541,9 @@ class Game extends React.Component {
     const recs = this.state.records.slice().reverse();
     const fmt = t => { const d = new Date(t); const p = x => String(x).padStart(2, '0'); return `${d.getFullYear()}/${p(d.getMonth() + 1)}/${p(d.getDate())} ${p(d.getHours())}:${p(d.getMinutes())}`; };
     const lvName = r => r.mode === 'listen' ? ({ L1: '符號已放好', L2: '符號自己放', L3: '整句聽完再列' }[r.level] || r.level || '') : r.mode === 'calc' ? ({ all: '合起來數', on: '往上數' }[r.level] || '') : ({ count: '先點數再作答', free: '直接作答' }[r.level] || '');
-    const rows1 = [['時間', '帳號', '模式', '算式', '第一個數', '第二個數', '答案', '物品', '作答方式', '難度', '顏色提示', '錯誤次數', '答錯內容', '系統提示', '提示按鈕次數', '一次答對', '協助層級', '提示量', '提示方式', '＋＝符號', '指認符號錯誤']];
-    recs.forEach(r => rows1.push([fmt(r.t), this.testMode ? '測試' : '學生', MODES[r.mode] || r.mode, `${r.a}+${r.b}=${r.sum}`, r.a, r.b, r.sum, (PAIRS[r.pair] || {}).label || '', r.answer === 'cards' ? '數字卡' : (ANS[r.answer] || ''), lvName(r), r.color ? '開' : '關', r.errors || 0, (r.wrongs || []).join('、'), r.prompted ? '是' : '否', r.hints || 0, first(r) ? '是' : '否', LV4[lv4(r)], r.pl == null ? '' : PP_AM[r.pl][0], (r.pm || []).map(k => PP_MN[k]).join('、'), r.sym === 'self' ? '自己放' : r.sym === 'given' ? '已放好' : '', r.pointErr == null ? '' : r.pointErr]));
+    const who = this.testMode ? '測試' : stuName(this.stu());
+    const rows1 = [['時間', '姓名', '帳號', '模式', '算式', '第一個數', '第二個數', '答案', '物品', '作答方式', '難度', '顏色提示', '錯誤次數', '答錯內容', '系統提示', '提示按鈕次數', '一次答對', '協助層級', '提示量', '提示方式', '＋＝符號', '指認符號錯誤', '十格框拖放', '十格框放錯次數', '十格框底色']];
+    recs.forEach(r => rows1.push([fmt(r.t), who, this.testMode ? '測試' : '學生', MODES[r.mode] || r.mode, `${r.a}+${r.b}=${r.sum}`, r.a, r.b, r.sum, (PAIRS[r.pair] || {}).label || '', r.answer === 'cards' ? '數字卡' : (ANS[r.answer] || ''), lvName(r), r.color ? '開' : '關', r.errors || 0, (r.wrongs || []).join('、'), r.prompted ? '是' : '否', r.hints || 0, first(r) ? '是' : '否', LV4[lv4(r)], r.pl == null ? '' : PP_AM[r.pl][0], (r.pm || []).map(k => PP_MN[k]).join('、'), r.sym === 'self' ? '自己放' : r.sym === 'given' ? '已放好' : '', r.pointErr == null ? '' : r.pointErr, r.tf === 1 ? '開' : r.tf === 0 ? '關' : '', r.tfErr == null ? '' : r.tfErr, ({ full: '深色', light: '淺色', second: '只塗第二個數', off: '不塗' })[r.tfTint] || '']));
     const days = {}; recs.forEach(r => { const k = dayKey(r.t); (days[k] = days[k] || []).push(r); });
     const rows2 = [['日期', '題數', '一次答對率', ...LV4]];
     Object.keys(days).sort().forEach(k => { const l = days[k]; const c = [0, 0, 0, 0]; l.forEach(r => c[lv4(r)]++); rows2.push([k, l.length, Math.round(l.filter(first).length / l.length * 100) + '%', ...c]); });
@@ -1272,14 +1555,14 @@ class Game extends React.Component {
     add('顏色提示開', recs.filter(r => r.color)); add('顏色提示關', recs.filter(r => !r.color));
     const blob = makeXlsx([{ name: '作答紀錄', rows: rows1 }, { name: '每日統計', rows: rows2 }, { name: '分項統計', rows: rows3 }]);
     const d = new Date(), stamp = d.getFullYear() + String(d.getMonth() + 1).padStart(2, '0') + String(d.getDate()).padStart(2, '0');
-    const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = `加一加學習紀錄_${this.testMode ? '測試' : '學生'}_${stamp}.xlsx`; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
+    const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = `加一加學習紀錄_${who}_${stamp}.xlsx`; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
   }
 
   /* =========== 畫面 =========== */
   render() {
     const v = this.state.view;
     return h(React.Fragment, null,
-      v === 'game' ? this.renderGame() : v === 'reward' ? this.renderReward() : this.renderTeacher(),
+      v === 'pick' ? this.renderPick() : v === 'game' ? this.renderGame() : v === 'reward' ? this.renderReward() : this.renderTeacher(),
       v === 'game' ? this.renderSide() : null,
       v === 'game' && this.state.ppPage ? this.renderPP() : null,
       this.testMode && v !== 'teacher' ? h('div', { className: 'testbadge' }, '測試帳號') : null);
@@ -1304,25 +1587,32 @@ class Game extends React.Component {
     const listenHide = c.mode === 'listen' && !c.done;
     ['L', 'R', 'A'].forEach(k => {
       const b = BOX[k]; const tint = c.color && k !== 'A' ? (k === 'L' ? 'g' : 'b') : '';
+      if (k === 'A' && c.mode === 'picture') return;
       kids.push(h('div', { key: 'box' + k, className: 'box' + (tint ? ' t' + tint : '') + (boxOn[k] ? ' on' : '') + (listenHide ? ' faint' : ''), style: { left: b.x, top: b.y, width: b.w, height: b.h } }));
     });
-    kids.push(h('div', { key: 'sp', className: 'sym', style: { left: 300, top: BOX.L.y + 80, width: 68 } }, '+'));
-    kids.push(h('div', { key: 'se', className: 'sym', style: { left: 644, top: BOX.L.y + 80, width: 68 } }, '='));
+    if (c.mode === 'picture') {
+      const tt = TF_TINT[c.tfTint || 'full'], gk = c.color ? 'g' : 'n', bk = c.color ? 'b' : 'n';
+      const bg = i => !tt ? '' : i < c.a ? (c.tfTint === 'second' ? '' : tt[gk]) : i < c.sum ? tt[bk] : '';
+      kids.push(h('div', { key: 'tframe', className: 'tframe' + (boxOn.A ? ' on' : ''), style: { left: TF.x, top: TF.y } }, Array.from({ length: 10 }, (_, i) => h('i', { key: i, style: { background: bg(i) } }))));
+    }
+    kids.push(h('div', { key: 'sp', className: 'sym', style: { left: 286, top: BOX.L.y + 80, width: 64 } }, '+'));
+    kids.push(h('div', { key: 'se', className: 'sym', style: { left: 612, top: BOX.L.y + 80, width: 64 } }, '='));
     // 物品
     if (c.done) {
       // 完成畫面：三個框都放出數量（第一個數、第二個數、合起來）
       const gl = grid(c.a, BOX.L), gr = grid(c.b, BOX.R), ga = grid(c.sum, BOX.A);
-      const put = (key, kind, cc, p, sz, badge) => kids.push(h('div', { key, className: 'item', style: { left: p.x, top: p.y, width: sz, height: sz } }, h('img', { src: itemSrc(kind, cc), alt: '', draggable: false }), badge != null ? h('span', { className: 'badge' }, badge) : null));
+      const put = (key, kind, cc, p, sz, badge) => kids.push(h('div', { key, className: 'item' + (sz === TF_SZ ? ' inf' : ''), style: { left: p.x, top: p.y, width: sz, height: sz } }, h('img', { src: itemSrc(kind, cc), alt: '', draggable: false }), badge != null ? h('span', { className: 'badge' }, badge) : null));
       for (let i = 0; i < c.a; i++) put('dl' + i, P.a[0], col[0], gl.pos[i], gl.size);
       for (let i = 0; i < c.b; i++) put('dr' + i, P.b[0], col[1], gr.pos[i], gr.size);
-      for (let i = 0; i < c.sum; i++) put(i < c.a ? 'it0:' + i : 'it1:' + (i - c.a), i < c.a ? P.a[0] : P.b[0], col[i < c.a ? 0 : 1], ga.pos[i], ga.size, i + 1);
+      for (let i = 0; i < c.sum; i++) put(i < c.a ? 'it0:' + i : 'it1:' + (i - c.a), i < c.a ? P.a[0] : P.b[0], col[i < c.a ? 0 : 1], c.mode === 'picture' ? tfPos(i) : ga.pos[i], c.mode === 'picture' ? TF_SZ : ga.size, i + 1);
     }
     const showItems = !c.done && c.mode !== 'listen';
     if (showItems) {
       const on = c.mode === 'calc' && c.calcLv === 'on';
       const gl = grid(c.a, BOX.L), gr = grid(c.b, BOX.R);
       const nA = on ? c.b + 1 : c.sum; const ga = grid(nA, BOX.A);
-      const merged = c.merged || (c.done && c.mode !== 'listen');
+      const tfm = c.mode === 'picture' && c.tfDrag;
+      const merged = (c.merged || (c.done && c.mode !== 'listen')) && !tfm;
       if (on && c.shownL) {
         const p = merged ? { ...ga.pos[0], s: ga.size } : { x: BOX.L.x + BOX.L.w / 2 - 55, y: BOX.L.y + BOX.L.h / 2 - 55, s: 110 };
         kids.push(h('div', { key: 'cover', className: 'cover' + (c.color ? ' tg' : ''), style: { left: p.x, top: p.y, width: p.s, height: p.s, fontSize: p.s * 0.62 } }, String(c.a)));
@@ -1331,17 +1621,36 @@ class Game extends React.Component {
         const n = g ? c.b : c.a, shown = g ? c.shownR : c.shownL; if (on && g === 0) continue;
         for (let i = 0; i < Math.min(n, shown); i++) {
           let p, sz;
-          if (merged) { const idx = on ? 1 + i : g ? c.a + i : i; p = ga.pos[idx]; sz = ga.size; } else { p = (g ? gr : gl).pos[i]; sz = (g ? gr : gl).size; }
+          if (merged) { const idx = on ? 1 + i : g ? c.a + i : i; if (c.mode === 'picture') { p = tfPos(idx); sz = TF_SZ; } else { p = ga.pos[idx]; sz = ga.size; } } else { p = (g ? gr : gl).pos[i]; sz = (g ? gr : gl).size; }
           const id = g + ':' + i;
           let badge = null;
           if (merged) { const k = c.cntA.indexOf(id); if (k >= 0) badge = (on ? c.a : 0) + k + 1; }
           else { const arr = g ? c.cntR : c.cntL; const k = arr.indexOf(i); if (k >= 0) badge = k + 1; }
           const counted = badge != null;
           const active = !c.done && ((!merged && ((c.step === 1 && g === 0) || (c.step === 2 && g === 1)) && c.mode === 'picture') || (merged && c.step === 3));
-          kids.push(h('div', { key: 'it' + id, className: 'item' + (active && !counted ? ' tap' : '') + (counted ? ' cnt' : ''), style: { left: p.x, top: p.y, width: sz, height: sz }, onPointerDown: () => this.tapItem(g, i) },
+          kids.push(h('div', { key: 'it' + id, className: 'item' + (merged && c.mode === 'picture' ? ' inf' : '') + (active && !counted ? ' tap' : '') + (counted ? ' cnt' : ''), style: { left: p.x, top: p.y, width: sz, height: sz }, onPointerDown: tfm && c.merged ? undefined : () => this.tapItem(g, i) },
             h('img', { src: itemSrc(g ? P.b[0] : P.a[0], col[g]), alt: '', draggable: false }),
             badge != null ? h('span', { className: 'badge' }, badge) : null));
         }
+      }
+    }
+    if (showItems && c.mode === 'picture' && c.tfDrag) {
+      const seen = [0, 0];
+      (c.tf || []).forEach((g, j) => {
+        const k = seen[g]++, id = g + ':' + k, p = tfPos(j);
+        const bi = c.merged ? c.cntA.indexOf(id) : -1, counted = bi >= 0;
+        const act = c.merged && c.step === 3 && !counted;
+        kids.push(h('div', { key: 'tf' + id, className: 'item inf' + (act ? ' tap' : '') + (counted ? ' cnt' : ''), style: { left: p.x, top: p.y, width: TF_SZ, height: TF_SZ }, onPointerDown: c.merged ? () => this.tapItem(g, k) : undefined },
+          h('img', { src: itemSrc(g ? P.b[0] : P.a[0], col[g]), alt: '', draggable: false }), counted ? h('span', { className: 'badge' }, bi + 1) : null));
+      });
+      if (c.sub === 'drag') {
+        [0, 1].forEach(g => {
+          const p = srcPos(g);
+          if (c.glow === 'pile' + g) kids.push(h('div', { key: 'pile' + g, className: 'tpile', style: { left: p.x - 8, top: p.y - 8, width: SRC_S + 16, height: SRC_S + 16 } }));
+          kids.push(h('div', { key: 'src' + g, className: 'titem' + (c.color ? (g ? ' tb' : ' tg') : ''), style: { left: p.x, top: p.y, width: SRC_S, height: SRC_S }, onPointerDown: e => this.startDrag(e, g) }, h('img', { src: itemSrc(g ? P.b[0] : P.a[0], col[g]), alt: '', draggable: false })));
+        });
+        const d = this.state.drag;
+        if (d) kids.push(h('div', { key: 'ghost', className: 'dragimg', style: { left: d.x - 32, top: d.y - 32 } }, h('img', { src: itemSrc(d.g ? P.b[0] : P.a[0], col[d.g]), alt: '' })));
       }
     }
     // 算式格
@@ -1391,7 +1700,7 @@ class Game extends React.Component {
     // 提示按鈕
     if (!c.done) {
       const hs = [];
-      if (c.mode !== 'listen') hs.push(h('button', { key: 'h1', className: 'hint', onClick: () => this.hintCount() }, '👆 數一數'));
+      if (c.mode !== 'listen' && c.sub !== 'drag') hs.push(h('button', { key: 'h1', className: 'hint', onClick: () => this.hintCount() }, '👆 數一數'));
       hs.push(h('button', { key: 'h2', className: 'hint', onClick: () => this.hintShow() }, '▶ 示範'));
       kids.push(h('div', { key: 'hints', className: 'hints' }, hs));
     }
@@ -1402,15 +1711,34 @@ class Game extends React.Component {
       h('div', { style: { width: W, height: H, position: 'relative' } },
         h('div', { ref: this.stageRef, className: 'stage', style: { transform: `translateX(${fx && fx.big ? fx.sdx || 0 : 0}px) scale(${scale})` } }, kids)));
   }
+  nameForm(onOk, label) {
+    return [h('input', { key: 'in', className: 'tinput', value: this.state.newName, maxLength: 12, placeholder: '學生姓名', onChange: e => this.setState({ newName: e.target.value, nameNote: '' }), onKeyDown: e => { if (e.key === 'Enter') onOk(this.state.newName); } }),
+      h('button', { key: 'ok', className: 'chip sel', onClick: () => onOk(this.state.newName) }, label)];
+  }
+  renderPick() {
+    const st = this.state, ro = st.roster, vis = ro.list.filter(x => !x.hidden), s1 = ro.list.find(x => x.id === 's1');
+    const first = s1 && !s1.name && !s1.hidden;
+    return h('div', { className: 'pick' },
+      h('button', { ...this.gearProps(), style: { position: 'fixed', left: 14, top: 14 } }, ICON.gear),
+      h('h1', { className: 'picktitle' }, '誰要玩？'),
+      first ? h('div', { className: 'pickform' }, h('div', { className: 'tnote' }, '第一次使用：這台裝置上原本的紀錄都屬於「學生1」。請輸入這位學生的姓名（只存在這台裝置）。'),
+        this.nameForm(n => { const nm = cleanName(n); if (!nm) { this.setState({ nameNote: '請輸入姓名' }); return; } if (this.nameTaken(loadRoster(), nm, 's1')) { this.setState({ nameNote: '已經有「' + nm + '」了' }); return; } this.editStudent('s1', { name: nm }); this.setState({ newName: '' }); }, '儲存姓名'),
+        st.nameNote ? h('div', { className: 'tnote warn' }, st.nameNote) : null) : null,
+      h('div', { className: 'picklist' }, vis.map(x => h('button', { key: x.id, className: 'pickbtn' + (x.id === ro.cur ? ' last' : ''), onClick: () => this.pickStudent(x.id) }, stuName(x), x.id === ro.cur ? h('small', null, '上次') : null))),
+      first ? null : st.adding ? h('div', { className: 'pickform' }, this.nameForm(n => this.addStudent(n), '新增'), h('button', { className: 'chip ghost', onClick: () => this.setState({ adding: false, newName: '', nameNote: '' }) }, '取消'), st.nameNote ? h('div', { className: 'tnote warn' }, st.nameNote) : null)
+        : h('button', { className: 'chip ghost', onClick: () => this.setState({ adding: true, newName: '', nameNote: '' }) }, '＋ 新增學生'),
+      this.testMode ? h('div', { className: 'tnote' }, '目前是測試帳號：作答會記在測試紀錄。') : null);
+  }
   renderSide() {
     const on = this.ppOn();
     return h('div', { className: 'side' },
+      h('button', { className: 'sbtn who', onClick: () => this.goPick(), 'aria-label': '換學生' }, stuName(this.stu()), h('br'), '換人'),
       h('button', { className: 'sbtn', onClick: () => { this.setUser(!this.testMode); this.newRound(); } }, this.testMode ? '測試' : '學生'),
       h('button', { className: 'sbtn' + (on ? ' on' : ''), onClick: () => { this._ppOn = !on; try { localStorage.setItem('tj.pp.on', on ? '0' : '1'); } catch (e) {} this.setState({ ppT: null, ppPage: false }); } }, '提示', h('br'), '紀錄', h('br'), on ? '開' : '關'));
   }
   renderPP() {
     const st = this.state, rec = st.records.find(r => r.t === st.ppT); if (!rec) return null;
-    let last = lsGet('tj.pp.last', null); const pm = rec.pm || [];
+    let last = lsGet(this.ppLastKey(), null); const pm = rec.pm || [];
     return h('div', { className: 'ppwrap' }, h('div', { className: 'ppcard' },
       h('div', { className: 'pphead' }, h('div', { className: 'pptitle' }, '這題給了多少提示？'), h('button', { className: 'ppnext' + (rec.pl == null ? ' off' : ''), onClick: () => { if (rec.pl != null) this.goNext(); }, 'aria-label': '下一題' }, ICON.next)),
       h('div', { className: 'pplabel' }, '提示量'),
@@ -1437,6 +1765,18 @@ class Game extends React.Component {
       h('div', { className: 'rwbody' }, body),
       h('button', { className: 'again', onClick: () => this.setState({ view: 'game' }, () => this.newRound()) }, '再玩一次'));
   }
+  renderRoster(chip) {
+    const st = this.state, ro = st.roster;
+    return h('div', { className: 'tcard' }, h('h2', null, '學生名單'),
+      h('div', { className: 'tnote' }, '姓名存在這台裝置的瀏覽器；有設定雲端同步時，名單也會同步到老師的試算表。一年級數學遊戲共用同一份名單。點姓名切換目前學生；每位學生的題目、提示設定和學習紀錄分開存，獎勵圖片大家共用。「學生1」就是改版前原本的紀錄。隱藏只是不出現在「誰要玩？」，紀錄會保留。'),
+      ro.list.map(x => h('div', { key: x.id, className: 'srow' + (x.hidden ? ' hid' : '') },
+        chip((x.id === this.sid ? '✓ ' : '') + stuName(x), x.id === this.sid, () => this.useStudent(x.id), 'sel' + x.id),
+        h('input', { key: 'nm' + x.id + x.name, className: 'tinput', defaultValue: x.name, maxLength: 12, placeholder: '學生' + x.id.slice(1), onBlur: e => { if (cleanName(e.target.value) !== x.name) this.editStudent(x.id, { name: e.target.value }); }, onKeyDown: e => { if (e.key === 'Enter') e.target.blur(); } }),
+        [['', '未分組'], ['低組', '低組'], ['高組', '高組']].map(([g, l]) => chip(l, x.group === g, () => this.editStudent(x.id, { group: g }), 'g' + x.id + l)),
+        h('button', { key: 'hd', className: 'chip ghost', onClick: () => this.editStudent(x.id, { hidden: !x.hidden }) }, x.hidden ? '顯示' : '隱藏'))),
+      h('div', { className: 'chips', style: { marginTop: 12 } }, this.nameForm(n => this.addStudent(n), '＋ 新增學生')),
+      st.nameNote ? h('div', { className: 'tnote warn' }, st.nameNote) : null);
+  }
   renderTeacher() {
     const s = this.S(), recs = this.state.records;
     const chip = (label, on, onClick, k) => h('button', { key: k != null ? k : label, className: 'chip' + (on ? ' sel' : ''), onClick }, label);
@@ -1458,28 +1798,35 @@ class Game extends React.Component {
     const fmt = t => { const d = new Date(t); const p = x => String(x).padStart(2, '0'); return `${p(d.getMonth() + 1)}/${p(d.getDate())} ${p(d.getHours())}:${p(d.getMinutes())}`; };
     const rw = this.state.rw;
     return h('div', { className: 'teacher' },
-      h('div', { className: 'thead' }, h('h1', null, '加一加・老師專區'), h('button', { className: 'start', onClick: () => this.setState({ view: 'game' }, () => this.newRound()) }, '開始遊戲')),
+      h('div', { className: 'thead' }, h('h1', null, '加一加・老師專區', h('div', { className: 'tnote', style: { fontFamily: 'inherit', margin: '4px 0 0' } }, '目前學生：' + stuName(this.stu()) + (this.testMode ? '（測試帳號）' : ''))), h('button', { className: 'start', onClick: () => this.setState({ view: 'game' }, () => this.newRound()) }, '開始遊戲')),
+      this.renderRoster(chip),
+      window.TJSync ? TJSync.panel(h, { confirm: this.state.syncClr, ask: () => { this.setState({ syncClr: true }); setTimeout(() => this.setState({ syncClr: false }), 3000); }, done: () => this.setState({ syncClr: false }) }) : null,
       h('div', { className: 'tcard' }, h('h2', null, '帳號'), h('div', { className: 'chips' }, chip('學生', !this.testMode, () => this.setUser(false)), chip('測試帳號', this.testMode, () => this.setUser(true))), h('div', { className: 'tnote' }, '學生和測試帳號的紀錄分開存。')),
       h('div', { className: 'tcard' }, h('h2', null, '題目'),
         h('div', { className: 'tgroup' }, h('div', { className: 'ttitle' }, '每回合題數'), h('div', { className: 'stepper' }, h('button', { onClick: () => this.setS({ count: Math.max(1, s.count - 1) }) }, '－'), h('b', null, s.count), h('button', { onClick: () => this.setS({ count: Math.min(12, s.count + 1) }) }, '＋'))),
-        group('模式（可複選）', '看圖列式：數兩組物品，列出算式。聽語音列式：聽「二加一等於三」，用數字卡列出來。看算式計算：點數字長出圖，再合起來數。', Object.keys(MODES).map(k => chip(MODES[k], s.modes[k], () => this.setS({ modes: { ...s.modes, [k]: !s.modes[k] } }), k))),
+        group('模式（可複選）', '看圖列式：數兩組物品，列出算式。聽語音列式：聽「二加一等於三」，用數字卡列出來。', ['picture', 'listen'].map(k => h('button', { key: k, className: 'chip modechip' + (s.modes[k] ? ' sel' : ''), onClick: () => this.setS({ modes: { ...s.modes, [k]: !s.modes[k] } }) }, h('img', { src: MODE_THUMB[k], alt: '' }), (s.modes[k] ? '✓ ' : '') + MODES[k]))),
         group('模式順序', '', pick('order', [['seq', '依序'], ['mix', '交錯']])),
         group('答案範圍', '', pick('maxSum', [[5, '和在 5 以內'], [10, '和在 10 以內']])),
         group('特殊題型', '預設都不出。', [chip('0 的加法（如 4+0）', s.zero, () => this.setS({ zero: !s.zero }), 'z'), chip('同數相加（如 2+2）', s.double, () => this.setS({ double: !s.double }), 'd')]),
         group('物品組合（可複選）', '兩組物品用不同形狀區分。', Object.keys(PAIRS).map(k => chip(PAIRS[k].label, s.pairs[k], () => this.setS({ pairs: { ...s.pairs, [k]: !s.pairs[k] } }), k)))),
       h('div', { className: 'tcard' }, h('h2', null, '提示與褪除'),
+        h('div', { className: 'tnote' }, '下面只列出已選模式的選項；在「題目」勾選模式後，這裡就會出現該模式的設定。'),
+        h('div', { className: 'ttitle' }, '共同設定'),
         toggle('顏色提示', '開：第一組綠色、第二組藍色，框線、算式格、代表那一組的數字按鈕跟著變色。關：同一個顏色，只靠形狀分。', 'color'),
-        toggle('先點數才出現選項', '開：要先把物品一個一個點完，才出現答案按鈕（一次一個任務）。關：一開始就可以作答。', 'mustCount'),
-        group('作答方式（看圖列式、看算式計算）', '', pick('answer', [['c2', '2 選 1'], ['c3', '3 選 1'], ['pad', '數字鍵盤']])),
-        group('看圖列式的＋＝符號', '已放好：算式格裡先放好＋和＝，學生只放數字。自己放：放完第一個數後，要自己選「＋」；放完第二個數後，要自己選「＝」。', pick('symSelf', [[false, '＋＝已放好'], [true, '＋＝自己放']])),
-        group('聽語音列式的難度', '1：＋＝已放好，一段一段唸。2：＋＝也要自己放，一段一段唸。3：整句唸完再列，不顯示圓點。', pick('listenLv', [[1, '1 符號已放好'], [2, '2 符號自己放'], [3, '3 整句聽完再列']])),
-        group('看算式計算的數法', '合起來數：從 1 數到全部。往上數：第一個數蓋起來只露出數字，從它往下數。', pick('calcLv', [['all', '合起來數'], ['on', '往上數']])),
-        toggle('指認符號', '列完算式後，問「加號在哪裡？」「等於在哪裡？」，學生點算式裡的＋、＝卡片。平時點＋、＝卡片也會唸出名稱。', 'symPoint'),
-        toggle('點的時候唱數', '每點一個物品就唸「一、二、三…」', 'countSay'),
-        toggle('自動唸題目', '每一步自動唸出要做什麼', 'autoSpeak'),
         toggle('答錯後示範', '答錯後系統重新數一次，並讓正確答案發亮', 'prompt'),
         group('答錯的畫面回饋', '', [[false, '關閉'], ['soft', '輕微：按鈕搖動'], ['strong', '明顯：全畫面晃動＋大叉叉']].map(([k, l]) => chip(l, s.wrongFx === k, () => this.setS({ wrongFx: k }), String(k)))),
-        group('答錯的音效', '', [...[[false, '關閉'], ['soft', '柔和'], ['buzz', '明顯']].map(([k, l]) => chip(l, s.wrongSound === k, () => this.setS({ wrongSound: k }), String(k))), h('button', { key: 'test', className: 'chip ghost', onClick: () => s.wrongSound && this.playWrong(s.wrongSound) }, '試聽')])),
+        group('答錯的音效', '', [...[[false, '關閉'], ['soft', '柔和'], ['buzz', '明顯']].map(([k, l]) => chip(l, s.wrongSound === k, () => this.setS({ wrongSound: k }), String(k))), h('button', { key: 'test', className: 'chip ghost', onClick: () => s.wrongSound && this.playWrong(s.wrongSound) }, '試聽')]),
+        s.modes.picture ? h('div', { className: 'modesec' }, h('div', { className: 'modehead' }, h('img', { src: MODE_THUMB.picture, alt: '' }), '看圖列式'),
+          toggle('先點數才出現選項', '開：要先把物品一個一個點完，才出現答案按鈕（一次一個任務）。關：一開始就可以作答。', 'mustCount'),
+          toggle('拖進十格框', '開：選完兩個數後，下方各有一個物品（可以一直複製），學生把它拉進十格框，先放第一組、再放第二組（點一下也可以），放對了才選合起來的數。放錯會有答錯回饋。關：物品自動合進十格框。', 'tfDrag'),
+          group('十格框底色提示', '跟高組學習單一樣：從左上開始，第一個數的格子塗綠、第二個數塗藍，提示要放幾個、放到哪裡停。逐步褪除：深色 → 淺色 → 只塗第二個數 → 不塗。顏色提示關閉時改用同一種米色。', pick('tfTint', [['full', '深色'], ['light', '淺色'], ['second', '只塗第二個數'], ['off', '不塗']])),
+          group('作答方式', '', pick('answer', [['c2', '2 選 1'], ['c3', '3 選 1'], ['pad', '數字鍵盤']])),
+          group('＋＝符號', '已放好：算式格裡先放好＋和＝，學生只放數字。自己放：放完第一個數後，要自己選「＋」；放完第二個數後，要自己選「＝」。', pick('symSelf', [[false, '＋＝已放好'], [true, '＋＝自己放']])),
+          toggle('指認符號', '列完算式後，問「加號在哪裡？」「等於在哪裡？」，學生點算式裡的＋、＝卡片。平時點＋、＝卡片也會唸出名稱。', 'symPoint'),
+          toggle('點的時候唱數', '每點一個物品就唸「一、二、三…」', 'countSay'),
+          toggle('自動唸題目', '每一步自動唸出要做什麼', 'autoSpeak')) : null,
+        s.modes.listen ? h('div', { className: 'modesec' }, h('div', { className: 'modehead' }, h('img', { src: MODE_THUMB.listen, alt: '' }), '聽語音列式'),
+          group('難度', '1：＋＝已放好，一段一段唸。2：＋＝也要自己放，一段一段唸。3：整句唸完再列，不顯示圓點。', pick('listenLv', [[1, '1 符號已放好'], [2, '2 符號自己放'], [3, '3 整句聽完再列']]))) : null),
       h('div', { className: 'tcard' }, h('h2', null, '獎勵'),
         group('獎勵方式', '', pick('rewardMode', [['puzzle', '拼圖'], ['tangram', '七巧板'], ['picture', '看圖片']])),
         group('拼圖片數', '', pick('puzzleN', [[4, '4 片'], [6, '6 片'], [8, '8 片']])),
@@ -1490,7 +1837,7 @@ class Game extends React.Component {
         h('div', { className: 'rwlist' }, this.rewardPool().map(r => h('div', { key: r.id, className: 'rwitem' + (r.off ? ' off' : ''), onClick: () => this.saveRw({ ...rw, off: r.off ? rw.off.filter(x => x !== r.id) : [...(rw.off || []), r.id] }) }, h('img', { src: r.src, alt: '' }), r.custom ? h('button', { className: 'del', onClick: e => { e.stopPropagation(); this.saveRw({ custom: rw.custom.filter(c => c.id !== r.id), off: (rw.off || []).filter(x => x !== r.id) }); } }, '刪除') : null))),
         h('label', { className: 'chip ghost upl' }, '＋ 上傳自訂圖片', h('input', { type: 'file', accept: 'image/*', multiple: true, style: { display: 'none' }, onChange: async e => { const files = [...(e.target.files || [])]; e.target.value = ''; const added = []; for (const f of files) { try { added.push({ id: 'c' + Date.now() + Math.random().toString(36).slice(2, 6), src: await shrinkImage(f) }); } catch (_) {} } if (added.length) this.saveRw({ ...this.state.rw, custom: [...(this.state.rw.custom || []), ...added] }); } })),
         this.state.rewardNote ? h('div', { className: 'tnote warn' }, this.state.rewardNote) : null),
-      h('div', { className: 'tcard' }, h('h2', null, '學習紀錄（' + (this.testMode ? '測試帳號' : '學生') + '）'),
+      h('div', { className: 'tcard' }, h('h2', null, '學習紀錄（' + (this.testMode ? '測試帳號' : stuName(this.stu())) + '）'),
         h('div', { className: 'stats' }, [['作答題數', recs.length], ['一次答對率（無錯、無提示）', pct(recs)], ['平均錯誤次數', recs.length ? (recs.reduce((x, r) => x + (r.errors || 0), 0) / recs.length).toFixed(1) : '—']].map(([l, v]) => h('div', { key: l, className: 'stat' }, h('b', null, v), h('span', null, l)))),
         h('div', { className: 'ttitle' }, '最初 3 天 vs 最近 3 天'),
         h('div', { className: 'stats' }, [['最初 3 天', of(f3)], ['最近 3 天', of(l3)]].map(([l, list]) => h('div', { key: l, className: 'stat' }, h('b', null, pct(list)), h('span', null, `${l}一次答對率（${list.length} 題）・獨立 ${ind(list)}`)))),
@@ -1505,7 +1852,7 @@ class Game extends React.Component {
           h('tbody', null, recs.slice(0, 40).map(r => h('tr', { key: r.t }, h('td', null, fmt(r.t)), h('td', null, MODES[r.mode] || r.mode), h('td', null, `${r.a}+${r.b}=${r.sum}`), h('td', null, r.color ? '開' : '關'), h('td', null, r.errors || 0), h('td', null, r.prompted ? '是' : '否'), h('td', { style: { color: first(r) ? '#56633f' : '#82796a', fontWeight: 700 } }, first(r) ? '是' : '否'), h('td', null, ppText(r))))))) : h('div', { className: 'tnote' }, '還沒有紀錄'),
         h('div', { className: 'chips', style: { marginTop: 14 } },
           h('button', { className: 'chip sel', onClick: () => this.exportXlsx() }, '下載 Excel'),
-          h('button', { className: 'chip ghost', onClick: () => { if (!this.state.confirmClear) { this.setState({ confirmClear: true }); setTimeout(() => this.setState({ confirmClear: false }), 3000); return; } this.setState({ records: [], confirmClear: false }); try { localStorage.removeItem(this.recKey()); } catch (e) {} } }, this.state.confirmClear ? '再按一次確認清除' : '清除紀錄'))));
+          h('button', { className: 'chip ghost', onClick: () => { if (!this.state.confirmClear) { this.setState({ confirmClear: true }); setTimeout(() => this.setState({ confirmClear: false }), 3000); return; } this.setState({ records: [], confirmClear: false }); try { localStorage.removeItem(this.recKey()); } catch (e) {} if (window.TJSync && !this.testMode) TJSync.cleared(this.recKey()); } }, this.state.confirmClear ? '再按一次確認清除' : '清除紀錄'))));
   }
 }
 window.addEventListener('DOMContentLoaded', () => ReactDOM.createRoot(document.getElementById('root')).render(h(Game)));
