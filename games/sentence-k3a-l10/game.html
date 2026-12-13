@@ -2807,5 +2807,43 @@ window.__G = { startQ, G, success, showResult, CP, usePat, readModel };
 requestAnimationFrame(loop);
 
 </script>
+<script>
+// ===== 一鍵靜音（2026-12-13）：關掉語音朗讀與音效，設定記在瀏覽器，換頁也維持 =====
+(function () {
+  const KEY = 'sentence-mute';
+  let muted = false;
+  try { muted = localStorage.getItem(KEY) === '1'; } catch (e) {}
+  const sp0 = window.speakText, tone0 = window.tone;
+  if (typeof sp0 === 'function') window.speakText = speakText = function (text, who, onEnd, onStart) {
+    if (muted) { if (onEnd) setTimeout(onEnd, 50); return null; }
+    return sp0.apply(this, arguments);
+  };
+  if (typeof tone0 === 'function') window.tone = tone = function () { if (!muted) return tone0.apply(this, arguments); };
+  const st = document.createElement('style');
+  st.textContent = '#muteBtn{position:fixed;right:14px;bottom:14px;z-index:9999;display:flex;align-items:center;gap:6px;padding:8px 14px 8px 10px;border-radius:999px;border:3px solid #1e5bb8;background:#fff;color:#1e5bb8;font:700 1.05rem/1 "Noto Sans TC","Microsoft JhengHei",sans-serif;box-shadow:0 3px 10px rgba(0,0,0,.22);cursor:pointer;-webkit-tap-highlight-color:transparent}' +
+    '#muteBtn .ic{font-size:1.6rem;line-height:1}#muteBtn[aria-pressed="true"]{border-color:#d62828;color:#fff;background:#d62828}' +
+    '#muteBtn:focus-visible{outline:3px solid #f0a020;outline-offset:2px}@media print{#muteBtn{display:none}}';
+  document.head.appendChild(st);
+  const b = document.createElement('button');
+  b.id = 'muteBtn'; b.type = 'button';
+  const ui = () => {
+    b.innerHTML = muted ? '<span class="ic" aria-hidden="true">🔇</span>聲音：關' : '<span class="ic" aria-hidden="true">🔊</span>聲音：開';
+    b.setAttribute('aria-pressed', muted);
+    b.title = muted ? '按一下打開所有聲音（M 鍵）' : '按一下關掉所有聲音（M 鍵）';
+  };
+  const set = m => {
+    muted = m; ui();
+    try { localStorage.setItem(KEY, m ? '1' : '0'); } catch (e) {}
+    if (m) { try { speechSynthesis.cancel(); } catch (e) {} }
+  };
+  b.addEventListener('click', e => { e.stopPropagation(); set(!muted); b.blur(); });
+  document.addEventListener('keydown', e => {
+    if ((e.key === 'm' || e.key === 'M') && !e.ctrlKey && !e.metaKey && !e.altKey && !/INPUT|TEXTAREA|SELECT/.test((e.target.tagName || ''))) set(!muted);
+  });
+  window.addEventListener('storage', e => { if (e.key === KEY) { muted = e.newValue === '1'; ui(); if (muted) try { speechSynthesis.cancel(); } catch (x) {} } });
+  ui(); document.body.appendChild(b);
+  window.isMuted = () => muted;
+})();
+</script>
 </body>
 </html>
