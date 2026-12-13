@@ -582,7 +582,7 @@ function bgPark(T, o = {}) {
   s += tree(140, 470, 1) + tree(1180, 470, .9) + tree(960, 455, .7);
   s += `<rect x="-200" y="520" width="1680" height="400" fill="${w === 'rain' ? '#73a06e' : '#7cc864'}"/>`;
   s += `<path d="M420 720 Q560 560 640 520 L720 520 Q760 560 900 720Z" fill="${w === 'rain' ? '#c9b99a' : '#f3dca6'}"/>`;
-  if (w !== 'rain') for (const [x, y, c] of [[80, 610, '#ff6f91'], [250, 680, '#ffd84d'], [1040, 640, '#9579d6'], [1200, 700, '#ff6f91'], [330, 590, '#fff']]) s += flower(x, y, c);
+  if (w !== 'rain') for (const [x, y, c] of [[80, 610, '#ff6f91'], [250, 680, '#ffd84d'], [1040, 640, '#2f7fd6'], [1200, 700, '#ff6f91'], [330, 590, '#fff']]) s += flower(x, y, c);
   if (o.rock) s += `<path d="M${o.rock - 40} 690 Q${o.rock - 36} 650 ${o.rock} 652 Q${o.rock + 40} 650 ${o.rock + 42} 690Z" fill="#a9a3b8" stroke="${OL}" stroke-width="5" stroke-linejoin="round"/>`;
   if (w === 'rain') {
     for (const [x, y] of [[300, 660], [980, 690]]) { const r = (T * 1.5) % 1; s += `<ellipse cx="${x}" cy="${y}" rx="90" ry="18" fill="#9ec3e6"/><ellipse cx="${x}" cy="${y}" rx="${f1(20 + r * 60)}" ry="${f1(4 + r * 12)}" fill="none" stroke="#fff" stroke-width="3" opacity="${f1(1 - r)}"/>`; }
@@ -601,17 +601,17 @@ function rainFront(T, amt = 1) {
 }
 function bgRoom(T, o = {}) {
   const night = o.night;
-  let s = `<rect x="-200" y="-200" width="1680" height="1120" fill="${night ? '#b9b3e6' : '#ffe9cf'}"/>`;
+  let s = `<rect x="-200" y="-200" width="1680" height="1120" fill="${night ? '#b3c6e8' : '#ffe9cf'}"/>`;
   s += `<path d="M-200 0 H1480" stroke="none"/>`;
-  for (let x = 0; x < 1300; x += 80) s += `<rect x="${x}" y="0" width="40" height="470" fill="${night ? '#aea7de' : '#ffe1c0'}"/>`;
+  for (let x = 0; x < 1300; x += 80) s += `<rect x="${x}" y="0" width="40" height="470" fill="${night ? '#a6bbe0' : '#ffe1c0'}"/>`;
   s += `<rect x="760" y="80" width="300" height="230" rx="16" fill="url(#${night ? 'skyNight' : 'skyDay'})" stroke="${OL}" stroke-width="7"/>`;
-  if (night) { s += `<circle cx="980" cy="150" r="36" fill="#fff3a8"/><circle cx="996" cy="140" r="32" fill="#4a4f95"/>`; for (let i = 0; i < 6; i++) s += starPath(800 + rnd(i) * 240, 110 + rnd(i + 4) * 170, 8 + Math.sin(T * 3 + i) * 2, 3.5, 4, 0, '#fff7c2', 0); }
+  if (night) { s += `<circle cx="980" cy="150" r="36" fill="#fff3a8"/><circle cx="996" cy="140" r="32" fill="#3c5a96"/>`; for (let i = 0; i < 6; i++) s += starPath(800 + rnd(i) * 240, 110 + rnd(i + 4) * 170, 8 + Math.sin(T * 3 + i) * 2, 3.5, 4, 0, '#fff7c2', 0); }
   else s += cloudShape(880 + Math.sin(T * .4) * 30, 190, .55);
   s += `<path d="M910 80 V310 M760 195 H1060" stroke="${OL}" stroke-width="6"/>`;
   if (!o.noPic) s += `<rect x="240" y="120" width="150" height="120" rx="10" fill="#fff" stroke="${OL}" stroke-width="5"/>${heartPath(315, 184, 30, '#ff8fb3', 4)}`;
-  s += `<rect x="-200" y="470" width="1680" height="450" fill="${night ? '#8f84c9' : '#e8b884'}"/>`;
-  for (let x = -40; x < 1320; x += 120) s += `<line x1="${x}" y1="470" x2="${x - 70}" y2="740" stroke="${night ? '#8378bd' : '#dca66e'}" stroke-width="4"/>`;
-  s += `<ellipse cx="640" cy="640" rx="380" ry="54" fill="${night ? '#a79ee0' : '#ffcf9e'}" stroke="${OL}" stroke-width="4"/>`;
+  s += `<rect x="-200" y="470" width="1680" height="450" fill="${night ? '#7f97c6' : '#e8b884'}"/>`;
+  for (let x = -40; x < 1320; x += 120) s += `<line x1="${x}" y1="470" x2="${x - 70}" y2="740" stroke="${night ? '#7189b8' : '#dca66e'}" stroke-width="4"/>`;
+  s += `<ellipse cx="640" cy="640" rx="380" ry="54" fill="${night ? '#a0b6de' : '#ffcf9e'}" stroke="${OL}" stroke-width="4"/>`;
   if (o.bed) s += bedBack();
   if (o.lamp) s += `<g transform="translate(200,470)"><rect x="-40" y="-90" width="80" height="90" rx="8" fill="#c58b5a" stroke="${OL}" stroke-width="5"/><path d="M0 -90 V-150" stroke="${OL}" stroke-width="6"/><path d="M-36 -150 L36 -150 L24 -200 L-24 -200Z" fill="#ffd84d" stroke="${OL}" stroke-width="5" stroke-linejoin="round"/>${night ? `<ellipse cx="0" cy="-140" rx="90" ry="40" fill="#fff3a8" opacity=".35"/>` : ''}</g>`;
   if (o.table) s += `<g transform="translate(1000,640)"><rect x="-130" y="-110" width="260" height="22" rx="8" fill="#c58b5a" stroke="${OL}" stroke-width="5"/><rect x="-110" y="-90" width="18" height="90" fill="#a8693a" stroke="${OL}" stroke-width="4"/><rect x="92" y="-90" width="18" height="90" fill="#a8693a" stroke="${OL}" stroke-width="4"/></g>`;
@@ -1082,7 +1082,7 @@ const tagP = (id, o) => P(id, Object.assign({ tag: SP[id].name, s: .85 }, o));
 function clipEnd(id, T) { const c = CLIPS[id], b = c[c.length - 1]; return b.act(b.d + 20, T); }
 let PAT = null, ITEMS = null;
 const sentenceText = it => it.D.st(it);
-const NUM = '一二三四五';
+const NUM = '一二三四五六';
 const BASE_PEOPLE = ['哥哥', '弟弟', '姐姐', '妹妹', '小明', '爸爸', '媽媽', '爺爺', '阿婆', '老師'];
 // 格子：on 時放答案，否則空格
 const PT = (on, t, k, a = null) => on ? { t, k, a } : { t: '', k: 'blank', kind: k, a };
@@ -1123,8 +1123,8 @@ const cast = (t, T, o = {}) => TOPIC.cast.map((id, i) => {
     expr: landed ? (o.expr || 'happy') : 'surprised', ra: o.wave ? WAVE(T + i) : 8, jump: o.jump ? Math.abs(Math.sin(T * 5 + i)) * 26 : 0 });
 });
 const owlAt = (T, o = {}) => P('owl', Object.assign({ x: 1150, y: 690, s: .62, face: -1, expr: 'neutral', ra: 105 }, o));
-function exampleBeats(D, it, k) {
-  const label = k === 0 ? `課文：${TOPIC.short}` : `例子${NUM[k]}`;
+function exampleBeats(D, it, k, lab) {
+  const label = lab || (k === 0 ? `課文：${TOPIC.short}` : `例子${NUM[k]}`);
   const clip = CLIPS[it.id].map((b, i) => i ? b : Object.assign({}, b, { act: (t, T) => { const R = b.act(t, T); R.ui = [...(R.ui || []), comic(label, 40 + tw(label, 44) / 2 + 30, 64, 44, '#fff', pop(t, .1) * (1 - fade(t, 2.8, 3.2)), -4, '#2f7fd6')]; return R; } }));
   const base = (T, ui) => { const R = clipEnd(it.id, T); R.ui = ui; return R; };
   const Y = 104, S = (n, t, T, o = {}) => lineStrip(D.st(it), D.keys, D.parts(it, n), 640, o.y || Y, t, Object.assign({ line: false, T }, o));
@@ -1142,7 +1142,7 @@ function introScene(D, i) {
   const row = (t, T, o = {}) => sentenceSVG(o.sample ? D.parts(D.sample, 99) : D.blank(o.a), 640, o.y || 300, t, { fs: o.fs || 60, labels: true, maxW: 1100, hl: o.hl, T });
   return { name: `句型${NUM[i]}：${D.name}`, tr: 'iris', beats: [
     { who: 'owl', text: `句型${NUM[i]}：${D.name}`, d: 3.6, act: (t, T) => ({ bg: 'stage', pal,
-      chars: [owlAt(T, { expr: 'happy', ra: WAVE(T) })], ui: [comic(`句型${NUM[i]}`, 640, 130, 56, '#fff', pop(t, .1), -4, '#2f7fd6'), comic(D.name, 640, 300, 96, '#fff', pop(t, .5), -2, '#e23a3a')] }) },
+      chars: [owlAt(T, { expr: 'happy', ra: WAVE(T) })], ui: [comic(`句型${NUM[i]}`, 640, 130, 56, '#fff', pop(t, .1), -4, '#2f7fd6'), comic(D.name, 640, 300, Math.min(96, Math.floor(900 / D.name.length)), '#fff', pop(t, .5), -2, '#e23a3a')] }) },
     ...D.explain.map((e, k) => ({ who: 'owl', text: e.text, d: e.d || Math.max(4.4, e.text.length * .26), act: (t, T) => {
       const hl = e.seq ? e.seq[Math.min(e.seq.length - 1, Math.floor(t / ((e.d || 5) / e.seq.length)))] : e.hl;
       const ps = e.sample ? D.parts(D.sample, 99) : null;
@@ -1168,9 +1168,9 @@ function lessonScenes() {
   });
   S.push({ name: '一起複習', tr: 'flash', beats: [
     { who: 'owl', text: `今天學了${NUM[PATS.length - 1]}個句型，一起再念一次課本的句子。`, d: 5, act: (t, T) => ({ bg: 'stage', pal: 'pink',
-      ui: PATS.map((D, i) => sentenceSVG(D.parts(D.ITEMS[0], 99).map(p => Object.assign({}, p, { a: .3 + i * .5 })), 640, 120 + i * 210, t, { fs: 44, labels: true, maxW: 1200 })) }) },
-    ...PATS.map((D, i) => ({ who: 'owl', text: D.st(D.ITEMS[0]), d: Math.max(5, D.st(D.ITEMS[0]).length * .32), act: (t, T) => ({ bg: 'stage', pal: 'pink',
-      ui: PATS.map((E, j) => { const ps = E.parts(E.ITEMS[0], 99); return sentenceSVG(ps, 640, 120 + j * 210, t, { fs: 44, labels: true, maxW: 1200, hl: j === i ? kara(ps, t, .4, .7) : -1, T }); }) }) })),
+      ui: PATS.map((D, i) => sentenceSVG(D.parts((D.textItem || D.ITEMS[0]), 99).map(p => Object.assign({}, p, { a: .3 + i * .5 })), 640, 120 + i * 210, t, { fs: 44, labels: true, maxW: 1200 })) }) },
+    ...PATS.map((D, i) => ({ who: 'owl', text: D.st((D.textItem || D.ITEMS[0])), d: Math.max(5, D.st((D.textItem || D.ITEMS[0])).length * .32), act: (t, T) => ({ bg: 'stage', pal: 'pink',
+      ui: PATS.map((E, j) => { const ps = E.parts((E.textItem || E.ITEMS[0]), 99); return sentenceSVG(ps, 640, 120 + j * 210, t, { fs: 44, labels: true, maxW: 1200, hl: j === i ? kara(ps, t, .4, .7) : -1, T }); }) }) })),
     { who: 'owl', text: '現在換你來玩句型遊戲，自己造句子吧！', d: 5.4, act: (t, T) => ({ bg: 'stage', pal: 'warm',
       chars: [...cast(t, T, { wave: true, jump: true }), P('owl', { x: 1080, y: 690, s: .72, face: -1, expr: 'laugh', ra: UP, fx: [F('spark')] })],
       ui: [seriesTag(), comic('換你造句囉！', 640, 210, 88, '#fff', pop(t, .8), -3, '#ff6f91'), confetti(t - .8, 5)] }) },
@@ -1463,6 +1463,1114 @@ function dreamBubble(x, y, inner, op = 1) {
   return op <= .01 ? '' : `<g opacity="${f1(op * 100) / 100}"><circle cx="${x - 120}" cy="${y + 110}" r="12" fill="#fff" stroke="${OL}" stroke-width="4"/><circle cx="${x - 90}" cy="${y + 76}" r="18" fill="#fff" stroke="${OL}" stroke-width="4"/><ellipse cx="${x}" cy="${y}" rx="120" ry="80" fill="#fff" stroke="${OL}" stroke-width="5"/><g transform="translate(${x},${y})">${inner}</g></g>`;
 }
 
+// ===== 二上南一 L8–L12 加的人物、道具、背景 =====
+// 國王（課本人物）：戴皇冠、紅披風
+Object.assign(SP, {
+  king: { name: '國王', human: true, fur: '#f6cfae', hair: '#6a4a2a', style: 'neat', crown: true, shirt: '#e23a3a', pants: '#3d4a6b', shoe: '#5a3a2a', trim: '#ffd84d', ph: .5 },
+});
+const _humanHeadK = humanHead;
+humanHead = function (c, d, T) {
+  let s = _humanHeadK(c, d, T);
+  if (d.crown) s += `<path d="M-70 -270 L-80 -350 L-38 -308 L0 -366 L38 -308 L80 -350 L70 -270Z" fill="#ffd84d" stroke="${OL}" stroke-width="5.5" stroke-linejoin="round"/><circle cx="0" cy="-300" r="11" fill="#e23a3a" stroke="${OL}" stroke-width="3.5"/><circle cx="-46" cy="-292" r="7" fill="#3f8fe0" stroke="${OL}" stroke-width="3"/><circle cx="46" cy="-292" r="7" fill="#3f8fe0" stroke="${OL}" stroke-width="3"/>`;
+  return s;
+};
+const darkOver = a => a > .01 ? `<rect x="-200" y="-200" width="1680" height="1120" fill="#0d1a3a" opacity="${f1(a * 70) / 100}"/>` : '';
+
+// ---------- 動物 ----------
+// 花鹿：o.run 跑、o.drink 低頭喝水、o.stuck 角卡住
+function deer(x, y, sc = 1, T = 0, o = {}) {
+  const run = o.run ? Math.sin(T * 14) : 0, hd = o.drink ? 70 : 0, body = '#c9864a', spot = '#fff3df';
+  const leg = (lx, ph) => { const a = run * 24 * ph; return `<g transform="rotate(${f1(a)} ${lx} -110)"><path d="M${lx} -110 L${lx} -10" stroke="${OL}" stroke-width="16" stroke-linecap="round"/><path d="M${lx} -110 L${lx} -10" stroke="${body}" stroke-width="9" stroke-linecap="round"/><rect x="${lx - 9}" y="-14" width="18" height="12" rx="4" fill="${OL}"/></g>`; };
+  const ant = s => `<path d="M${s * 14} -24 L${s * 30} -94 M${s * 24} -64 L${s * 52} -84 M${s * 28} -84 L${s * 14} -118" stroke="#8a5a2a" stroke-width="9" stroke-linecap="round" fill="none"/>`;
+  return G_(x, y, sc, `${leg(-60, 1)}${leg(-34, -1)}${leg(40, -1)}${leg(64, 1)}
+  <ellipse cx="0" cy="-130" rx="96" ry="48" fill="${body}" stroke="${OL}" stroke-width="5"/>${[[-40, -142], [-6, -118], [26, -146], [52, -124], [-58, -118]].map(([a, b]) => `<circle cx="${a}" cy="${b}" r="7" fill="${spot}"/>`).join('')}
+  <path d="M-92 -146 q-22 -16 -18 8" fill="${body}" stroke="${OL}" stroke-width="5"/>
+  <g transform="rotate(${hd} 70 -150)"><path d="M58 -150 L84 -230" stroke="${OL}" stroke-width="34" stroke-linecap="round"/><path d="M58 -150 L84 -230" stroke="${body}" stroke-width="24" stroke-linecap="round"/>
+  <g transform="translate(90,-250)">${ant(-1)}${ant(1)}<ellipse cx="-28" cy="-24" rx="22" ry="10" fill="${body}" stroke="${OL}" stroke-width="4" transform="rotate(-30 -28 -24)"/><ellipse cx="0" cy="0" rx="38" ry="32" fill="${body}" stroke="${OL}" stroke-width="5"/><ellipse cx="30" cy="10" rx="20" ry="15" fill="${spot}" stroke="${OL}" stroke-width="4"/><circle cx="44" cy="6" r="5" fill="${OL}"/><circle cx="6" cy="-6" r="6" fill="${OL}"/>${o.cry ? `<path d="M6 4 q4 18 0 30" stroke="#7cc8ff" stroke-width="7" fill="none" stroke-linecap="round"/>` : ''}</g></g>`);
+}
+function lion(x, y, sc = 1, T = 0, run = 0) {
+  const r = run ? Math.sin(T * 14) * 20 : 0, b = '#f0b24a';
+  const leg = (lx, ph) => `<g transform="rotate(${f1(r * ph)} ${lx} -70)"><rect x="${lx - 14}" y="-80" width="28" height="78" rx="12" fill="${b}" stroke="${OL}" stroke-width="5"/></g>`;
+  return G_(x, y, sc, `<path d="M-100 -100 q-60 -20 -50 -80" fill="none" stroke="${OL}" stroke-width="10" stroke-linecap="round"/><circle cx="-150" cy="-182" r="14" fill="#a8693a" stroke="${OL}" stroke-width="4"/>${leg(-70, 1)}${leg(-36, -1)}${leg(46, -1)}${leg(80, 1)}<ellipse cx="0" cy="-100" rx="110" ry="54" fill="${b}" stroke="${OL}" stroke-width="5"/>
+  <g transform="translate(110,-150)">${[...Array(12)].map((_, i) => { const a = i / 12 * Math.PI * 2; return `<circle cx="${f1(Math.cos(a) * 62)}" cy="${f1(Math.sin(a) * 62)}" r="30" fill="#b8692a" stroke="${OL}" stroke-width="4"/>`; }).join('')}<circle r="62" fill="#b8692a"/><circle r="50" fill="${b}" stroke="${OL}" stroke-width="5"/><circle cx="-16" cy="-10" r="7" fill="${OL}"/><circle cx="20" cy="-10" r="7" fill="${OL}"/><path d="M-6 10 h16 l-8 8z" fill="${OL}"/><path d="M-16 26 q14 14 30 0" fill="#c9405a" stroke="${OL}" stroke-width="4"/></g>`);
+}
+// 小羊：o.eat 低頭吃草、o.bleat 叫
+function sheep(x, y, sc = 1, T = 0, o = {}) {
+  const hd = o.eat ? 40 + Math.sin(T * 4) * 6 : 0, m = o.bleat && Math.sin(T * 10) > 0;
+  return G_(x, y, sc, `${[-40, -14, 22, 48].map(lx => `<rect x="${lx - 8}" y="-50" width="16" height="50" rx="6" fill="#4a3a3a"/>`).join('')}
+  ${[[-50, -90], [-20, -110], [14, -110], [44, -92], [-30, -70], [24, -70], [0, -90]].map(([a, b]) => `<circle cx="${a}" cy="${b}" r="34" fill="#fff" stroke="${OL}" stroke-width="4.5"/>`).join('')}${[[-50, -90], [-20, -110], [14, -110], [44, -92], [0, -90]].map(([a, b]) => `<circle cx="${a}" cy="${b}" r="29" fill="#fff"/>`).join('')}
+  <g transform="rotate(${f1(hd)} 60 -100)"><ellipse cx="86" cy="-104" rx="34" ry="28" fill="#4a3a3a" stroke="${OL}" stroke-width="4"/><ellipse cx="64" cy="-126" rx="16" ry="9" fill="#4a3a3a" stroke="${OL}" stroke-width="3" transform="rotate(-30 64 -126)"/><circle cx="96" cy="-112" r="5" fill="#fff"/>${m ? `<ellipse cx="108" cy="-92" rx="8" ry="10" fill="#c9405a"/>` : ''}</g>`);
+}
+function snail(x, y, sc = 1) {
+  return G_(x, y, sc, `<path d="M-70 0 Q-80 -20 -50 -24 L60 -24 Q80 -30 84 -60" fill="#ffd9a8" stroke="${OL}" stroke-width="5" stroke-linejoin="round"/><path d="M76 -60 L70 -90 M90 -60 L100 -88" stroke="${OL}" stroke-width="5" stroke-linecap="round"/><circle cx="70" cy="-92" r="7" fill="${OL}"/><circle cx="100" cy="-90" r="7" fill="${OL}"/><circle cx="0" cy="-60" r="46" fill="#e8963a" stroke="${OL}" stroke-width="5"/><path d="M0 -60 m-30 0 a30 30 0 1 1 30 30 a20 20 0 1 1 -16 -20 a10 10 0 1 1 10 8" fill="none" stroke="${OL}" stroke-width="4.5"/>`);
+}
+function frog(x, y, sc = 1, j = 0) {
+  return G_(x, y - j, sc, `<ellipse cx="0" cy="-40" rx="64" ry="42" fill="#5cc46a" stroke="${OL}" stroke-width="5"/>${[-1, 1].map(s => `<circle cx="${s * 30}" cy="-84" r="22" fill="#5cc46a" stroke="${OL}" stroke-width="5"/><circle cx="${s * 30}" cy="-86" r="10" fill="${OL}"/><ellipse cx="${s * 62}" cy="${j > 10 ? -8 : -10}" rx="${j > 10 ? 14 : 30}" ry="${j > 10 ? 30 : 12}" fill="#4aa85a" stroke="${OL}" stroke-width="4"/>`).join('')}<path d="M-24 -36 Q0 -20 24 -36" fill="none" stroke="${OL}" stroke-width="5" stroke-linecap="round"/>`);
+}
+function fish(x, y, sc = 1, T = 0, col = '#ff8a3d') {
+  const w = Math.sin(T * 8) * 12;
+  return G_(x, y, sc, `<path d="M-50 0 L-90 ${f1(-26 + w)} L-90 ${f1(26 + w)}Z" fill="${col}" stroke="${OL}" stroke-width="4.5" stroke-linejoin="round"/><ellipse cx="0" cy="0" rx="60" ry="34" fill="${col}" stroke="${OL}" stroke-width="5"/><circle cx="32" cy="-8" r="7" fill="${OL}"/><path d="M-10 -30 q10 -20 26 -6" fill="${col}" stroke="${OL}" stroke-width="4"/>`);
+}
+function butterfly(x, y, sc = 1, T = 0, col = '#ff8a3d') {
+  const f = .35 + Math.abs(Math.sin(T * 10)) * .65;
+  return G_(x, y, sc, `<g transform="scale(${f1(f * 100) / 100},1)">${[-1, 1].map(s => `<ellipse cx="${s * 34}" cy="-20" rx="34" ry="28" fill="${col}" stroke="${OL}" stroke-width="4"/><ellipse cx="${s * 26}" cy="16" rx="22" ry="18" fill="#ffd84d" stroke="${OL}" stroke-width="4"/>`).join('')}</g><rect x="-6" y="-34" width="12" height="62" rx="6" fill="${OL}"/><path d="M-2 -34 q-10 -20 -20 -22 M2 -34 q10 -20 20 -22" stroke="${OL}" stroke-width="3" fill="none"/>`);
+}
+// ---------- 東西 ----------
+function carriage(x, y, sc = 1, T = 0, moving = 0, broken = 0) {
+  const rot = moving ? T * 200 : 0;
+  const wheel = (wx, k) => `<g transform="translate(${wx},-40) rotate(${f1(k && broken ? 30 : rot)})"><circle r="44" fill="#fff6d6" stroke="${OL}" stroke-width="6"/>${[0, 45, 90, 135].map(a => `<path d="M0 0 L0 -40" transform="rotate(${a})" stroke="${OL}" stroke-width="4"/><path d="M0 0 L0 40" transform="rotate(${a})" stroke="${OL}" stroke-width="4"/>`).join('')}</g>`;
+  return G_(x, y + (broken ? 10 : 0), sc, `<g transform="rotate(${broken ? 8 : 0})"><path d="M-170 -90 L170 -90 L150 -320 Q0 -380 -150 -320Z" fill="#e23a3a" stroke="${OL}" stroke-width="6" stroke-linejoin="round"/><rect x="-100" y="-290" width="200" height="130" rx="16" fill="#bfe6ff" stroke="${OL}" stroke-width="5"/><path d="M-30 -370 L0 -410 L30 -370Z" fill="#ffd84d" stroke="${OL}" stroke-width="5"/><rect x="-170" y="-100" width="340" height="24" rx="8" fill="#ffd84d" stroke="${OL}" stroke-width="5"/></g>${wheel(-110, 0)}${wheel(110, 1)}`);
+}
+// 地毯（攤開的）
+function rug(x, y, w = 360, col = '#e23a3a') {
+  return `<g transform="translate(${x},${y})"><path d="M${-w / 2} 0 L${-w / 2 + 40} -40 L${w / 2 + 40} -40 L${w / 2} 0Z" fill="${col}" stroke="${OL}" stroke-width="5" stroke-linejoin="round"/><path d="M${-w / 2 + 30} -8 L${-w / 2 + 56} -32 L${w / 2 + 14} -32 L${w / 2 - 12} -8Z" fill="none" stroke="#ffd84d" stroke-width="5"/></g>`;
+}
+// 隨身地毯（綁在腳上的小地毯）
+const footRug = (x, y, col = '#e23a3a') => `<g transform="translate(${x},${y})">${[-1, 1].map(s => `<rect x="${s * 30 - 36}" y="-10" width="72" height="18" rx="8" fill="${col}" stroke="${OL}" stroke-width="4"/>`).join('')}</g>`;
+function guava(x, y, sc = 1) {
+  return G_(x, y, sc, `<ellipse cx="0" cy="-50" rx="52" ry="50" fill="#9fd36a" stroke="${OL}" stroke-width="5"/>${[[-20, -60], [14, -36], [20, -74], [-14, -28]].map(([a, b]) => `<circle cx="${a}" cy="${b}" r="8" fill="#6f9e3a"/>`).join('')}<path d="M0 -100 l6 -14" stroke="${OL}" stroke-width="5"/>`);
+}
+function ceilingLamp(x, y, on = 1) {
+  return `<g transform="translate(${x},${y})"><path d="M0 -200 V-40" stroke="${OL}" stroke-width="5"/>${on ? `<ellipse cx="0" cy="40" rx="140" ry="70" fill="#fff6a8" opacity=".55"/>` : ''}<path d="M-60 0 L60 0 L36 -44 L-36 -44Z" fill="${on ? '#ffd84d' : '#c9c0b0'}" stroke="${OL}" stroke-width="5" stroke-linejoin="round"/><circle cx="0" cy="8" r="16" fill="${on ? '#fff36b' : '#9a9080'}" stroke="${OL}" stroke-width="4"/></g>`;
+}
+function sprout(x, y, g = 1, sc = 1) {
+  const h = g * 120;
+  return G_(x, y, sc, `<ellipse cx="0" cy="0" rx="110" ry="24" fill="#8a5a3a" stroke="${OL}" stroke-width="5"/>${g < .15 ? `<ellipse cx="0" cy="-10" rx="18" ry="12" fill="#d9a35a" stroke="${OL}" stroke-width="4"/>` : `<path d="M0 -6 V${f1(-h)}" stroke="#3f9e4d" stroke-width="8" stroke-linecap="round"/><path d="M0 ${f1(-h)} q-40 -30 -60 0 q30 16 60 0Z M0 ${f1(-h)} q40 -30 60 0 q-30 16 -60 0Z" fill="#5cc46a" stroke="${OL}" stroke-width="4" transform="scale(${f1(Math.min(1, g * 1.4) * 100) / 100}) translate(0,${f1(-h * (1 / Math.max(.3, Math.min(1, g * 1.4)) - 1))})"/>`}`);
+}
+// 樹（葉子顏色可以從綠變黃）
+function leafTree(x, y, yel = 0, sc = 1, T = 0) {
+  const c = yel < .5 ? '#5cc46a' : '#f2c230', c2 = yel < .5 ? '#3f9e4d' : '#d99a1a';
+  let s = `<path d="M-30 0 Q-20 -140 -26 -220 L26 -220 Q20 -140 30 0Z" fill="#a8693a" stroke="${OL}" stroke-width="6"/>`;
+  s += [[-90, -280, 90], [70, -290, 90], [-10, -360, 100]].map(([a, b, r]) => `<circle cx="${a}" cy="${b}" r="${r}" fill="${c}" stroke="${OL}" stroke-width="6"/>`).join('');
+  s += [[-60, -300], [40, -260], [0, -380], [90, -320], [-100, -250]].map(([a, b]) => `<ellipse cx="${a}" cy="${b}" rx="16" ry="10" fill="${c2}"/>`).join('');
+  return G_(x, y, sc, s);
+}
+function fallingLeaves(T, amt = 1, col = '#f2c230') {
+  let s = ''; for (let i = 0; i < 8 * amt; i++) { const x = 300 + rnd(i) * 700 + Math.sin(T * 2 + i) * 30, y = ((T * 80 + rnd(i + 3) * 500) % 520) + 120; s += `<ellipse cx="${f1(x)}" cy="${f1(y)}" rx="14" ry="8" fill="${col}" stroke="${OL}" stroke-width="3" transform="rotate(${f1(T * 90 + i * 40)} ${f1(x)} ${f1(y)})"/>`; }
+  return s;
+}
+// 融化的冰淇淋
+function meltCone(x, y, m = 0, sc = 1) {
+  return G_(x, y, sc, `<ellipse cx="0" cy="10" rx="${f1(30 + m * 70)}" ry="${f1(8 + m * 12)}" fill="#ffc6d5" stroke="${OL}" stroke-width="4"/><path d="M-36 -80 L0 0 L36 -80Z" fill="#e8b06a" stroke="${OL}" stroke-width="5" stroke-linejoin="round"/>${m < .95 ? `<g transform="translate(0,${f1(-80 + m * 60)}) scale(${f1((1 - m * .8) * 100) / 100})"><circle cx="0" cy="-30" r="44" fill="#ff9ab8" stroke="${OL}" stroke-width="5"/><path d="M-34 -6 q10 ${f1(14 + m * 40)} 20 0 q10 ${f1(20 + m * 50)} 24 0" fill="#ff9ab8" stroke="${OL}" stroke-width="4"/></g>` : ''}`);
+}
+function popBurst(x, y, s = 1) {
+  return `<g transform="translate(${x},${y}) scale(${f1(s * 100) / 100})">${starPath(0, 0, 90, 40, 10, -90, '#ffd84d', 5)}${txt('砰！', 0, 18, 52, '#e23a3a', { sw: 0 })}</g>`;
+}
+function stairs(x, y, n = 5, sc = 1) {
+  let s = ''; for (let i = 0; i < n; i++) s += `<rect x="${i * 90}" y="${-(i + 1) * 60}" width="${(n - i) * 90}" height="60" fill="#e2a868" stroke="${OL}" stroke-width="5"/>`;
+  return G_(x, y, sc, s);
+}
+// 湯圓（碗＋小動物湯圓）
+function tyBowl(x, y, n = 3, sc = 1) {
+  const cols = ['#fff', '#ffd84d', '#ff9ab8', '#5cc46a', '#3f8fe0'];
+  return G_(x, y, sc, `<path d="M-90 -50 Q-86 20 0 24 Q86 20 90 -50Z" fill="#fff" stroke="${OL}" stroke-width="5"/><ellipse cx="0" cy="-50" rx="90" ry="20" fill="#ffe9b0" stroke="${OL}" stroke-width="5"/>${[...Array(n)].map((_, i) => `<circle cx="${-46 + i * 32}" cy="${-56 - (i % 2) * 8}" r="18" fill="${cols[i % 5]}" stroke="${OL}" stroke-width="4"/>`).join('')}`);
+}
+const dough = (x, y, col, r = 30) => `<circle cx="${x}" cy="${y}" r="${r}" fill="${col}" stroke="${OL}" stroke-width="5"/><ellipse cx="${x - r * .3}" cy="${y - r * .35}" rx="${r * .25}" ry="${r * .15}" fill="#fff" opacity=".6"/>`;
+function storyBook(x, y, sc = 1, pg = 0) {
+  return G_(x, y, sc, `<path d="M0 0 L-120 -20 L-120 -110 L0 -90Z" fill="#fff" stroke="${OL}" stroke-width="5" stroke-linejoin="round"/><path d="M0 0 L120 -20 L120 -110 L0 -90Z" fill="#fff" stroke="${OL}" stroke-width="5" stroke-linejoin="round"/>${[0, 1, 2].map(i => `<path d="M-100 ${-80 + i * 20} L-20 ${-68 + i * 20} M20 ${-68 + i * 20} L100 ${-80 + i * 20}" stroke="#9aa3b5" stroke-width="5"/>`).join('')}${pg > 0 && pg < 1 ? `<path d="M0 -90 Q${f1(120 - pg * 240)} -130 ${f1(120 - pg * 240)} -110 L${f1(120 - pg * 240)} -20 Q${f1(60 - pg * 120)} -10 0 0Z" fill="#fff6d6" stroke="${OL}" stroke-width="4"/>` : ''}`);
+}
+function pavilion(x, y, sc = 1) {
+  return G_(x, y, sc, `<path d="M-200 -300 Q0 -400 200 -300 L170 -280 L-170 -280Z" fill="#e23a3a" stroke="${OL}" stroke-width="6" stroke-linejoin="round"/>${[-140, 140].map(px => `<rect x="${px - 14}" y="-280" width="28" height="280" fill="#c58b5a" stroke="${OL}" stroke-width="5"/>`).join('')}<rect x="-170" y="-10" width="340" height="20" rx="6" fill="#bbb" stroke="${OL}" stroke-width="5"/>`);
+}
+function leafBoat(x, y, sc = 1, T = 0) {
+  return G_(x, y + Math.sin(T * 2) * 5, sc, `<path d="M-110 -10 Q0 40 110 -10 Q0 -6 -110 -10Z" fill="#5cc46a" stroke="${OL}" stroke-width="5"/><path d="M-100 -10 L100 -10" stroke="#3f9e4d" stroke-width="4"/>`);
+}
+function pond(x, y, w = 340, T = 0) {
+  return `<g transform="translate(${x},${y})"><ellipse rx="${w}" ry="${w * .22}" fill="#7cc4f0" stroke="${OL}" stroke-width="5"/><ellipse rx="${f1(w * (.3 + ((T * .6) % 1) * .5))}" ry="${f1(w * .22 * (.3 + ((T * .6) % 1) * .5))}" fill="none" stroke="#fff" stroke-width="3" opacity="${f1(1 - (T * .6) % 1)}"/></g>`;
+}
+function treasure(x, y, open = 0, sc = 1) {
+  return G_(x, y, sc, `<rect x="-70" y="-70" width="140" height="70" rx="8" fill="#c58b5a" stroke="${OL}" stroke-width="5"/><g transform="rotate(${f1(-open * 50)} -70 -70)"><path d="M-70 -70 Q0 -120 70 -70Z" fill="#a8693a" stroke="${OL}" stroke-width="5"/></g>${open > .3 ? starPath(0, -100, 34, 14, 5, -90, '#ffd84d', 4) : ''}<rect x="-10" y="-60" width="20" height="24" rx="4" fill="#ffd84d" stroke="${OL}" stroke-width="3.5"/>`);
+}
+function wateringCan(x, y, sc = 1, pour = 0) {
+  return G_(x, y, sc, `<g transform="rotate(${f1(pour * 30)})"><rect x="-40" y="-60" width="80" height="60" rx="10" fill="#3f8fe0" stroke="${OL}" stroke-width="5"/><path d="M40 -40 L90 -70" stroke="${OL}" stroke-width="12" stroke-linecap="round"/><path d="M40 -40 L90 -70" stroke="#3f8fe0" stroke-width="6" stroke-linecap="round"/></g>${pour ? [0, 1, 2].map(i => `<path d="M${96 + i * 10} -40 l${6 + i * 4} 60" stroke="#7cc8ff" stroke-width="5" stroke-linecap="round"/>`).join('') : ''}`);
+}
+// 字跳出來的漫畫字
+const say2 = (s, x, y, t, at, col = '#2f7fd6') => comic(s, x, y, 56, '#fff', pop(t, at), -4, col);
+
+// ---------- 背景 ----------
+// 樹林＋河邊（L8 花鹿）
+function bgForest(T, o = {}) {
+  let s = `<rect x="-200" y="-200" width="1680" height="1120" fill="url(#skyDay)"/>`;
+  for (let i = 0; i < 3; i++) s += cloudShape(((i * 470 + T * 14) % 1600) - 160, 90 + (i % 2) * 60, .7);
+  s += `<path d="M-200 440 Q300 380 700 430 T1480 410 V900 H-200Z" fill="#7cc864"/>`;
+  for (const [tx, ts] of [[60, 1], [220, .8], [1060, .9], [1220, 1.1], [900, .7]]) s += tree(tx, 470, ts);
+  if (o.river !== false) s += `<path d="M-200 600 Q300 560 640 600 T1480 590 V760 H-200Z" fill="#6fb8ea" stroke="${OL}" stroke-width="5"/>` + [0, 1, 2].map(i => `<path d="M${f1(((T * 60 + i * 400) % 1500) - 200)} ${650 + i * 30} q30 -10 60 0" stroke="#fff" stroke-width="5" fill="none" opacity=".7"/>`).join('');
+  return s;
+}
+// 王宮
+function bgPalace(T, o = {}) {
+  let s = `<rect x="-200" y="-200" width="1680" height="1120" fill="#ffe9cf"/>`;
+  for (let x = 0; x < 1300; x += 160) s += `<rect x="${x + 40}" y="60" width="50" height="420" fill="#ffd9a8" stroke="${OL}" stroke-width="4"/>`;
+  s += `<path d="M380 60 Q640 0 900 60 V160 H380Z" fill="#e23a3a" stroke="${OL}" stroke-width="5"/>`;
+  s += `<rect x="-200" y="480" width="1680" height="440" fill="#e8c48f"/>`;
+  s += `<path d="M420 760 L560 500 L720 500 L860 760Z" fill="#e23a3a" stroke="${OL}" stroke-width="5"/>`;
+  return s;
+}
+// 山坡（小羊吃草、溜滑梯）
+function bgHill(T, o = {}) {
+  let s = `<rect x="-200" y="-200" width="1680" height="1120" fill="url(#skyDay)"/>`;
+  s += `<circle cx="1080" cy="120" r="62" fill="#ffd84a" stroke="${OL}" stroke-width="5"/>`;
+  for (let i = 0; i < 3; i++) s += cloudShape(((i * 470 + T * 14) % 1600) - 160, 90 + (i % 2) * 60, .7);
+  s += `<path d="M-200 700 Q200 300 700 330 Q1100 360 1480 560 V900 H-200Z" fill="#7cc864" stroke="${OL}" stroke-width="5"/>`;
+  for (const [x, y, c] of [[200, 560, '#ff6f91'], [420, 460, '#ffd84d'], [900, 470, '#fff'], [1100, 540, '#ff6f91']]) s += flower(x, y, c);
+  return s;
+}
+// 野外（L12：草地、小湖、森林）
+function bgField(T, o = {}) {
+  let s = `<rect x="-200" y="-200" width="1680" height="1120" fill="url(#skyDay)"/>`;
+  s += `<circle cx="1080" cy="120" r="62" fill="#ffd84a" stroke="${OL}" stroke-width="5"/>`;
+  for (let i = 0; i < 3; i++) s += cloudShape(((i * 470 + T * 14) % 1600) - 160, 90 + (i % 2) * 60, .7);
+  s += `<path d="M-200 420 Q200 330 520 400 Q800 330 1480 410 V900 H-200Z" fill="#9ad888" stroke="${OL}" stroke-width="5"/>`;
+  s += `<rect x="-200" y="500" width="1680" height="420" fill="#7cc864"/>`;
+  for (const [tx, ts] of [[80, .9], [1200, 1], [1040, .7]]) s += tree(tx, 500, ts);
+  if (o.pond) s += pond(o.pond, 640, 260, T);
+  for (const [x, y, c] of [[240, 620, '#ff6f91'], [380, 690, '#ffd84d'], [880, 700, '#fff'], [1120, 640, '#ff6f91']]) s += flower(x, y, c);
+  return s;
+}
+const _drawBG2 = drawBG;
+drawBG = function (R, T) {
+  if (R.bg === 'forest') return bgForest(T, R.bgo || {});
+  if (R.bg === 'palace') return bgPalace(T, R.bgo || {});
+  if (R.bg === 'hill') return bgHill(T, R.bgo || {});
+  if (R.bg === 'field') return bgField(T, R.bgo || {});
+  return _drawBG2(R, T);
+};
+
+// ===== 二上南一：用「句型樣板」一次產生句型（影片＋遊戲都用） =====
+// tpl 的元素：['s', 欄位, 格子種類]＝要放字卡的格子；['kw', '卻']＝紅色關鍵詞；['p', '，']＝標點；
+//            ['c', 欄位, 空白時顯示]＝題目給好的字（每題不同）；['t', '字']＝固定的字
+Object.assign(COL, {
+  qian: { f: '#ffffff', s: '#333333', t: '#222222', tag: '前面' },
+  fan: { f: '#e3f0ff', s: '#2f7fd6', t: '#1d5fb0', tag: '相反' },
+  who: { f: '#ffffff', s: '#333333', t: '#222222', tag: '誰' },
+  doo: { f: '#fff0e0', s: '#f08a24', t: '#b05a00', tag: '動作' },
+  ifc: { f: '#e6f6ea', s: '#2e9e5b', t: '#1f6e3e', tag: '假設' },
+  first: { f: '#ffffff', s: '#333333', t: '#222222', tag: '先發生' },
+  then: { f: '#e3f0ff', s: '#2f7fd6', t: '#1d5fb0', tag: '接著' },
+  ev: { f: '#e3f0ff', s: '#2f7fd6', t: '#1d5fb0', tag: '發生的事' },
+  chg: { f: '#e3f0ff', s: '#2f7fd6', t: '#1d5fb0', tag: '變化' },
+  adj2: { f: '#fff0e0', s: '#f08a24', t: '#b05a00', tag: '怎樣' },
+  step1: { f: '#ffffff', s: '#333333', t: '#222222', tag: '先做' },
+  step2: { f: '#e3f0ff', s: '#2f7fd6', t: '#1d5fb0', tag: '接著做' },
+  liang: { f: '#fff0e0', s: '#f08a24', t: '#b05a00', tag: '量詞' },
+  xiang: { f: '#e6f6ea', s: '#2e9e5b', t: '#1f6e3e', tag: '像什麼' },
+  thing: { f: '#ffffff', s: '#333333', t: '#222222', tag: '東西' },
+});
+function mkPat(o) {
+  const T = o.tpl, slots = T.filter(e => e[0] === 's');
+  const keys = T.filter(e => e[0] === 'kw').map(e => e[1]);
+  const uk = [...new Set(keys)], kq = uk.map(k => `「${k}」`).join('');
+  const val = (e, it) => e[0] === 's' || e[0] === 'c' ? (it[e[1]] || '') : e[1];
+  const D = { name: o.name, say: o.say || uk.join('，'), keys, sample: o.sample, ITEMS: o.ITEMS, pal: o.pal };
+  D.st = it => T.map(e => val(e, it)).join('');
+  D.parts = (it, n, a = null) => {
+    let j = 0; const out = [];
+    for (const e of T) {
+      if (e[0] === 'p') continue;
+      if (e[0] === 'kw') out.push({ t: e[1], k: 'yb', a });
+      else if (e[0] === 'c') { const t = it[e[1]] || (e.length > 2 ? e[2] : '誰'); if (t) out.push({ t, k: 'w', a }); }
+      else if (e[0] === 't') out.push({ t: e[1], k: 'w', a });
+      else { j++; out.push(PT(n >= j, it[e[1]], e[2], a)); }
+    }
+    return out;
+  };
+  D.blank = a => D.parts({}, 0, a);
+  const ps0 = D.parts({}, 0), slotIdx = ps0.map((p, i) => p.k === 'blank' ? i : -1).filter(i => i >= 0);
+  D.steps = it => slots.map((e, j) => ({ n: j + 1, hl: slotIdx[j], text: o.steps[j](it), d: 4.6 })).filter((s, j) => !o.skipStep || !o.skipStep.includes(j));
+  D.explain = [
+    { text: o.mean, d: Math.max(5, o.mean.length * .27) },
+    { text: o.where, d: Math.max(5.6, o.where.length * .27), seq: slotIdx.flatMap(i => [i, i]) },
+    { text: '例如：' + D.st(o.sample), d: Math.max(5, D.st(o.sample).length * .36 + 1.6), sample: true },
+  ];
+  const tokens = (it, lv) => T.map(e => e[0] === 'kw' ? (lv === 'hard' ? { slot: true, kind: 'rk', ans: e[1] } : { pill: e[1] })
+    : e[0] === 'p' ? { punct: e[1] } : e[0] === 's' ? { slot: true, kind: e[2], ans: it[e[1]] } : { ctx: val(e, it) }).filter(t => t.ctx !== '');
+  const tag = k => COL[k].tag;
+  D.PAT = {
+    kinds: [...new Set(slots.map(e => e[2])), 'rk'], keyWords: uk, sayName: o.sayName,
+    vhintMax: slots.length,
+    ui: { easyDesc: `${kq}已經放好，排${[...new Set(slots.map(e => tag(e[2])))].join('、')}`, hardDesc: `${kq}也要自己排` },
+    tokens,
+    cards(it, lv) {
+      const c = slots.map(e => ({ text: it[e[1]], kind: e[2] }));
+      slots.forEach(e => { if (it['w' + e[1]]) c.push({ text: it['w' + e[1]], kind: e[2], bad: true }); });
+      if (lv === 'hard') keys.forEach(k => c.push({ text: k, kind: 'rk' }));
+      return c;
+    },
+    tooEasy: (ord, it) => slots.every((e, j) => ord[j] && ord[j].text === it[e[1]]),
+    hint({ kind, text, cardKind, it }) {
+      if (kind === 'rk' && cardKind === 'rk') return `${kq}的位置放錯了，再看一次句型：${o.name}`;
+      if (kind === 'rk') return `這一格要放${kq.replace(/」「/g, '」或「')}。`;
+      if (cardKind === 'rk') return `「${text}」不是放在這裡喔。`;
+      if (o.hint) { const h = o.hint({ kind, text, cardKind, it }); if (h) return h; }
+      const other = slots.find(e => it[e[1]] === text && e[2] !== kind);
+      if (other) return `順序反了：「${text}」要放在「${tag(other[2])}」那一格。`;
+      if (cardKind !== kind) return `這一格要放「${tag(kind)}」。`;
+      return o.hintSame ? o.hintSame(kind, text, it) : `再看一次短片：是「${text}」嗎？`;
+    },
+    vtokens: (it, h) => { let j = 0; return tokens(it, 'easy').map(t => t.slot ? (j++, { slot: true, kind: t.kind, show: h >= j ? t.ans : '' }) : t); },
+    checks: uk.map(k => ({ label: `說到「${k}」`, test: t => t.includes(k) })).concat(o.checks || []),
+  };
+  return D;
+}
+
+// ===== 三上康軒 L9 馬太鞍的巴拉告：溼地場景、巴拉告魚屋、阿美族人、生活道具 =====
+// 溼地場景的畫法參考「SVG 動畫圖鑑」（https://svg-scene-atlas.pages.dev/，CC BY 4.0）的場景做法：
+// 天色隨時間變化（白天→傍晚）、遠山近景分層、雲和水鳥慢慢移動、水草搖動、水面波紋。
+// 配色依本專案規則：黑、藍、紅為主，需要時加橘、綠，不用紫色。
+
+// ---------- 人物：阿美族人（紅黑傳統服、頭帶） ----------
+Object.assign(SP, {
+  amis: { name: '阿美族人', human: true, fur: '#e3ab80', hair: '#1f1712', style: 'neat', shirt: '#e23a3a', pants: '#222222', shoe: '#3a2a20', trim: '#222222', band: true, vest: true, ph: .5 },
+});
+const _humanHead9 = humanHead;
+humanHead = function (c, d, T) {
+  let s = _humanHead9(c, d, T);
+  if (d.band) s += `<path d="M-100 -262 Q0 -292 100 -262 L102 -238 Q0 -268 -102 -238Z" fill="#e23a3a" stroke="${OL}" stroke-width="4.5" stroke-linejoin="round"/>` +
+    [-70, -35, 0, 35, 70].map(x => `<path d="M${x - 9} ${-256 - (x === 0 ? 14 : Math.abs(x) < 50 ? 11 : 6)} l9 -7 l9 7 l-9 7Z" fill="#fff" stroke="#222" stroke-width="2"/>`).join('') +
+    `<path d="M96 -252 q26 18 22 52 M92 -246 q14 22 6 56" fill="none" stroke="#e23a3a" stroke-width="8" stroke-linecap="round"/>`;
+  return s;
+};
+const _humanBody9 = humanBody;
+humanBody = function (c, d, T) {
+  let s = _humanBody9(c, d, T);
+  if (d.vest) s += `<path d="M-58 -96 H58" stroke="#222" stroke-width="12"/><path d="M-58 -96 H58" stroke="#fff" stroke-width="3" stroke-dasharray="8 8"/>` +
+    `<path d="M-34 -150 L-10 -100 M34 -150 L10 -100" stroke="#222" stroke-width="7" stroke-linecap="round"/>`;
+  return s;
+};
+
+// ---------- 小工具 ----------
+const mixC = (a, b, t) => { const p = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16)); const A = p(a), B = p(b); return '#' + A.map((v, i) => Math.round(v + (B[i] - v) * clamp(t)).toString(16).padStart(2, '0')).join(''); };
+// 白鷺鷥（水鳥）
+function egret(x, y, sc = 1, T = 0, fly = 0) {
+  if (fly) {
+    const w = Math.sin(T * 7) * 26;
+    return G_(x, y, sc, `<path d="M-6 0 Q-40 ${f1(-30 - w)} -86 ${f1(-14 - w)} Q-44 ${f1(-6 - w * .3)} -6 6Z" fill="#fff" stroke="${OL}" stroke-width="3.5" stroke-linejoin="round"/><path d="M6 0 Q40 ${f1(-30 - w)} 86 ${f1(-14 - w)} Q44 ${f1(-6 - w * .3)} 6 6Z" fill="#fff" stroke="${OL}" stroke-width="3.5" stroke-linejoin="round"/><ellipse cx="0" cy="4" rx="30" ry="11" fill="#fff" stroke="${OL}" stroke-width="3.5"/><circle cx="34" cy="0" r="8" fill="#fff" stroke="${OL}" stroke-width="3"/><path d="M41 0 L60 3 L41 5Z" fill="#ffb000" stroke="${OL}" stroke-width="2"/><path d="M-28 6 L-52 10" stroke="${OL}" stroke-width="3"/>`);
+  }
+  const bob = Math.sin(T * 1.4) * 4;
+  return G_(x, y, sc, `<path d="M-8 0 V60 M8 0 V60" stroke="#333" stroke-width="5"/><ellipse cx="0" cy="-10" rx="40" ry="24" fill="#fff" stroke="${OL}" stroke-width="4"/><path d="M26 -18 Q36 -70 ${f1(22 + bob)} -96" fill="none" stroke="${OL}" stroke-width="15" stroke-linecap="round"/><path d="M26 -18 Q36 -70 ${f1(22 + bob)} -96" fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round"/><circle cx="${f1(24 + bob)}" cy="-100" r="13" fill="#fff" stroke="${OL}" stroke-width="4"/><circle cx="${f1(29 + bob)}" cy="-103" r="3" fill="${OL}"/><path d="M${f1(35 + bob)} -104 L${f1(70 + bob)} -98 L${f1(35 + bob)} -94Z" fill="#ffb000" stroke="${OL}" stroke-width="2.5"/>`);
+}
+// 竹子一叢
+function bambooClump(x, y, sc = 1, T = 0, n = 5) {
+  let s = '';
+  for (let i = 0; i < n; i++) {
+    const bx = (i - (n - 1) / 2) * 34, h = 360 + rnd(i + 2) * 120, sw = Math.sin(T * 1.1 + i) * 6;
+    s += `<path d="M${bx} 0 Q${f1(bx + sw * .4)} ${-h / 2} ${f1(bx + sw)} ${-h}" fill="none" stroke="${OL}" stroke-width="20" stroke-linecap="round"/><path d="M${bx} 0 Q${f1(bx + sw * .4)} ${-h / 2} ${f1(bx + sw)} ${-h}" fill="none" stroke="${i % 2 ? '#5fae4a' : '#4f9a3e'}" stroke-width="13" stroke-linecap="round"/>`;
+    for (let k = 1; k < 5; k++) s += `<path d="M${f1(bx - 9 + sw * k / 5)} ${f1(-h * k / 5)} h18" stroke="${OL}" stroke-width="3"/>`;
+    for (let k = 0; k < 3; k++) { const ly = -h * (.55 + k * .15), lx = bx + sw * (.6 + k * .15), dir = (i + k) % 2 ? 1 : -1;
+      s += `<path d="M${f1(lx)} ${f1(ly)} q${dir * 40} -20 ${dir * 84} ${f1(-4 + Math.sin(T * 2 + i + k) * 6)} q${dir * -44} 18 ${dir * -84} 4Z" fill="#7cc864" stroke="${OL}" stroke-width="3" stroke-linejoin="round"/>`; }
+  }
+  return G_(x, y, sc, s);
+}
+// 蘆葦（前景搖動）
+function reeds(x, y, sc = 1, T = 0, n = 6) {
+  let s = '';
+  for (let i = 0; i < n; i++) { const rx = i * 22 - n * 11, h = 120 + rnd(i + 11) * 80, sw = Math.sin(T * 1.6 + i * .7) * 10;
+    s += `<path d="M${rx} 0 Q${f1(rx + sw * .3)} ${-h / 2} ${f1(rx + sw)} ${-h}" fill="none" stroke="#3f7f3a" stroke-width="6" stroke-linecap="round"/>`;
+    if (i % 2 === 0) s += `<ellipse cx="${f1(rx + sw)}" cy="${-h - 14}" rx="7" ry="20" fill="#a8693a" stroke="${OL}" stroke-width="3" transform="rotate(${f1(sw)} ${f1(rx + sw)} ${-h - 14})"/>`; }
+  return G_(x, y, sc, s);
+}
+// 水面上的巴拉告（外觀）：竹樁＋樹枝堆＋水草
+function palakawTop(x, y, sc = 1, T = 0) {
+  let s = `<ellipse cx="0" cy="10" rx="200" ry="34" fill="#2f6fae" opacity=".5"/>`;
+  for (const px of [-170, -100, -30, 40, 110, 170]) s += `<rect x="${px - 8}" y="-70" width="16" height="90" rx="4" fill="#c9a35a" stroke="${OL}" stroke-width="4"/>`;
+  for (let i = 0; i < 7; i++) s += `<path d="M${-180 + i * 55} -20 L${-140 + i * 55} -54" stroke="#8a5a2a" stroke-width="7" stroke-linecap="round"/>`;
+  s += `<path d="M-190 -16 Q-120 -60 -40 -30 Q30 -66 100 -32 Q160 -58 196 -16 Q0 4 -190 -16Z" fill="#5fae4a" stroke="${OL}" stroke-width="4" stroke-linejoin="round"/>`;
+  for (let i = 0; i < 5; i++) s += `<ellipse cx="${-150 + i * 75}" cy="${-30 + Math.sin(T * 2 + i) * 3}" rx="26" ry="10" fill="#7cc864" stroke="${OL}" stroke-width="3"/>`;
+  return G_(x, y, sc, s);
+}
+
+// ---------- 背景：馬太鞍溼地（tod：0 白天 → 1 傍晚） ----------
+function bgWetland(T, o = {}) {
+  const d = clamp(o.tod || 0);
+  const top = mixC('#4aa8ee', '#2c5aa0', d), bot = mixC('#d8f1ff', '#ffb36b', d);
+  let s = `<defs><linearGradient id="wlSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${top}"/><stop offset="1" stop-color="${bot}"/></linearGradient>` +
+    `<linearGradient id="wlWater" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${mixC('#5fb0e6', '#e0884a', d * .6)}"/><stop offset="1" stop-color="${mixC('#2f7fc4', '#2c5aa0', d)}"/></linearGradient></defs>`;
+  s += `<rect x="-200" y="-200" width="1680" height="1120" fill="url(#wlSky)"/>`;
+  const sy = 120 + d * 230, sc = d > .5 ? '#ff6a3d' : '#ffd84a';
+  s += `<circle cx="${f1(1040 - d * 120)}" cy="${f1(sy)}" r="${f1(80 + d * 30)}" fill="${sc}" opacity=".25"/><circle cx="${f1(1040 - d * 120)}" cy="${f1(sy)}" r="60" fill="${sc}" stroke="${OL}" stroke-width="5"/>`;
+  for (let i = 0; i < 4; i++) s += cloudShape(((i * 420 + T * 12) % 1700) - 200, 70 + (i % 2) * 70, .65 + (i % 3) * .1, mixC('#ffffff', '#ffd2b0', d));
+  // 遠山（海岸山脈）兩層，慢慢平移
+  const p1 = Math.sin(T * .1) * 10;
+  s += `<path d="M${-200 + p1} 380 L60 250 L220 320 L420 210 L640 300 L860 220 L1060 300 L1260 230 L1480 320 V460 H-200Z" fill="${mixC('#7fb0c8', '#6a7fa8', d)}"/>`;
+  s += `<path d="M-200 420 Q120 320 380 390 Q620 300 900 380 Q1160 320 1480 390 V480 H-200Z" fill="${mixC('#5f9e6a', '#4f7a5a', d)}"/>`;
+  // 岸邊草地＋竹林
+  s += `<path d="M-200 470 Q300 430 700 465 T1480 455 V520 H-200Z" fill="${mixC('#8fd877', '#7aa860', d)}"/>`;
+  if (o.bamboo !== false) s += bambooClump(80, 500, .8, T, 6) + bambooClump(1220, 500, .7, T + 1, 5);
+  if (o.hut) s += G_(o.hut, 492, .8, `<rect x="-110" y="-110" width="220" height="110" fill="#c9965a" stroke="${OL}" stroke-width="5"/><path d="M-150 -100 L0 -200 L150 -100Z" fill="#d9b46a" stroke="${OL}" stroke-width="5" stroke-linejoin="round"/>${[-110, -60, -10, 40, 90].map(x => `<path d="M${x} -100 L${x + 40} -170" stroke="#b08a40" stroke-width="3"/>`).join('')}<rect x="-30" y="-70" width="60" height="70" fill="#7a4f2a" stroke="${OL}" stroke-width="4"/>`);
+  // 溼地水面
+  s += `<path d="M-200 510 Q300 490 640 505 T1480 500 V920 H-200Z" fill="url(#wlWater)" stroke="${OL}" stroke-width="5"/>`;
+  for (let i = 0; i < 12; i++) { const wx = (rnd(i) * 1500 + T * 22 * (1 + rnd(i + 3))) % 1600 - 160, wy = 540 + rnd(i + 5) * 170;
+    s += `<path d="M${f1(wx)} ${f1(wy)} q24 -9 48 0 t48 0" fill="none" stroke="${d > .5 ? '#ffd84d' : '#fff'}" stroke-width="4" stroke-linecap="round" opacity=".7"/>`; }
+  for (const [lx, ly] of [[220, 640], [470, 700], [1010, 690], [1150, 610]]) s += `<ellipse cx="${lx}" cy="${ly}" rx="38" ry="12" fill="#5fae4a" stroke="${OL}" stroke-width="3"/><path d="M${lx} ${ly} l20 -8" stroke="${OL}" stroke-width="3"/>`;
+  if (o.palakaw) s += palakawTop(o.palakaw, 600, .9, T);
+  // 水鳥
+  if (o.birds !== false) {
+    for (let i = 0; i < 2; i++) { const bx = ((T * 60 + i * 700) % 1800) - 260; s += egret(bx, 170 + i * 60 + Math.sin(T + i) * 14, .7 - i * .15, T + i, 1); }
+    if (o.egret !== false) s += egret(o.egretX || 1000, 640, .7, T);
+  }
+  // 前景岸邊（人物站的地方）：left＝左邊一塊，wide＝整條
+  const bk = o.bank === undefined ? 'left' : o.bank, gc = mixC('#8fd877', '#7aa860', d);
+  if (bk === 'left') s += `<path d="M-200 630 Q150 600 520 625 Q660 640 700 720 L720 920 H-200Z" fill="${gc}" stroke="${OL}" stroke-width="5"/>` + flower(120, 680, '#e23a3a') + flower(420, 700, '#ffd84d');
+  if (bk === 'wide') s += `<path d="M-200 640 Q300 610 640 630 T1480 625 V920 H-200Z" fill="${gc}" stroke="${OL}" stroke-width="5"/>` + flower(120, 690, '#e23a3a') + flower(1180, 690, '#ffd84d');
+  s += reeds(-30, 760, 1, T, 7) + reeds(1300, 760, 1, T + 2, 7);
+  if (d > 0) s += `<rect x="-200" y="-200" width="1680" height="1120" fill="#ff8a3d" opacity="${f1(d * 12) / 100}"/>`;
+  return s;
+}
+
+// ---------- 巴拉告剖面（三層魚屋） ----------
+// o.hl：亮哪一層（1 上、2 中、3 下）；o.labels；o.food：0~1 食物落下；o.fish：魚的數量倍數；o.net：拿魚網
+function palakawCut(x, y, sc = 1, T = 0, o = {}) {
+  const Wd = 760, Hh = 440, L = -Wd / 2;
+  let s = `<rect x="${L}" y="${-Hh}" width="${Wd}" height="${Hh}" rx="18" fill="#3f8fd6" stroke="${OL}" stroke-width="6"/>`;
+  s += `<rect x="${L}" y="${-Hh}" width="${Wd}" height="40" rx="18" fill="#7fc4f0"/>`;
+  for (let i = 0; i < 8; i++) s += `<circle cx="${f1(L + 40 + rnd(i) * (Wd - 80))}" cy="${f1(-((T * 40 + rnd(i + 2) * Hh) % Hh))}" r="${f1(4 + rnd(i + 4) * 5)}" fill="none" stroke="#e8f6ff" stroke-width="3" opacity=".7"/>`;
+  const band = (n, y0, h, col) => `<rect x="${L + 6}" y="${y0}" width="${Wd - 12}" height="${h}" fill="${col}" opacity="${o.hl === n ? .35 : 0}"/>` + (o.hl === n ? `<rect x="${L + 6}" y="${y0}" width="${Wd - 12}" height="${h}" fill="none" stroke="#e23a3a" stroke-width="7" stroke-dasharray="18 10"/>` : '');
+  // 竹樁（框）
+  for (const px of [L + 30, -Wd / 2 + Wd - 30]) s += `<rect x="${px - 10}" y="${-Hh - 40}" width="20" height="${Hh + 30}" rx="5" fill="#c9a35a" stroke="${OL}" stroke-width="4"/>`;
+  // 上層：水生植物、大葉子
+  s += band(1, -Hh + 6, 120, '#ffd84d');
+  for (let i = 0; i < 9; i++) { const lx = L + 60 + i * 80, sw = Math.sin(T * 1.8 + i) * 8;
+    s += `<path d="M${lx} ${-Hh + 30} q${f1(sw)} 40 ${f1(sw * .6)} 90" fill="none" stroke="#2f7f3a" stroke-width="5"/><ellipse cx="${lx}" cy="${-Hh + 28}" rx="46" ry="14" fill="#5fae4a" stroke="${OL}" stroke-width="4"/>`; }
+  // 中層：細樹枝
+  s += band(2, -Hh + 130, 140, '#ffd84d');
+  for (let i = 0; i < 16; i++) { const tx = L + 40 + rnd(i + 20) * (Wd - 80), ty = -Hh + 145 + rnd(i + 30) * 110, a = (rnd(i + 40) - .5) * 80;
+    s += `<path d="M${f1(tx - 70)} ${f1(ty)} L${f1(tx + 70)} ${f1(ty + a * .6)}" stroke="#8a5a2a" stroke-width="7" stroke-linecap="round"/><path d="M${f1(tx)} ${f1(ty + a * .3)} l22 -20" stroke="#8a5a2a" stroke-width="4" stroke-linecap="round"/>`; }
+  // 下層：中空的大竹子
+  s += band(3, -160, 150, '#ffd84d');
+  for (let r = 0; r < 2; r++) for (let i = 0; i < 4; i++) { const cx = L + 110 + i * 180 + r * 90, cy = -48 - r * 64;
+    if (cx > Wd / 2 - 60) continue;
+    s += `<rect x="${cx - 80}" y="${cy - 28}" width="160" height="56" rx="10" fill="#d9b46a" stroke="${OL}" stroke-width="4"/><path d="M${cx - 20} ${cy - 28} v56 M${cx + 40} ${cy - 28} v56" stroke="#a8823a" stroke-width="3"/><ellipse cx="${cx + 80}" cy="${cy}" rx="14" ry="28" fill="#5a3a1a" stroke="${OL}" stroke-width="4"/>`; }
+  // 食物慢慢落下
+  if (o.food) for (let i = 0; i < 10; i++) { const fx = L + 80 + rnd(i + 50) * (Wd - 160), fy = -Hh + 80 + ((o.food * 340 + rnd(i + 60) * 200) % 340);
+    s += `<circle cx="${f1(fx)}" cy="${f1(fy)}" r="6" fill="#ffb000" stroke="${OL}" stroke-width="2"/>`; }
+  // 魚
+  const nf = o.fish == null ? 1 : o.fish;
+  if (nf > 0) {
+    for (let i = 0; i < Math.round(2 * nf); i++) s += fish(L + 160 + ((T * 50 + i * 300) % (Wd - 260)), -Hh + 90 + i * 14, .55, T + i, '#ff8a3d');
+    for (let i = 0; i < Math.round(3 * nf); i++) s += fish(L + 120 + ((T * 30 + i * 200) % (Wd - 220)), -Hh + 170 + (i % 3) * 30, .3, T + i * 2, '#ffd84d');
+    for (let i = 0; i < Math.round(2 * nf); i++) s += `<g opacity="${f1((.5 + .5 * Math.sin(T * 1.2 + i * 2)) * 100) / 100}">${fish(L + 230 + i * 270, -48 - (i % 2) * 64, .38, T, '#e23a3a')}</g>`;
+  }
+  if (o.labels) {
+    const lab = (t, yy, n) => `<g opacity="${o.hl && o.hl !== n ? .45 : 1}">${comic(t, Wd / 2 + 120, yy, 34, '#fff', 1, 0, n === 1 ? '#2e9e5b' : n === 2 ? '#b05a00' : '#2f7fd6')}</g>`;
+    s += lab('上層：水生植物', -Hh + 60, 1) + lab('中層：細樹枝', -Hh + 200, 2) + lab('底層：大竹子', -85, 3);
+  }
+  return G_(x, y, sc, s);
+}
+
+// ---------- 生活道具 ----------
+function fishNet(x, y, sc = 1) {
+  return G_(x, y, sc, `<path d="M0 0 L0 -170" stroke="#a8693a" stroke-width="10" stroke-linecap="round"/><ellipse cx="0" cy="-210" rx="56" ry="42" fill="none" stroke="${OL}" stroke-width="6"/><path d="M-50 -200 Q0 -110 50 -200" fill="#fff" fill-opacity=".35" stroke="${OL}" stroke-width="3"/>${[-30, -10, 10, 30].map(v => `<path d="M${v} -248 L${v * .3} -140" stroke="${OL}" stroke-width="2"/>`).join('')}`);
+}
+function fishRod(x, y, sc = 1, T = 0, bite = 0) {
+  const bob = Math.sin(T * 3) * 6 + bite * 20;
+  return G_(x, y, sc, `<path d="M0 0 L260 -220" stroke="#5a3a1a" stroke-width="9" stroke-linecap="round"/><path d="M260 -220 L300 ${f1(60 + bob)}" stroke="#fff" stroke-width="2.5"/><circle cx="300" cy="${f1(60 + bob)}" r="9" fill="#e23a3a" stroke="${OL}" stroke-width="3"/>`);
+}
+function broom(x, y, sc = 1, rot = 0) {
+  return G_(x, y, sc, `<g transform="rotate(${f1(rot)})"><path d="M0 0 V-200" stroke="#a8693a" stroke-width="10" stroke-linecap="round"/><path d="M-36 60 L-14 0 H14 L36 60Z" fill="#e8c46e" stroke="${OL}" stroke-width="5" stroke-linejoin="round"/><path d="M-20 60 L-6 4 M0 60 V4 M20 60 L6 4" stroke="#c9a14e" stroke-width="3"/><rect x="-18" y="-10" width="36" height="14" rx="4" fill="#e23a3a" stroke="${OL}" stroke-width="3"/></g>`);
+}
+function dustPile(x, y, a = 1) { return a > .01 ? `<g opacity="${f1(a * 100) / 100}">${[0, 1, 2, 3, 4].map(i => `<circle cx="${x + (i - 2) * 22}" cy="${y - (i % 2) * 8}" r="${8 + (i % 3) * 3}" fill="#a89a8a" stroke="${OL}" stroke-width="2"/>`).join('')}</g>` : ''; }
+function bgKitchen(T, o = {}) {
+  let s = `<rect x="-200" y="-200" width="1680" height="1120" fill="#e9f3ff"/>`;
+  for (let x = 0; x < 1300; x += 60) for (let y = 0; y < 460; y += 60) s += `<rect x="${x + 2}" y="${y + 2}" width="56" height="56" fill="none" stroke="#c9dcf2" stroke-width="3"/>`;
+  s += `<rect x="120" y="70" width="300" height="210" rx="14" fill="url(#skyDay)" stroke="${OL}" stroke-width="6"/><path d="M270 70 V280" stroke="${OL}" stroke-width="5"/>`;
+  s += `<rect x="-200" y="560" width="1680" height="360" fill="#e8b884"/>`;
+  s += `<rect x="560" y="490" width="760" height="140" fill="#f6f6f6" stroke="${OL}" stroke-width="6"/><rect x="540" y="470" width="800" height="30" rx="8" fill="#9aa8b8" stroke="${OL}" stroke-width="5"/>`;
+  s += `<rect x="640" y="474" width="240" height="24" rx="8" fill="#6f8fb0" stroke="${OL}" stroke-width="4"/><path d="M760 474 V400 H800" fill="none" stroke="#9aa8b8" stroke-width="12" stroke-linecap="round"/>`;
+  if (o.water) for (let i = 0; i < 4; i++) s += `<path d="M800 ${410 + ((T * 160 + i * 14) % 50)} v10" stroke="#3f8fe0" stroke-width="5" stroke-linecap="round"/>`;
+  return s;
+}
+const _drawBG9 = drawBG;
+drawBG = function (R, T) {
+  if (R.bg === 'wetland') return bgWetland(T, R.bgo || {});
+  if (R.bg === 'kitchen') return bgKitchen(T, R.bgo || {});
+  return _drawBG9(R, T);
+};
+function dishes(x, y, sc = 1, T = 0, wash = 0) {
+  return G_(x, y, sc, `<ellipse cx="0" cy="0" rx="70" ry="18" fill="#fff" stroke="${OL}" stroke-width="5"/><ellipse cx="0" cy="-14" rx="64" ry="16" fill="#fff" stroke="${OL}" stroke-width="5"/><ellipse cx="0" cy="-28" rx="58" ry="14" fill="#fff" stroke="${OL}" stroke-width="5"/>${wash ? [0, 1, 2, 3].map(i => `<circle cx="${-50 + i * 34}" cy="${f1(-50 - ((T * 40 + i * 20) % 50))}" r="${10 + (i % 2) * 5}" fill="#fff" stroke="#6fa8dc" stroke-width="3"/>`).join('') : ''}`);
+}
+function snackJar(x, y, sc = 1) {
+  return G_(x, y, sc, `<rect x="-50" y="-100" width="100" height="100" rx="18" fill="#cfe6ff" fill-opacity=".8" stroke="${OL}" stroke-width="5"/><rect x="-40" y="-118" width="80" height="22" rx="6" fill="#e23a3a" stroke="${OL}" stroke-width="4"/>${[0, 1, 2, 3, 4].map(i => `<circle cx="${-24 + (i % 3) * 24}" cy="${-30 - Math.floor(i / 3) * 30}" r="14" fill="#e0a05a" stroke="${OL}" stroke-width="3"/>`).join('')}`);
+}
+function riceCooker(x, y, sc = 1, T = 0, on = 1) {
+  return G_(x, y, sc, `<rect x="-90" y="-130" width="180" height="130" rx="40" fill="#f2f2f2" stroke="${OL}" stroke-width="6"/><path d="M-90 -90 H90" stroke="${OL}" stroke-width="4"/><rect x="-26" y="-60" width="52" height="30" rx="8" fill="${on ? '#e23a3a' : '#9aa8b8'}" stroke="${OL}" stroke-width="4"/><path d="M-30 -130 Q0 -160 30 -130" fill="none" stroke="${OL}" stroke-width="6"/>${on ? [0, 1, 2].map(i => `<path d="M${-30 + i * 30} ${f1(-170 - ((T * 30 + i * 15) % 40))} q-10 -14 0 -28" fill="none" stroke="#9aa8b8" stroke-width="6" stroke-linecap="round" opacity=".7"/>`).join('') : ''}`);
+}
+function stove(x, y, sc = 1, T = 0) {
+  const fl = 1 + Math.sin(T * 14) * .15;
+  return G_(x, y, sc, `<rect x="-110" y="-40" width="220" height="40" rx="8" fill="#555" stroke="${OL}" stroke-width="5"/><g transform="translate(0,-40) scale(1,${f1(fl * 100) / 100})">${[-40, 0, 40].map(v => `<path d="M${v - 14} 0 Q${v} -50 ${v + 14} 0Z" fill="#3f8fe0" stroke="${OL}" stroke-width="3"/>`).join('')}</g><path d="M-100 -60 H100 L80 -170 H-80Z" fill="#9aa8b8" stroke="${OL}" stroke-width="5" stroke-linejoin="round"/>`);
+}
+function cactus(x, y, sc = 1, T = 0) {
+  return G_(x, y, sc, `<path d="M-50 0 L-60 -70 H60 L50 0Z" fill="#e07a3a" stroke="${OL}" stroke-width="5" stroke-linejoin="round"/><rect x="-26" y="-210" width="52" height="150" rx="26" fill="#5fae4a" stroke="${OL}" stroke-width="5"/><path d="M-26 -130 H-56 V-170" fill="none" stroke="${OL}" stroke-width="26" stroke-linecap="round"/><path d="M-26 -130 H-56 V-170" fill="none" stroke="#5fae4a" stroke-width="17" stroke-linecap="round"/><path d="M26 -110 H54 V-150" fill="none" stroke="${OL}" stroke-width="26" stroke-linecap="round"/><path d="M26 -110 H54 V-150" fill="none" stroke="#5fae4a" stroke-width="17" stroke-linecap="round"/>${[-12, 0, 12].map((v, i) => `<path d="M${v} ${-190 + i * 40} l-6 -6 M${v} ${-190 + i * 40} l6 -6" stroke="${OL}" stroke-width="2.5"/>`).join('')}<circle cx="0" cy="-214" r="12" fill="#ff6f91" stroke="${OL}" stroke-width="3"/>`);
+}
+function fertBag(x, y, sc = 1) {
+  return G_(x, y, sc, `<path d="M-50 0 L-44 -110 H44 L50 0Z" fill="#f3dca6" stroke="${OL}" stroke-width="5" stroke-linejoin="round"/>${txt('肥料', 0, -44, 30, '#2e9e5b', { sw: 0 })}`);
+}
+function lightSwitch(x, y, on = 0, sc = 1) {
+  return G_(x, y, sc, `<rect x="-36" y="-56" width="72" height="112" rx="12" fill="#fff" stroke="${OL}" stroke-width="5"/><rect x="-16" y="${on ? -36 : -4}" width="32" height="40" rx="6" fill="${on ? '#e23a3a' : '#9aa8b8'}" stroke="${OL}" stroke-width="4"/>`);
+}
+function emptyCan(x, y, sc = 1, deco = 0) {
+  return G_(x, y, sc, `<rect x="-40" y="-110" width="80" height="110" rx="8" fill="${deco ? '#3f8fe0' : '#c8ced6'}" stroke="${OL}" stroke-width="5"/><ellipse cx="0" cy="-110" rx="40" ry="10" fill="#e8ecf0" stroke="${OL}" stroke-width="4"/>${deco ? `${starPath(0, -60, 22, 10, 5, -90, '#ffd84d', 3)}<path d="M-20 -110 L-34 -190 M0 -110 V-196 M18 -110 L36 -184" stroke="${OL}" stroke-width="10" stroke-linecap="round"/><path d="M-20 -110 L-34 -190" stroke="#e23a3a" stroke-width="6" stroke-linecap="round"/><path d="M0 -110 V-196" stroke="#ffd84d" stroke-width="6" stroke-linecap="round"/><path d="M18 -110 L36 -184" stroke="#2e9e5b" stroke-width="6" stroke-linecap="round"/>` : ''}`);
+}
+function boatIcon(x, y, sc = 1) {
+  return G_(x, y, sc, `<path d="M-70 0 L70 0 L50 30 L-50 30Z" fill="#a8693a" stroke="${OL}" stroke-width="5" stroke-linejoin="round"/><path d="M0 0 V-80" stroke="${OL}" stroke-width="5"/><path d="M4 -78 L50 -10 L4 -10Z" fill="#fff" stroke="${OL}" stroke-width="4"/><path d="M-110 40 q20 -10 40 0 t40 0 t40 0 t40 0 t40 0" fill="none" stroke="#3f8fe0" stroke-width="5"/>`);
+}
+function rodIcon(x, y, sc = 1) {
+  return G_(x, y, sc, `<path d="M-60 40 L50 -60" stroke="#5a3a1a" stroke-width="7" stroke-linecap="round"/><path d="M50 -60 L60 30" stroke="${OL}" stroke-width="2"/><circle cx="60" cy="34" r="7" fill="#e23a3a" stroke="${OL}" stroke-width="2"/>${fish(10, 60, .3, 0, '#ff8a3d')}`);
+}
+// 打叉的想法泡泡（不用做的事）
+function noBubble(x, y, inner, crossed = 1, sc = 1) {
+  return G_(x, y, sc, `<circle r="92" fill="#fff" stroke="${OL}" stroke-width="5"/>${inner}${crossed ? `<path d="M-60 -60 L60 60 M60 -60 L-60 60" stroke="#e23a3a" stroke-width="14" stroke-linecap="round" opacity="${f1(clamp(crossed) * 100) / 100}"/>` : ''}`);
+}
+function tvBox(x, y, sc = 1, T = 0, on = 1) {
+  return G_(x, y, sc, `<rect x="-120" y="-170" width="240" height="160" rx="14" fill="#333" stroke="${OL}" stroke-width="6"/><rect x="-104" y="-156" width="208" height="132" rx="6" fill="${on ? '#7fd0ff' : '#222'}"/>${on ? `<circle cx="${f1(Math.sin(T * 2) * 50)}" cy="-90" r="24" fill="#ffd84d" stroke="${OL}" stroke-width="3"/>` : ''}<path d="M-40 -10 L-60 20 M40 -10 L60 20" stroke="${OL}" stroke-width="6"/>`);
+}
+function homework(x, y, sc = 1, T = 0) {
+  return G_(x, y, sc, `<rect x="-90" y="-10" width="180" height="120" rx="6" fill="#fff" stroke="${OL}" stroke-width="5" transform="rotate(-6)"/>${[0, 1, 2, 3].map(i => `<path d="M-70 ${14 + i * 24} H${f1(-70 + Math.min(140, (T * 60 + i * 50) % 220))}" stroke="#3f8fe0" stroke-width="4" transform="rotate(-6)"/>`).join('')}<path d="M70 -50 L20 40" stroke="${OL}" stroke-width="12" stroke-linecap="round"/><path d="M70 -50 L20 40" stroke="#ffd84d" stroke-width="7" stroke-linecap="round"/>`);
+}
+function bed2(x, y, sc = 1, sleeper = '') {
+  return G_(x, y, sc, `<rect x="-200" y="-60" width="400" height="80" rx="16" fill="#e9a978" stroke="${OL}" stroke-width="5"/><rect x="-200" y="-150" width="36" height="170" rx="10" fill="#c58b5a" stroke="${OL}" stroke-width="5"/><ellipse cx="-130" cy="-70" rx="50" ry="22" fill="#fff" stroke="${OL}" stroke-width="4"/>${sleeper}<path d="M-90 -80 Q60 -110 200 -70 L200 0 L-90 0Z" fill="#7fb7ff" stroke="${OL}" stroke-width="5" stroke-linejoin="round"/>`);
+}
+function sunMoon(x, y, sun = 1, sc = 1) {
+  return G_(x, y, sc, sun ? `<circle r="44" fill="#ffd84a" stroke="${OL}" stroke-width="5"/>${[0, 1, 2, 3, 4, 5, 6, 7].map(i => { const a = i * Math.PI / 4; return `<path d="M${f1(Math.cos(a) * 56)} ${f1(Math.sin(a) * 56)} L${f1(Math.cos(a) * 74)} ${f1(Math.sin(a) * 74)}" stroke="#ff8a3d" stroke-width="7" stroke-linecap="round"/>`; }).join('')}` : `<circle r="44" fill="#fff3a8" stroke="${OL}" stroke-width="5"/><circle cx="20" cy="-12" r="38" fill="#2c5aa0"/>`);
+}
+function strongArm(x, y, sc = 1) {
+  return G_(x, y, sc, `<path d="M-40 40 Q-50 -20 -10 -40 Q20 -70 40 -40 Q30 -20 10 -14 Q30 10 10 40Z" fill="#ffdcc0" stroke="${OL}" stroke-width="5" stroke-linejoin="round"/>${starPath(50, -60, 18, 8, 5, -90, '#ffd84d', 3)}`);
+}
+function calendarRed(x, y, sc = 1, label = '放假') {
+  return G_(x, y, sc, `<rect x="-80" y="-100" width="160" height="150" rx="10" fill="#fff" stroke="${OL}" stroke-width="5"/><rect x="-80" y="-100" width="160" height="40" rx="10" fill="#e23a3a" stroke="${OL}" stroke-width="5"/>${txt('星期日', 0, -68, 26, '#fff', { sw: 0 })}${txt(label, 0, 10, 46, '#e23a3a', { sw: 0 })}`);
+}
+function carWash(x, y, sc = 1, T = 0, dirty = 1) {
+  return car(x, y, sc, T, 0) + (dirty ? [0, 1, 2, 3].map(i => `<circle cx="${x - 120 + i * 80}" cy="${y - 70 - (i % 2) * 30}" r="14" fill="#8a6a4a" opacity=".7"/>`).join('') : '');
+}
+
+// ===== 三上康軒 L10 狐狸的故事：狐狸兄弟、烏鴉、葡萄園、大樹草原、生活道具 =====
+// 場景畫法參考「SVG 動畫圖鑑」（https://svg-scene-atlas.pages.dev/，CC BY 4.0）的做法：
+// 天空漸層、遠山分層、近景草葉搖動、光線慢慢移動。配色依本專案規則：黑、藍、紅為主，需要時加橘、綠，不用紫色。
+
+// ---------- 狐狸 ----------
+// o.big：狐狸大哥（深橘、綠領巾）；否則狐狸小弟（淺橘、藍領巾）
+// o.face 1 向右、-1 向左；o.expr happy/laugh/sad/think/talk/hungry；o.jump 跳起高度；o.fall 四腳朝天；o.mud 滿身泥；o.sit 坐著；o.up 抬頭看上面
+function fox(x, y, sc = 1, T = 0, o = {}) {
+  const big = !!o.big, fur = big ? '#e0662a' : '#f2a24a', dark = big ? '#a8481a' : '#c97a2a', scarf = big ? '#2e9e5b' : '#2f7fd6';
+  const face = o.face || 1, walk = o.walk ? Math.sin(T * 12) * 22 : 0, wag = Math.sin(T * 3 + (big ? 0 : 1)) * 8;
+  const ex = o.expr || 'happy';
+  const leg = (lx, ph, back) => { const a = walk * ph; return `<g transform="rotate(${f1(a)} ${lx} -70)"><path d="M${lx} -70 L${lx} -6" stroke="${OL}" stroke-width="20" stroke-linecap="round"/><path d="M${lx} -70 L${lx} -6" stroke="${back ? dark : fur}" stroke-width="12" stroke-linecap="round"/><ellipse cx="${lx + 4}" cy="-4" rx="13" ry="8" fill="#3a2418" stroke="${OL}" stroke-width="3"/></g>`; };
+  const tail = `<g transform="rotate(${f1(wag)} -80 -90)"><path d="M-80 -86 C-150 -90 -190 -150 -170 -200 C-150 -160 -110 -130 -76 -112Z" fill="${fur}" stroke="${OL}" stroke-width="5" stroke-linejoin="round"/><path d="M-170 -200 C-176 -176 -168 -160 -150 -150 C-146 -170 -156 -188 -170 -200Z" fill="#fff" stroke="${OL}" stroke-width="4" stroke-linejoin="round"/></g>`;
+  // 頭（以 (92,-140) 為中心）
+  const up = o.up ? -22 : 0;
+  const eyes = ex === 'sad' ? `<path d="M-2 -18 q8 6 16 0" stroke="${OL}" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M14 -6 q2 14 -2 22" stroke="#7cc8ff" stroke-width="5" fill="none" stroke-linecap="round"/>`
+    : ex === 'laugh' ? `<path d="M-2 -14 q8 -10 16 0" stroke="${OL}" stroke-width="5" fill="none" stroke-linecap="round"/>`
+    : ex === 'think' ? `<circle cx="8" cy="-14" r="7" fill="${OL}"/><path d="M-4 -30 l20 4" stroke="${OL}" stroke-width="4" stroke-linecap="round"/>`
+    : `<circle cx="8" cy="-14" r="8" fill="${OL}"/><circle cx="11" cy="-17" r="2.6" fill="#fff"/>`;
+  const open = ex === 'talk' ? (Math.sin(T * 14) > 0 ? 10 : 3) : ex === 'laugh' ? 10 : ex === 'hungry' ? 6 : 0;
+  const mouth = open ? `<path d="M30 14 q14 ${open} 30 -2" fill="#c9405a" stroke="${OL}" stroke-width="4" stroke-linejoin="round"/>${ex === 'hungry' ? `<path d="M48 16 q4 14 -2 22" stroke="#7cc8ff" stroke-width="4" fill="none" stroke-linecap="round"/>` : ''}`
+    : ex === 'sad' ? `<path d="M32 18 q12 -8 26 0" stroke="${OL}" stroke-width="4" fill="none" stroke-linecap="round"/>` : `<path d="M32 12 q12 8 26 0" stroke="${OL}" stroke-width="4" fill="none" stroke-linecap="round"/>`;
+  const head = `<g transform="translate(92,${-150 + up}) rotate(${o.up ? -14 : 0})">
+    <path d="M-34 -30 L-46 -96 L-6 -46Z" fill="${fur}" stroke="${OL}" stroke-width="5" stroke-linejoin="round"/><path d="M-34 -42 L-40 -80 L-18 -50Z" fill="#3a2418"/>
+    <path d="M4 -40 L10 -104 L34 -40Z" fill="${fur}" stroke="${OL}" stroke-width="5" stroke-linejoin="round"/><path d="M10 -48 L12 -88 L26 -48Z" fill="#3a2418"/>
+    <path d="M-50 -10 C-52 -50 -20 -56 10 -50 C40 -44 54 -26 74 -4 L86 6 C80 20 60 22 40 20 C10 30 -40 30 -50 -10Z" fill="${fur}" stroke="${OL}" stroke-width="5" stroke-linejoin="round"/>
+    <path d="M-30 10 C-10 26 30 26 60 18 C40 30 0 34 -30 10Z" fill="#fff" stroke="${OL}" stroke-width="3"/>
+    <circle cx="86" cy="4" r="9" fill="#2a201a"/>${eyes}${mouth}
+    ${ex === 'happy' || ex === 'laugh' || ex === 'talk' ? `<ellipse cx="-10" cy="6" rx="10" ry="6" fill="#ff8f8f" opacity=".6"/>` : ''}</g>`;
+  const scarfS = `<path d="M60 -128 Q92 -100 124 -118 L120 -98 Q92 -84 58 -108Z" fill="${scarf}" stroke="${OL}" stroke-width="4" stroke-linejoin="round"/><path d="M78 -104 L66 -70 L84 -74 L90 -104Z" fill="${scarf}" stroke="${OL}" stroke-width="4" stroke-linejoin="round"/>`;
+  const mud = o.mud ? [[-40, -100, 22], [10, -76, 18], [40, -110, 14], [-70, -80, 14], [120, -160, 12], [70, -40, 10]].map(([a, b, r]) => `<ellipse cx="${a}" cy="${b}" rx="${r}" ry="${r * .7}" fill="#7a4e2a" stroke="${OL}" stroke-width="2.5"/>`).join('') : '';
+  let body;
+  if (o.sit) {
+    body = `${tail}<path d="M-70 -10 C-90 -80 -40 -150 40 -140 C90 -130 96 -80 80 -40 L70 -6 Z" fill="${fur}" stroke="${OL}" stroke-width="5" stroke-linejoin="round"/><path d="M30 -120 C60 -100 64 -60 50 -20 C40 -60 30 -90 10 -110Z" fill="#fff"/>${leg(40, 0, 0)}${leg(64, 0, 0)}<ellipse cx="-50" cy="-8" rx="40" ry="14" fill="${dark}" stroke="${OL}" stroke-width="4"/>${scarfS}${head}${mud}`;
+  } else {
+    body = `${tail}${leg(-50, 1, 1)}${leg(50, -1, 1)}<ellipse cx="0" cy="-96" rx="96" ry="44" fill="${fur}" stroke="${OL}" stroke-width="5"/><path d="M-60 -64 Q0 -48 70 -66" fill="none" stroke="#fff" stroke-width="10" stroke-linecap="round" opacity=".8"/>${leg(-26, -1, 0)}${leg(72, 1, 0)}${scarfS}${head}${mud}`;
+  }
+  const jy = o.jump || 0;
+  if (o.fall) return G_(x, y, sc, `<g transform="scale(${face},1) translate(0,-170) rotate(180)">${body}</g>${[0, 1, 2].map(i => starPath(-60 + i * 60, -230 + Math.sin(T * 6 + i) * 10, 16, 7, 5, T * 90, '#ffd84d', 3)).join('')}`);
+  return G_(x, y - jy, sc, `<g transform="scale(${face},1)">${body}</g>`);
+}
+
+// ---------- 烏鴉 ----------
+// o.meat：嘴裡叼肉；o.sing：張嘴唱歌；o.proud：抬頭挺胸；o.face；o.fly 拍翅膀
+function crow(x, y, sc = 1, T = 0, o = {}) {
+  const face = o.face || 1, b = '#2b2f3a', hi = '#4a5a7a', bob = Math.sin(T * 2) * 3;
+  const open = o.sing ? 12 + Math.abs(Math.sin(T * 8)) * 14 : 0, lift = o.proud ? -10 : 0;
+  const wing = o.fly ? Math.sin(T * 12) * 40 : 0;
+  const notes = o.sing ? [0, 1, 2].map(i => { const k = (T * .8 + i / 3) % 1; return `<g transform="translate(${f1(90 + k * 90)},${f1(-150 - k * 120)})" opacity="${f1((1 - k) * 100) / 100}">${txt(i % 2 ? '♪' : '♫', 0, 0, 40, '#2f7fd6', { sw: 6, stroke: '#fff' })}</g>`; }).join('') : '';
+  const beak = open ? `<path d="M48 -128 L92 ${-128 - open * .3} L52 -120Z" fill="#5a5f6a" stroke="${OL}" stroke-width="4" stroke-linejoin="round"/><path d="M48 -116 L88 ${-106 + open * .6} L50 -108Z" fill="#5a5f6a" stroke="${OL}" stroke-width="4" stroke-linejoin="round"/><path d="M52 -120 L80 ${-118 + open * .1}" stroke="#c9405a" stroke-width="5"/>`
+    : `<path d="M48 -128 L96 -118 L48 -108Z" fill="#5a5f6a" stroke="${OL}" stroke-width="4" stroke-linejoin="round"/>`;
+  const meatS = o.meat ? meat(96, -112, .55) : '';
+  const inner = `<g transform="translate(0,${f1(bob)})">
+    <path d="M-46 -60 L-110 -30 L-100 -10 L-40 -40Z" fill="${b}" stroke="${OL}" stroke-width="4" stroke-linejoin="round"/>
+    <path d="M-12 -10 V12 M14 -10 V12" stroke="#5a5f6a" stroke-width="6"/><path d="M-22 12 h20 M4 12 h22" stroke="#5a5f6a" stroke-width="5" stroke-linecap="round"/>
+    <ellipse cx="0" cy="-56" rx="56" ry="46" fill="${b}" stroke="${OL}" stroke-width="5"/>
+    <g transform="rotate(${f1(-wing)} -10 -70)"><path d="M-10 -70 C-50 -80 -70 -40 -60 -20 C-30 -30 0 -40 10 -56Z" fill="${hi}" stroke="${OL}" stroke-width="4" stroke-linejoin="round"/></g>
+    <g transform="translate(0,${lift})"><circle cx="30" cy="-120" r="34" fill="${b}" stroke="${OL}" stroke-width="5"/><circle cx="38" cy="-128" r="8" fill="#fff"/><circle cx="40" cy="-128" r="4.5" fill="${OL}"/>${beak}${meatS}</g>
+    ${o.proud ? starPath(-60, -150, 14, 6, 5, T * 80, '#ffd84d', 3) : ''}</g>`;
+  return G_(x, y, sc, `<g transform="scale(${face},1)">${inner}</g>${notes}`);
+}
+// 肉塊（帶骨頭）
+function meat(x, y, sc = 1, rot = 0) {
+  return G_(x, y, sc, `<g transform="rotate(${f1(rot)})"><path d="M-8 -4 L44 -14" stroke="${OL}" stroke-width="18" stroke-linecap="round"/><path d="M-8 -4 L44 -14" stroke="#fff6e6" stroke-width="10" stroke-linecap="round"/><circle cx="48" cy="-22" r="9" fill="#fff6e6" stroke="${OL}" stroke-width="3.5"/><circle cx="50" cy="-8" r="9" fill="#fff6e6" stroke="${OL}" stroke-width="3.5"/><ellipse cx="-18" cy="0" rx="34" ry="26" fill="#c9653a" stroke="${OL}" stroke-width="4.5"/><ellipse cx="-24" cy="-8" rx="14" ry="7" fill="#e8956a"/></g>`);
+}
+
+// ---------- 背景：大樹草原（萬里無雲） ----------
+// o.tree：大樹 x（false 不畫）；o.branch：有烏鴉站的樹枝；o.clouds 有雲
+function bgMeadow(T, o = {}) {
+  let s = `<defs><linearGradient id="mdSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3f9ae8"/><stop offset="1" stop-color="#d8f1ff"/></linearGradient></defs>`;
+  s += `<rect x="-200" y="-200" width="1680" height="1120" fill="url(#mdSky)"/>`;
+  const sp = 1 + Math.sin(T * 2) * .05;
+  s += `<circle cx="140" cy="110" r="${f1(90 * sp)}" fill="#ffd84a" opacity=".25"/><circle cx="140" cy="110" r="60" fill="#ffd84a" stroke="${OL}" stroke-width="5"/>`;
+  if (o.clouds) for (let i = 0; i < 3; i++) s += cloudShape(((i * 470 + T * 14) % 1600) - 160, 90 + (i % 2) * 60, .7);
+  const p1 = Math.sin(T * .1) * 10;
+  s += `<path d="M${-200 + p1} 400 Q100 300 360 360 Q600 280 860 350 Q1120 290 1480 370 V500 H-200Z" fill="#8fc4a8"/>`;
+  s += `<path d="M-200 450 Q240 380 640 430 T1480 420 V920 H-200Z" fill="#8fd877" stroke="${OL}" stroke-width="5"/>`;
+  s += `<rect x="-200" y="560" width="1680" height="400" fill="#7cc864"/>`;
+  for (let i = 0; i < 16; i++) { const gx = rnd(i + 20) * 1400 - 60, gy = 600 + rnd(i + 40) * 140, sw = Math.sin(T * 2 + i) * 6;
+    s += `<path d="M${f1(gx)} ${f1(gy)} q${f1(-6 + sw)} -24 ${f1(-2 + sw)} -36 M${f1(gx + 8)} ${f1(gy)} q${f1(6 + sw)} -22 ${f1(10 + sw)} -30" stroke="#4aa85a" stroke-width="4" fill="none" stroke-linecap="round"/>`; }
+  for (const [x, y, c] of [[300, 640, '#e23a3a'], [560, 700, '#ffd84d'], [880, 660, '#fff'], [1160, 700, '#e23a3a']]) s += flower(x, y, c);
+  const tx = o.tree === undefined ? 1000 : o.tree;
+  if (tx !== false) {
+    s += G_(tx, 640, 1, `<path d="M-40 0 Q-26 -160 -32 -280 L32 -280 Q26 -160 40 0Z" fill="#a8693a" stroke="${OL}" stroke-width="6" stroke-linejoin="round"/>
+      <path d="M-20 -220 L-200 -250" stroke="${OL}" stroke-width="28" stroke-linecap="round"/><path d="M-20 -220 L-200 -250" stroke="#a8693a" stroke-width="18" stroke-linecap="round"/>
+      ${[[-110, -350, 100], [10, -400, 110], [120, -340, 95], [-30, -300, 90], [80, -280, 80]].map(([a, b, r]) => `<circle cx="${a}" cy="${b}" r="${r}" fill="#4fb35e" stroke="${OL}" stroke-width="5"/>`).join('')}
+      ${[[-110, -350, 88], [10, -400, 98], [120, -340, 83], [-30, -300, 78], [80, -280, 68]].map(([a, b, r]) => `<circle cx="${a}" cy="${b}" r="${r}" fill="#5cc46a"/>`).join('')}`);
+  }
+  return s;
+}
+// 樹枝的位置（給烏鴉站）：大樹 x 為 tx 時，樹枝末端大約在 (tx - 200, 270)
+const branchAt = (tx = 1000) => ({ x: tx - 150, y: 290 });
+
+// ---------- 背景：葡萄園 ----------
+// o.ripe：葡萄串數；o.grab：哪一串在晃
+function bgVineyard(T, o = {}) {
+  let s = `<rect x="-200" y="-200" width="1680" height="1120" fill="url(#skyDay)"/>`;
+  s += `<circle cx="1120" cy="100" r="56" fill="#ffd84a" stroke="${OL}" stroke-width="5"/>`;
+  s += `<path d="M-200 420 Q300 360 700 410 T1480 400 V900 H-200Z" fill="#9ad888"/>`;
+  s += `<rect x="-200" y="520" width="1680" height="420" fill="#c9a26a"/>`;
+  for (let x = -100; x < 1400; x += 140) s += `<path d="M${x} 540 q40 10 80 0" stroke="#a8804a" stroke-width="4" fill="none"/>`;
+  // 葡萄架：柱子＋橫梁＋葉子
+  for (const px of [60, 420, 860, 1220]) s += `<rect x="${px - 12}" y="200" width="24" height="360" fill="#a8693a" stroke="${OL}" stroke-width="5"/>`;
+  s += `<rect x="-200" y="186" width="1680" height="26" fill="#a8693a" stroke="${OL}" stroke-width="5"/>`;
+  for (let i = 0; i < 22; i++) { const lx = -160 + i * 72, ly = 200 + (i % 2) * 16, sw = Math.sin(T * 1.5 + i) * 4;
+    s += `<path d="M${lx} ${ly} q${f1(20 + sw)} -40 50 -6 q-14 30 -50 6Z" fill="${i % 3 ? '#4fb35e' : '#3f9e4d'}" stroke="${OL}" stroke-width="3.5"/>`; }
+  const hang = o.bunches || [160, 300, 560, 700, 1000, 1130];
+  hang.forEach((gx, i) => { const sw = (o.grab === i ? Math.sin(T * 10) * 10 : Math.sin(T * 1.2 + i) * 3);
+    s += `<path d="M${gx} 210 V250" stroke="#3f9e4d" stroke-width="5"/>` + G_(gx + sw, 340, .9, `<g transform="rotate(180)">${grapeBunch()}</g>`); });
+  return s;
+}
+function grapeBunch() {
+  const pts = [[0, 0], [-22, -24], [22, -24], [-40, -50], [0, -50], [40, -50], [-22, -76], [22, -76], [0, -100]];
+  return pts.map(([a, b]) => `<circle cx="${a}" cy="${b}" r="20" fill="#3f6fd6" stroke="${OL}" stroke-width="3.5"/><circle cx="${a - 6}" cy="${b - 6}" r="5" fill="#fff" opacity=".6"/>`).join('');
+}
+
+// ---------- 背景：公車站、火車月臺 ----------
+function bgBusStop(T, o = {}) {
+  let s = `<rect x="-200" y="-200" width="1680" height="1120" fill="url(#skyDay)"/>`;
+  for (let i = 0; i < 3; i++) s += cloudShape(((i * 470 + T * 14) % 1600) - 160, 90 + (i % 2) * 60, .7);
+  for (const [bx, bw, bh, c] of [[60, 200, 300, '#ffd9a8'], [300, 180, 360, '#cfe6ff'], [900, 220, 320, '#ffe1c0'], [1160, 200, 380, '#d8f1d8']]) {
+    s += `<rect x="${bx}" y="${500 - bh}" width="${bw}" height="${bh}" fill="${c}" stroke="${OL}" stroke-width="5"/>`;
+    for (let r = 0; r < Math.floor(bh / 80); r++) for (let k = 0; k < 2; k++) s += `<rect x="${bx + 30 + k * (bw / 2)}" y="${520 - bh + r * 80}" width="${bw / 2 - 50}" height="44" fill="#9fd0f5" stroke="${OL}" stroke-width="3"/>`;
+  }
+  s += `<rect x="-200" y="500" width="1680" height="70" fill="#d9d0c4" stroke="${OL}" stroke-width="4"/>`;
+  s += `<rect x="-200" y="570" width="1680" height="350" fill="#7a7f8a"/>`;
+  for (let x = -100; x < 1400; x += 200) s += `<rect x="${x}" y="680" width="110" height="14" fill="#fff"/>`;
+  // 站牌
+  s += `<g transform="translate(${o.sign || 560},560)"><rect x="-6" y="-230" width="12" height="230" fill="#555" stroke="${OL}" stroke-width="3"/><rect x="-70" y="-300" width="140" height="80" rx="12" fill="#2f7fd6" stroke="${OL}" stroke-width="5"/>${txt('公車站', 0, -248, 32, '#fff', { sw: 0 })}</g>`;
+  return s;
+}
+function bgPlatform(T, o = {}) {
+  let s = `<rect x="-200" y="-200" width="1680" height="1120" fill="#dfeefa"/>`;
+  s += `<rect x="-200" y="60" width="1680" height="40" fill="#2f7fd6" stroke="${OL}" stroke-width="5"/>`;
+  for (const px of [100, 540, 980]) s += `<rect x="${px - 14}" y="100" width="28" height="330" fill="#9aa3b0" stroke="${OL}" stroke-width="4"/>`;
+  s += `<g transform="translate(760,170)"><rect x="-110" y="-40" width="220" height="80" rx="10" fill="#222" stroke="${OL}" stroke-width="5"/>${txt('火車站', 0, 14, 36, '#ffd84d', { sw: 0 })}</g>`;
+  s += `<rect x="-200" y="430" width="1680" height="60" fill="#7a7f8a"/><path d="M-200 460 H1480" stroke="#555" stroke-width="6"/>`;
+  s += `<rect x="-200" y="490" width="1680" height="430" fill="#d9d0c4" stroke="${OL}" stroke-width="5"/><rect x="-200" y="490" width="1680" height="18" fill="#ffd84d"/>`;
+  return s;
+}
+const _drawBG10 = drawBG;
+drawBG = function (R, T) {
+  if (R.bg === 'meadow') return bgMeadow(T, R.bgo || {});
+  if (R.bg === 'vineyard') return bgVineyard(T, R.bgo || {});
+  if (R.bg === 'busstop') return bgBusStop(T, R.bgo || {});
+  if (R.bg === 'platform') return bgPlatform(T, R.bgo || {});
+  return _drawBG10(R, T);
+};
+
+// ---------- 交通工具 ----------
+function bus(x, y, sc = 1, T = 0, moving = 0) {
+  const w = moving ? T * 400 : 0;
+  const wheel = wx => `<g transform="translate(${wx},-10) rotate(${f1(w)})"><circle r="34" fill="#333" stroke="${OL}" stroke-width="5"/><circle r="12" fill="#ccc"/><path d="M-12 0 H12" stroke="#555" stroke-width="4"/></g>`;
+  return G_(x, y, sc, `<rect x="-260" y="-230" width="520" height="210" rx="26" fill="#2f7fd6" stroke="${OL}" stroke-width="6"/><rect x="-260" y="-80" width="520" height="22" fill="#fff"/>${[-220, -120, -20, 80].map(wx => `<rect x="${wx}" y="-200" width="80" height="80" rx="8" fill="#dff3ff" stroke="${OL}" stroke-width="4"/>`).join('')}<rect x="180" y="-200" width="60" height="150" rx="6" fill="#dff3ff" stroke="${OL}" stroke-width="4"/>${wheel(-160)}${wheel(160)}`);
+}
+function train(x, y, sc = 1, T = 0, moving = 0) {
+  const car = cx => `<rect x="${cx}" y="-260" width="420" height="220" rx="24" fill="#fff" stroke="${OL}" stroke-width="6"/><rect x="${cx}" y="-110" width="420" height="24" fill="#e23a3a"/><rect x="${cx}" y="-86" width="420" height="14" fill="#2f7fd6"/>${[30, 140, 250].map(wx => `<rect x="${cx + wx}" y="-230" width="90" height="80" rx="8" fill="#dff3ff" stroke="${OL}" stroke-width="4"/>`).join('')}<rect x="${cx + 350}" y="-230" width="50" height="150" rx="6" fill="#cfd8e3" stroke="${OL}" stroke-width="4"/>${[cx + 80, cx + 340].map(wx => `<circle cx="${wx}" cy="-30" r="24" fill="#333" stroke="${OL}" stroke-width="4"/>`).join('')}`;
+  return G_(x, y, sc, `${car(-860)}${car(-430)}<path d="M0 -260 H340 Q440 -260 460 -140 L470 -40 H0Z" fill="#fff" stroke="${OL}" stroke-width="6" stroke-linejoin="round"/><rect x="0" y="-110" width="468" height="24" fill="#e23a3a"/><rect x="0" y="-86" width="470" height="14" fill="#2f7fd6"/><path d="M360 -240 Q420 -236 436 -160 H360Z" fill="#dff3ff" stroke="${OL}" stroke-width="4"/><circle cx="80" cy="-30" r="24" fill="#333" stroke="${OL}" stroke-width="4"/><circle cx="340" cy="-30" r="24" fill="#333" stroke="${OL}" stroke-width="4"/>${moving ? [0, 1, 2].map(i => `<path d="M${-900 - i * 30} ${-200 + i * 50} h-80" stroke="#9aa3b0" stroke-width="6" stroke-linecap="round"/>`).join('') : ''}`);
+}
+
+// ---------- 生活道具 ----------
+function giftBox(x, y, sc = 1, open = 0) {
+  return G_(x, y, sc, `<rect x="-70" y="-110" width="140" height="110" rx="8" fill="#e23a3a" stroke="${OL}" stroke-width="5"/><rect x="-12" y="-110" width="24" height="110" fill="#ffd84d" stroke="${OL}" stroke-width="3"/>
+    <g transform="translate(0,${f1(-open * 60)}) rotate(${f1(-open * 20)})"><rect x="-80" y="-140" width="160" height="34" rx="8" fill="#e23a3a" stroke="${OL}" stroke-width="5"/><rect x="-12" y="-140" width="24" height="34" fill="#ffd84d" stroke="${OL}" stroke-width="3"/><path d="M0 -140 q-50 -50 -50 -10 q0 20 50 10 q50 10 50 -10 q0 -40 -50 10" fill="#ffd84d" stroke="${OL}" stroke-width="4"/></g>`);
+}
+function keyIcon(x, y, sc = 1, rot = 0) {
+  return G_(x, y, sc, `<g transform="rotate(${f1(rot)})"><circle cx="-34" cy="0" r="22" fill="#ffd84d" stroke="${OL}" stroke-width="5"/><circle cx="-34" cy="0" r="8" fill="#fff" stroke="${OL}" stroke-width="3"/><path d="M-12 0 H50 M30 0 V16 M44 0 V12" stroke="${OL}" stroke-width="14" stroke-linecap="round"/><path d="M-12 0 H50 M30 0 V16 M44 0 V12" stroke="#ffd84d" stroke-width="7" stroke-linecap="round"/></g>`);
+}
+// 大門（鎖著）
+function frontDoor(x, y, sc = 1, open = 0) {
+  return G_(x, y, sc, `<rect x="-120" y="-360" width="240" height="360" fill="#ffe1c0" stroke="${OL}" stroke-width="6"/><rect x="-90" y="-330" width="180" height="330" rx="6" fill="${open ? '#5a3a2a' : '#c58b5a'}" stroke="${OL}" stroke-width="5"/>${open ? '' : `<rect x="-66" y="-300" width="132" height="110" rx="6" fill="none" stroke="#a8693a" stroke-width="4"/><circle cx="60" cy="-160" r="10" fill="#ffd84d" stroke="${OL}" stroke-width="3"/><rect x="48" y="-136" width="24" height="30" rx="5" fill="#9aa3b0" stroke="${OL}" stroke-width="3"/>`}`);
+}
+// 高櫃子，上面放球
+function tallShelf(x, y, sc = 1, ball2 = 1) {
+  return G_(x, y, sc, `<rect x="-110" y="-470" width="220" height="470" rx="8" fill="#c58b5a" stroke="${OL}" stroke-width="6"/>${[-350, -230, -110].map(sy => `<rect x="-94" y="${sy}" width="188" height="12" fill="#a8693a"/>`).join('')}${[[-60, -380, '#2f7fd6'], [-30, -380, '#e23a3a'], [0, -380, '#2e9e5b'], [40, -260, '#ffd84d'], [70, -260, '#2f7fd6']].map(([a, b, c]) => `<rect x="${a}" y="${b}" width="24" height="70" rx="3" fill="${c}" stroke="${OL}" stroke-width="3"/>`).join('')}${ball2 ? `<g transform="translate(0,-506)"><circle r="36" fill="#ff8a3d" stroke="${OL}" stroke-width="5"/><path d="M-36 0 H36 M0 -36 Q-20 0 0 36 M0 -36 Q20 0 0 36" fill="none" stroke="${OL}" stroke-width="4"/></g>` : ''}`);
+}
+// 卡片（p：0~1 畫上去的進度）
+function loveCard(x, y, sc = 1, p = 1) {
+  return G_(x, y, sc, `<rect x="-90" y="-120" width="180" height="120" rx="8" fill="#fff" stroke="${OL}" stroke-width="5"/>${p > .1 ? heartPath(-30, -64, 26 * Math.min(1, p * 2), '#e23a3a', 3) : ''}${p > .5 ? txt('媽媽', 36, -50, 30, '#2f7fd6', { sw: 0 }) : ''}${p > .8 ? txt('生日快樂', 0, -14, 22, '#e23a3a', { sw: 0 }) : ''}`);
+}
+// 數學題（solved：寫出答案）
+function mathSheet(x, y, sc = 1, solved = 0) {
+  return G_(x, y, sc, `<rect x="-130" y="-170" width="260" height="170" rx="8" fill="#fff" stroke="${OL}" stroke-width="5"/>${txt('25 + 17 =', -20, -100, 40, '#222', { sw: 0 })}${solved ? txt('42', 94, -100, 44, '#2f7fd6', { sw: 0 }) : txt('？', 94, -100, 44, '#e23a3a', { sw: 0 })}<path d="M-100 -40 H100" stroke="#ccc" stroke-width="4"/>`);
+}
+// 早餐（吐司＋牛奶）
+function breakfast(x, y, sc = 1, eaten = 0) {
+  return G_(x, y, sc, `<ellipse cx="0" cy="0" rx="110" ry="24" fill="#fff" stroke="${OL}" stroke-width="5"/>${eaten < 1 ? `<path d="M-70 -10 Q-80 -80 -30 -84 Q0 -90 10 -60 L10 -10Z" fill="#f2c27a" stroke="${OL}" stroke-width="4"/><path d="M-60 -16 Q-66 -70 -30 -72 Q-6 -76 0 -56 V-16Z" fill="#fff3d6"/>` : ''}<ellipse cx="40" cy="-20" rx="30" ry="14" fill="#fff" stroke="${OL}" stroke-width="4"/><ellipse cx="40" cy="-22" rx="16" ry="8" fill="#ffd84d"/><rect x="74" y="-110" width="40" height="100" rx="6" fill="#fff" stroke="${OL}" stroke-width="4"/>`);
+}
+// 魔術方塊
+function magicCube(x, y, sc = 1, solved = 1, T = 0) {
+  const C = solved ? ['#e23a3a', '#e23a3a', '#e23a3a', '#e23a3a', '#e23a3a', '#e23a3a', '#e23a3a', '#e23a3a', '#e23a3a'] : ['#e23a3a', '#2f7fd6', '#ffd84d', '#2e9e5b', '#ff8a3d', '#e23a3a', '#fff', '#2f7fd6', '#2e9e5b'];
+  return G_(x, y, sc, `<g transform="rotate(${solved ? 0 : f1(Math.sin(T * 6) * 8)})"><rect x="-54" y="-108" width="108" height="108" rx="8" fill="#222" stroke="${OL}" stroke-width="4"/>${C.map((c, i) => `<rect x="${-48 + (i % 3) * 34}" y="${-102 + Math.floor(i / 3) * 34}" width="30" height="30" rx="5" fill="${c}"/>`).join('')}</g>`);
+}
+// 夜晚時鐘牌子（文字）
+const timeTag = (s, x, y, col = '#2f7fd6') => comic(s, x, y, 44, '#fff', 1, -3, col);
+
+// ===== 三上康軒 L11 巨人的花園：巨人、花園（春天／冬天）、圍牆、生活道具 =====
+// 場景依 svg-scene-atlas skill（svg-scene-maker v1.2，https://github.com/erwin50331/svg-scene-atlas）的方法繪製：
+// 由遠到近分層（天空→遠山→中景巨人的家與花園→地面→人物→前景框景）、地平線約在畫面 62%、
+// 越遠越淡越慢、畫面上半部不空（雲、鳥、太陽／雪）、有前景框景、同一畫面只有一個季節、風向一致。
+// 配色依本專案規則：黑、藍、紅為主，需要時加橘、綠，不用紫色。
+
+// ---------- 巨人 ----------
+// 腳底在 (x,y)，sc=1 時約 470 高（小朋友約 260 高）。
+// o.face 1 向右、-1 向左；o.expr happy/laugh/angry/sad/surprised/think/talk；o.la/o.ra 左右手角度（0 下垂，180 舉高）；
+// o.walk 走路；o.brick 右手拿磚；o.shout 大叫（嘴張大＋震動線）
+function giant(x, y, sc = 1, T = 0, o = {}) {
+  const face = o.face || 1, ex = o.expr || 'happy';
+  const skin = '#f2c49a', shirt = '#2f7fd6', shirt2 = '#1d5fb0', pants = '#7a5a3a', beard = '#8a4e2a';
+  const sw = o.walk ? Math.sin(T * 5.6) * 16 : 0;              // 大個子步伐慢：約每秒 1.8 步
+  const breath = Math.sin(T * 1.6) * 3;
+  const leg = (lx, a) => `<g transform="rotate(${f1(a)} ${lx} -150)"><rect x="${lx - 30}" y="-160" width="60" height="140" rx="22" fill="${pants}" stroke="${OL}" stroke-width="6"/><path d="M${lx - 38} -6 Q${lx - 40} -40 ${lx} -38 Q${lx + 52} -40 ${lx + 52} -6Z" fill="#3a2a20" stroke="${OL}" stroke-width="6" stroke-linejoin="round"/></g>`;
+  const arm = (side, ang) => {
+    const sx = side * 108, sy = -300 + breath;
+    const inner = `<rect x="-24" y="-8" width="48" height="150" rx="24" fill="${shirt}" stroke="${OL}" stroke-width="6"/><circle cx="0" cy="150" r="30" fill="${skin}" stroke="${OL}" stroke-width="6"/>` +
+      (side === 1 && o.brick ? `<g transform="translate(0,170)"><rect x="-44" y="-22" width="88" height="44" rx="4" fill="#c96a4a" stroke="${OL}" stroke-width="5"/><path d="M-44 0 H44 M0 -22 V0" stroke="#8a3e2a" stroke-width="3"/></g>` : '');
+    return `<g transform="translate(${sx},${sy}) rotate(${f1(-side * ang)})">${inner}</g>`;
+  };
+  const la = o.la ?? 14, ra = o.ra ?? 14;
+  // 臉（以 (0,-400) 為中心）
+  const brow = ex === 'angry' ? `<path d="M-52 -40 L-14 -24 M52 -40 L14 -24" stroke="${OL}" stroke-width="10" stroke-linecap="round"/>`
+    : ex === 'sad' ? `<path d="M-50 -26 L-14 -38 M50 -26 L14 -38" stroke="${OL}" stroke-width="9" stroke-linecap="round"/>`
+    : ex === 'surprised' ? `<path d="M-50 -50 Q-32 -62 -14 -50 M50 -50 Q32 -62 14 -50" fill="none" stroke="${OL}" stroke-width="9" stroke-linecap="round"/>`
+    : `<path d="M-50 -40 Q-32 -50 -14 -40 M50 -40 Q32 -50 14 -40" fill="none" stroke="${OL}" stroke-width="9" stroke-linecap="round"/>`;
+  const blink = (T % 4) > 3.86;
+  const eye = ex === 'laugh' ? `<path d="M-44 -12 q12 -14 24 0 M20 -12 q12 -14 24 0" fill="none" stroke="${OL}" stroke-width="7" stroke-linecap="round"/>`
+    : blink ? `<path d="M-44 -10 h24 M20 -10 h24" stroke="${OL}" stroke-width="6" stroke-linecap="round"/>`
+    : `<circle cx="-32" cy="-12" r="${ex === 'surprised' ? 12 : 10}" fill="${OL}"/><circle cx="32" cy="-12" r="${ex === 'surprised' ? 12 : 10}" fill="${OL}"/><circle cx="-28" cy="-16" r="3.5" fill="#fff"/><circle cx="36" cy="-16" r="3.5" fill="#fff"/>` +
+      (ex === 'sad' ? `<path d="M40 2 q4 16 -2 26" stroke="#4fa3e8" stroke-width="6" fill="none" stroke-linecap="round"/>` : '');
+  const talkO = ex === 'talk' ? (Math.sin(T * 12) > 0 ? 16 : 6) : 0;
+  const mouth = o.shout || ex === 'angry' && o.shout !== false ? `<ellipse cx="0" cy="44" rx="26" ry="${f1(20 + Math.abs(Math.sin(T * 10)) * 6)}" fill="#8a2a2a" stroke="${OL}" stroke-width="5"/>`
+    : ex === 'laugh' ? `<path d="M-30 34 Q0 76 30 34Z" fill="#8a2a2a" stroke="${OL}" stroke-width="5" stroke-linejoin="round"/>`
+    : ex === 'surprised' ? `<ellipse cx="0" cy="46" rx="14" ry="18" fill="#8a2a2a" stroke="${OL}" stroke-width="5"/>`
+    : ex === 'sad' ? `<path d="M-22 52 Q0 36 22 52" fill="none" stroke="${OL}" stroke-width="6" stroke-linecap="round"/>`
+    : talkO ? `<ellipse cx="0" cy="44" rx="22" ry="${talkO}" fill="#8a2a2a" stroke="${OL}" stroke-width="5"/>`
+    : `<path d="M-24 38 Q0 58 24 38" fill="none" stroke="${OL}" stroke-width="6" stroke-linecap="round"/>`;
+  const head = `<g transform="translate(0,${f1(-400 + breath)})">
+    <path d="M-80 -10 Q-96 -100 -10 -96 Q80 -104 82 -10Z" fill="${beard}" stroke="${OL}" stroke-width="6"/>
+    <circle cx="-80" cy="0" r="18" fill="${skin}" stroke="${OL}" stroke-width="5"/><circle cx="80" cy="0" r="18" fill="${skin}" stroke="${OL}" stroke-width="5"/>
+    <ellipse cx="0" cy="0" rx="76" ry="82" fill="${skin}" stroke="${OL}" stroke-width="6"/>
+    <path d="M-76 6 Q-80 96 0 100 Q80 96 76 6 Q60 40 36 30 Q0 22 -36 30 Q-60 40 -76 6Z" fill="${beard}" stroke="${OL}" stroke-width="6" stroke-linejoin="round"/>
+    <path d="M-70 -50 Q-40 -90 0 -80 Q40 -90 70 -50 Q40 -64 0 -60 Q-40 -64 -70 -50Z" fill="${beard}"/>
+    ${brow}${eye}
+    <ellipse cx="0" cy="14" rx="16" ry="13" fill="#e8a07a" stroke="${OL}" stroke-width="4"/>
+    ${ex === 'angry' ? '' : `<ellipse cx="-48" cy="18" rx="14" ry="8" fill="#ff8f8f" opacity=".55"/><ellipse cx="48" cy="18" rx="14" ry="8" fill="#ff8f8f" opacity=".55"/>`}
+    ${mouth}</g>`;
+  const body = `<path d="M-112 -150 Q-124 -330 -90 -340 Q0 -360 90 -340 Q124 -330 112 -150Z" fill="${shirt}" stroke="${OL}" stroke-width="6" stroke-linejoin="round"/>
+    <path d="M-40 -344 L0 -300 L40 -344" fill="none" stroke="${shirt2}" stroke-width="8" stroke-linecap="round"/>
+    <rect x="-114" y="-186" width="228" height="34" rx="8" fill="#5a3a2a" stroke="${OL}" stroke-width="5"/><rect x="-22" y="-190" width="44" height="42" rx="6" fill="#ffd84d" stroke="${OL}" stroke-width="5"/>
+    <circle cx="0" cy="-260" r="7" fill="${shirt2}"/><circle cx="0" cy="-224" r="7" fill="${shirt2}"/>`;
+  const shake = o.shout ? `<path d="M-130 -470 l-30 -20 M-140 -420 l-40 -4 M130 -470 l30 -20 M140 -420 l40 -4" stroke="#e23a3a" stroke-width="7" stroke-linecap="round"/>` : '';
+  const inner = `<ellipse cx="0" cy="0" rx="130" ry="18" fill="#000" opacity=".12"/>${leg(-50, sw)}${leg(50, -sw)}${arm(-1, la)}${body}${arm(1, ra)}${head}${shake}`;
+  return G_(x, y, sc, `<g transform="scale(${face},1)">${inner}</g>`);
+}
+
+// ---------- 花園裡的東西 ----------
+// 花樹：spr 0 冬天（光禿禿＋積雪）→1 春天（綠葉＋紅白花）；bud：只長新芽（0~1）
+function gardenTree(x, y, sc = 1, T = 0, spr = 1, o = {}) {
+  const sway = Math.sin(T * 1.2 + x) * 2.5;                   // 風由左往右，輕輕搖
+  const trunk = `<path d="M-30 0 Q-20 -120 -26 -200 L26 -200 Q20 -120 30 0Z" fill="#9a5e34" stroke="${OL}" stroke-width="6" stroke-linejoin="round"/>
+    ${[[-10, -190, -110, -280], [10, -190, 100, -290], [0, -200, -10, -330], [-60, -240, -130, -250], [60, -250, 140, -230]].map(([a, b, c, d]) => `<path d="M${a} ${b} L${c} ${d}" stroke="${OL}" stroke-width="18" stroke-linecap="round"/><path d="M${a} ${b} L${c} ${d}" stroke="#9a5e34" stroke-width="10" stroke-linecap="round"/>`).join('')}`;
+  const crownPts = [[-100, -290, 80], [0, -330, 92], [100, -290, 80], [-50, -250, 70], [60, -240, 70]];
+  let crown = '';
+  const leaf = o.bud !== undefined ? 0 : spr;
+  if (leaf > .02) {
+    crown += `<g opacity="${f1(leaf * 100) / 100}">${crownPts.map(([a, b, r]) => `<circle cx="${a}" cy="${b}" r="${f1(r * (.6 + leaf * .4))}" fill="#4fb35e" stroke="${OL}" stroke-width="5"/>`).join('')}${crownPts.map(([a, b, r]) => `<circle cx="${a - 8}" cy="${b - 8}" r="${f1(r * (.6 + leaf * .4) * .75)}" fill="#5cc46a"/>`).join('')}</g>`;
+    const bl = o.bloom ?? spr;
+    if (bl > .05) for (let i = 0; i < 14; i++) { const bx = -150 + rnd(i + x) * 300, by = -360 + rnd(i + 9 + x) * 150; crown += blossom(bx, by, 13 * Math.min(1, bl * 1.4), i % 3 ? '#fff' : '#e23a3a'); }
+  }
+  if (o.bud !== undefined) {   // 只長出新芽
+    for (const [a, b] of [[-110, -280], [100, -290], [-10, -330], [-130, -250], [140, -230], [-60, -260], [50, -265]]) crown += G_(a, b, o.bud, `<path d="M0 0 q-16 -22 0 -34 q16 12 0 34Z" fill="#7ed957" stroke="${OL}" stroke-width="3"/><path d="M0 0 q20 -12 28 4 q-16 10 -28 -4Z" fill="#5cc46a" stroke="${OL}" stroke-width="3"/>`);
+    if (o.bloom) for (let i = 0; i < 12; i++) { const bx = -150 + rnd(i + 4) * 300, by = -340 + rnd(i + 11) * 130; crown += blossom(bx, by, 14 * o.bloom, i % 3 ? '#fff' : '#e23a3a'); }
+  }
+  const snow = spr < .6 ? `<g opacity="${f1((1 - spr / .6) * 100) / 100}">${[[-110, -284], [100, -294], [-10, -334], [-130, -254], [140, -234]].map(([a, b]) => `<ellipse cx="${a}" cy="${b}" rx="22" ry="8" fill="#fff" stroke="${OL}" stroke-width="2.5"/>`).join('')}</g>` : '';
+  return G_(x, y, sc, `<ellipse cx="0" cy="0" rx="90" ry="14" fill="#000" opacity=".1"/><g transform="rotate(${f1(sway)} 0 0)">${trunk}${crown}${snow}</g>`);
+}
+// 一朵五瓣花
+function blossom(x, y, r = 12, col = '#fff') {
+  if (r < 1) return '';
+  return `<g transform="translate(${f1(x)},${f1(y)})">${[0, 1, 2, 3, 4].map(i => `<circle cx="${f1(Math.cos(i * 1.257) * r * .7)}" cy="${f1(Math.sin(i * 1.257) * r * .7)}" r="${f1(r * .6)}" fill="${col}" stroke="${OL}" stroke-width="2"/>`).join('')}<circle r="${f1(r * .4)}" fill="#ffd84d"/></g>`;
+}
+// 地上的花（長高：g 0~1）
+function gFlower(x, y, g = 1, col = '#e23a3a', T = 0) {
+  if (g < .03) return '';
+  const h = 40 * g, sw = Math.sin(T * 1.5 + x * .01) * 3;
+  return `<g transform="translate(${f1(x)},${f1(y)})"><path d="M0 0 Q${f1(sw)} ${f1(-h / 2)} ${f1(sw)} ${f1(-h)}" stroke="#3f9e4d" stroke-width="4" fill="none"/><path d="M0 ${f1(-h * .4)} q-14 -6 -16 -16 q12 0 16 12Z" fill="#4fb35e"/>${blossom(sw, -h, 11 * g, col)}</g>`;
+}
+// 小鳥（飛：拍翅與滑翔交替）
+function songBird(x, y, sc = 1, T = 0, o = {}) {
+  const col = o.col || '#2f7fd6', face = o.face || 1;
+  if (o.fly) {
+    const flap = Math.sin(T * 8) * (Math.sin(T * 1.3) > -.3 ? 1 : .15) * 22;   // 拍一陣、滑一陣
+    return G_(x, y, sc, `<g transform="scale(${face},1)"><path d="M-30 0 Q0 -14 30 0 Q0 12 -30 0Z" fill="${col}" stroke="${OL}" stroke-width="3"/><path d="M-6 -2 Q-20 ${f1(-26 - flap)} -40 ${f1(-14 - flap)} Q-20 -6 0 0Z" fill="${col}" stroke="${OL}" stroke-width="3"/><path d="M30 -2 l12 2 l-12 4Z" fill="#ffb000" stroke="${OL}" stroke-width="2"/><circle cx="20" cy="-4" r="2.6" fill="${OL}"/></g>`);
+  }
+  const hop = o.sing ? Math.abs(Math.sin(T * 3)) * 4 : 0;
+  const notes = o.sing ? [0, 1].map(i => { const k = (T * .7 + i / 2) % 1; return `<g transform="translate(${f1(26 + k * 50)},${f1(-34 - k * 60)})" opacity="${f1((1 - k) * 100) / 100}">${txt(i ? '♪' : '♫', 0, 0, 28, '#2f7fd6', { sw: 5, stroke: '#fff' })}</g>`; }).join('') : '';
+  return G_(x, y - hop, sc, `<g transform="scale(${face},1)"><path d="M-6 0 V10 M6 0 V10" stroke="${OL}" stroke-width="3"/><ellipse cx="0" cy="-14" rx="22" ry="17" fill="${col}" stroke="${OL}" stroke-width="3.5"/><path d="M-20 -16 l-16 -6 l4 14Z" fill="${col}" stroke="${OL}" stroke-width="3"/><circle cx="12" cy="-28" r="13" fill="${col}" stroke="${OL}" stroke-width="3.5"/><circle cx="16" cy="-30" r="3" fill="${OL}"/><path d="M24 -30 l12 3 l-12 4Z" fill="#ffb000" stroke="${OL}" stroke-width="2"/><ellipse cx="2" cy="-8" rx="12" ry="8" fill="#fff" opacity=".7"/></g>${notes}`);
+}
+// 石頭圍牆：x 從 x0 到 x1，牆腳在 y，牆高 h；hole：小洞 x（0 沒有）；p：築起進度 0~1
+function stoneWall(x0, x1, y, h = 300, p = 1, hole = 0) {
+  const hh = h * clamp(p);
+  if (hh < 2) return '';
+  const top = y - hh, id = 'wl' + Math.floor(x0 + x1 + h);
+  let bricks = '';
+  for (let r = 0, yy = y - 46; yy > top - 46; r++, yy -= 46) for (let xx = x0 - (r % 2) * 50; xx < x1; xx += 100) bricks += `<rect x="${xx + 3}" y="${f1(yy + 3)}" width="94" height="40" rx="6" fill="${(r * 7 + xx) % 3 ? '#b9b2a6' : '#a8a093'}" stroke="#7d766b" stroke-width="3"/>`;
+  const holeS = hole ? `<path d="M${hole - 60} ${y} V${y - 70} Q${hole} ${y - 140} ${hole + 60} ${y - 70} V${y}Z" fill="#2b2a26" stroke="${OL}" stroke-width="5"/>` : '';
+  return `<defs><clipPath id="${id}"><rect x="${x0}" y="${f1(top)}" width="${x1 - x0}" height="${f1(hh)}"/></clipPath></defs>
+    <rect x="${x0}" y="${f1(top)}" width="${x1 - x0}" height="${f1(hh)}" fill="#c9c2b6" stroke="${OL}" stroke-width="6"/><g clip-path="url(#${id})">${bricks}</g>
+    <rect x="${x0 - 10}" y="${f1(top - 16)}" width="${x1 - x0 + 20}" height="22" rx="6" fill="#8f877a" stroke="${OL}" stroke-width="5"/>${holeS}`;
+}
+// 巨人的家（遠景，石頭房子＋紅屋頂）
+function giantHouse(x, y, sc = 1, spr = 1) {
+  return G_(x, y, sc, `<rect x="-150" y="-230" width="300" height="230" fill="${mixC('#d9cbb2', '#e8dcc2', spr)}" stroke="${OL}" stroke-width="6"/>
+    <path d="M-180 -226 L0 -360 L180 -226Z" fill="#c94a3a" stroke="${OL}" stroke-width="6" stroke-linejoin="round"/>${spr < .5 ? `<path d="M-150 -248 L0 -350 L150 -248" fill="none" stroke="#fff" stroke-width="12" stroke-linecap="round" opacity="${f1((1 - spr * 2) * 100) / 100}"/>` : ''}
+    <rect x="-50" y="-170" width="100" height="170" rx="50" fill="#7a4e2a" stroke="${OL}" stroke-width="6"/><circle cx="30" cy="-80" r="7" fill="#ffd84d"/>
+    <rect x="-130" y="-190" width="60" height="60" rx="8" fill="#9fd3ff" stroke="${OL}" stroke-width="5"/><rect x="70" y="-190" width="60" height="60" rx="8" fill="#9fd3ff" stroke="${OL}" stroke-width="5"/>
+    <rect x="90" y="-340" width="40" height="80" fill="#9a7a5a" stroke="${OL}" stroke-width="5"/>`);
+}
+
+// ---------- 背景：巨人的花園 ----------
+// o.spr：0 冬天→1 春天；o.wall：後方圍牆築起的進度 0~1；o.hole：圍牆小洞 x；o.patches：[[x, 0~1], …] 局部變成春天（孩子走過的地方）
+// o.house：巨人的家 x（false 不畫）；o.trees：樹的 x 陣列；o.birds：天上小鳥數
+function bgGarden(T, o = {}) {
+  const spr = o.spr ?? 1, win = 1 - spr;
+  let s = `<defs><linearGradient id="gdSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${mixC('#8ea3bd', '#4aa3ea', spr)}"/><stop offset="1" stop-color="${mixC('#e3e9f1', '#dff3ff', spr)}"/></linearGradient></defs>`;
+  s += `<rect x="-200" y="-200" width="1680" height="1120" fill="url(#gdSky)"/>`;
+  // 天空：春天太陽，冬天灰雲（雲慢慢由左往右飄，跟樹搖的方向一致）
+  if (spr > .3) s += `<g opacity="${f1(Math.min(1, (spr - .3) / .4) * 100) / 100}"><circle cx="1110" cy="110" r="${f1(84 + Math.sin(T * 2) * 4)}" fill="#ffd84a" opacity=".25"/><circle cx="1110" cy="110" r="56" fill="#ffd84a" stroke="${OL}" stroke-width="5"/></g>`;
+  for (let i = 0; i < 4; i++) s += cloudShape(((i * 420 + T * 10) % 1700) - 200, 70 + (i % 2) * 70, .75 + (i % 2) * .15, mixC('#c3ccd8', '#ffffff', spr));
+  // 遠山（最淡、動最慢）
+  s += `<path d="M-200 430 Q60 330 300 390 Q520 300 760 380 Q1000 310 1240 380 Q1380 340 1480 380 V520 H-200Z" fill="${mixC('#c4cfd8', '#a9d6b8', spr)}"/>`;
+  s += `<path d="M-200 450 Q200 400 520 440 Q860 400 1180 445 Q1360 430 1480 440 V540 H-200Z" fill="${mixC('#d7dfe6', '#8fcf8a', spr)}"/>`;
+  // 中景：巨人的家
+  if (o.house !== false) s += giantHouse(o.house ?? 170, 470, .8, spr);
+  // 後方圍牆
+  if (o.wall) s += stoneWall(-200, 1480, 470, 120, o.wall, o.hole ? o.hole : 0);
+  // 地面（地平線約 y 450，畫面 62%）
+  s += `<rect x="-200" y="460" width="1680" height="460" fill="${mixC('#e9eef3', '#7cc864', spr)}"/>`;
+  s += `<path d="M-200 462 Q400 448 800 462 T1480 458" fill="none" stroke="${OL}" stroke-width="5"/>`;
+  // 局部春天（孩子走過的地方）
+  for (const [px, a] of (o.patches || [])) if (a > .02) {
+    s += `<ellipse cx="${px}" cy="640" rx="${f1(170 * a)}" ry="${f1(70 * a)}" fill="#7cc864"/>`;
+    for (let i = 0; i < 5; i++) s += gFlower(px - 120 * a + i * 60 * a, 620 + (i % 2) * 40, a, i % 2 ? '#e23a3a' : '#fff', T);
+  }
+  // 小路
+  s += `<path d="M560 920 Q600 640 640 470 L700 470 Q760 640 840 920Z" fill="${mixC('#f4f6f8', '#f3dca6', spr)}" opacity=".9"/>`;
+  // 樹
+  for (const [i, tx] of (o.trees || [420, 1000]).entries()) s += gardenTree(tx, 520 + (i % 2) * 10, .85, T, spr, o.treeO || {});
+  // 地上的花與草（春天）
+  if (spr > .05) {
+    for (let i = 0; i < 18; i++) { const gx = rnd(i + 30) * 1380 - 60, gy = 560 + rnd(i + 50) * 150, sw = Math.sin(T * 2 + i) * 5;
+      s += `<path d="M${f1(gx)} ${f1(gy)} q${f1(-6 + sw)} -22 ${f1(-2 + sw)} -32 M${f1(gx + 8)} ${f1(gy)} q${f1(6 + sw)} -20 ${f1(10 + sw)} -28" stroke="#4aa85a" stroke-width="4" fill="none" stroke-linecap="round" opacity="${f1(spr * 100) / 100}"/>`; }
+    for (const [x, y, c] of [[110, 600, '#e23a3a'], [260, 650, '#fff'], [360, 590, '#ffd84d'], [880, 610, '#e23a3a'], [1060, 650, '#fff'], [1190, 600, '#ff8a3d'], [520, 700, '#fff'], [960, 700, '#e23a3a']]) s += gFlower(x, y, spr, c, T);
+  }
+  // 冬天：雪堆、枯草
+  if (win > .05) {
+    s += `<g opacity="${f1(win * 100) / 100}">${[[150, 640, 120], [900, 620, 100], [1180, 690, 140], [380, 700, 90]].map(([x, y, r]) => `<ellipse cx="${x}" cy="${y}" rx="${r}" ry="${r * .25}" fill="#fff" stroke="#c9d6e3" stroke-width="3"/>`).join('')}
+      ${[[240, 600], [760, 640], [1100, 610]].map(([x, y]) => `<path d="M${x} ${y} l-8 -24 M${x + 6} ${y} l4 -28 M${x + 12} ${y} l12 -20" stroke="#a08a6a" stroke-width="4" stroke-linecap="round"/>`).join('')}</g>`;
+  }
+  // 天上小鳥（春天才有；拍一陣、滑一陣，由左往右飛）
+  const nb = o.birds ?? (spr > .6 ? 2 : 0);
+  for (let i = 0; i < nb; i++) s += songBird(((T * 70 + i * 520) % 1700) - 200, 150 + i * 60 + Math.sin(T + i) * 14, .9, T + i, { fly: true, col: i % 2 ? '#e23a3a' : '#2f7fd6' });
+  return s;
+}
+// 前景框景：右上角樹枝（春天開花、冬天積雪），面積小，不擋主角
+function gardenFrame(T, spr = 1) {
+  const sw = Math.sin(T * 1.2) * 2;
+  let s = `<g transform="rotate(${f1(sw)} 1320 -40)"><path d="M1320 -40 Q1200 20 1080 30 M1200 12 Q1170 60 1130 80" stroke="${OL}" stroke-width="22" stroke-linecap="round" fill="none"/><path d="M1320 -40 Q1200 20 1080 30 M1200 12 Q1170 60 1130 80" stroke="#8a5430" stroke-width="13" stroke-linecap="round" fill="none"/>`;
+  if (spr > .1) s += `<g opacity="${f1(spr * 100) / 100}">${[[1090, 26], [1140, 76], [1180, 18], [1240, 0], [1160, 50]].map(([x, y], i) => `<path d="M${x} ${y} q-18 -16 -4 -30 q16 8 4 30Z" fill="#4fb35e" stroke="${OL}" stroke-width="3"/>` + blossom(x + 16, y + 8, 14 * spr, i % 2 ? '#fff' : '#e23a3a')).join('')}</g>`;
+  if (spr < .6) s += `<g opacity="${f1((1 - spr / .6) * 100) / 100}"><path d="M1086 22 Q1200 6 1300 -46" stroke="#fff" stroke-width="9" stroke-linecap="round" fill="none"/></g>`;
+  return s + '</g>';
+}
+// 背景：圍牆外面（小路，高高的圍牆擋住花園，只看得到樹梢）
+// o.wall 0~1 築起進度；o.hole 小洞 x；o.spr 牆內的季節
+function bgWallOut(T, o = {}) {
+  const spr = o.spr ?? 1;
+  let s = `<rect x="-200" y="-200" width="1680" height="1120" fill="url(#skyDay)"/>`;
+  for (let i = 0; i < 3; i++) s += cloudShape(((i * 470 + T * 12) % 1700) - 200, 80 + (i % 2) * 60, .8);
+  s += songBird(((T * 60) % 1700) - 200, 140, .8, T, { fly: true });
+  s += `<path d="M-200 420 Q300 360 700 400 T1480 390 V560 H-200Z" fill="#a9d6b8"/>`;
+  // 牆後的樹梢
+  for (const tx of [260, 640, 1020]) s += gardenTree(tx, 600, 1, T, spr);
+  s += `<rect x="-200" y="600" width="1680" height="320" fill="#d9c79f"/>`;
+  s += stoneWall(-200, 1480, 610, 330, o.wall ?? 1, o.hole || 0);
+  // 前面的小路與草
+  s += `<rect x="-200" y="610" width="1680" height="320" fill="#e9d6a8"/><path d="M-200 612 H1480" stroke="${OL}" stroke-width="5"/>`;
+  for (let i = 0; i < 10; i++) { const gx = rnd(i + 70) * 1380 - 60, gy = 690 + rnd(i + 80) * 30; s += `<path d="M${f1(gx)} ${f1(gy)} q-4 -18 0 -26 M${f1(gx + 8)} ${f1(gy)} q6 -16 10 -22" stroke="#6fae5a" stroke-width="4" fill="none" stroke-linecap="round"/>`; }
+  return s;
+}
+// 磚塊一疊
+function brickPile(x, y, n = 6, sc = 1) {
+  let s = '';
+  for (let i = 0; i < n; i++) s += `<rect x="${-90 + (i % 3) * 60 + (Math.floor(i / 3) % 2) * 30}" y="${-40 - Math.floor(i / 3) * 40}" width="58" height="38" rx="4" fill="#c96a4a" stroke="${OL}" stroke-width="4"/>`;
+  return G_(x, y, sc, s);
+}
+
+// ---------- 生活道具 ----------
+// 口罩（貼在人物臉上：人物腳底 x,y、大小 s）
+function maskOn(x, y, s = .85) {
+  return G_(x, y - 176 * s, s, `<path d="M-56 -26 L-96 -40 M56 -26 L96 -40 M-56 14 L-90 24 M56 14 L90 24" stroke="#fff" stroke-width="5" stroke-linecap="round"/><path d="M-58 -30 Q0 -44 58 -30 L56 20 Q0 40 -56 20Z" fill="#9fd3ff" stroke="${OL}" stroke-width="5" stroke-linejoin="round"/><path d="M-44 -14 H44 M-46 4 H46" stroke="#6aaee0" stroke-width="3"/>`);
+}
+// 咳嗽、打噴嚏的飛沫
+function sneezeDots(x, y, T, face = 1) {
+  return [0, 1, 2, 3, 4].map(i => { const k = (T * 1.4 + i / 5) % 1; return `<circle cx="${f1(x + face * k * 160)}" cy="${f1(y + (i - 2) * k * 26)}" r="${f1(7 - k * 4)}" fill="#9fd3ff" stroke="${OL}" stroke-width="2" opacity="${f1((1 - k) * 100) / 100}"/>`; }).join('');
+}
+// 雨衣（穿在人物身上：腳底 x,y、大小 s）
+function raincoatOn(x, y, s = .85, face = 1) {
+  return G_(x, y, s, `<g transform="scale(${face},1)"><path d="M-110 -250 Q-120 -330 0 -336 Q120 -330 110 -250 Q96 -282 0 -286 Q-96 -282 -110 -250Z" fill="#ffd84d" stroke="${OL}" stroke-width="5" stroke-linejoin="round"/><path d="M-72 -150 L-104 -30 Q0 -14 104 -30 L72 -150 Q0 -136 -72 -150Z" fill="#ffd84d" stroke="${OL}" stroke-width="5" stroke-linejoin="round"/><circle cx="0" cy="-118" r="7" fill="#2f7fd6"/><circle cx="0" cy="-82" r="7" fill="#2f7fd6"/><circle cx="0" cy="-46" r="7" fill="#2f7fd6"/></g>`);
+}
+// 鋼琴（直立式）
+function piano(x, y, sc = 1, T = 0, play = 0) {
+  let keys = '';
+  for (let i = 0; i < 12; i++) { const down = play && Math.sin(T * 9 + i * 1.7) > .6; keys += `<rect x="${-150 + i * 25}" y="${down ? -126 : -130}" width="24" height="44" fill="${down ? '#cfe6ff' : '#fff'}" stroke="${OL}" stroke-width="2.5"/>`; }
+  for (const i of [0, 1, 3, 4, 5, 7, 8, 10]) keys += `<rect x="${-150 + i * 25 + 16}" y="-130" width="16" height="26" fill="#222"/>`;
+  return G_(x, y, sc, `<rect x="-170" y="-330" width="340" height="200" rx="10" fill="#2b2f3a" stroke="${OL}" stroke-width="6"/><rect x="-140" y="-300" width="120" height="80" rx="6" fill="#fff" stroke="${OL}" stroke-width="4"/><path d="M-130 -280 h100 M-130 -262 h100 M-130 -244 h100" stroke="#999" stroke-width="2"/><path d="M-110 -276 v-10 M-70 -258 v-10" stroke="${OL}" stroke-width="4"/>
+    <rect x="-176" y="-134" width="352" height="52" fill="#2b2f3a" stroke="${OL}" stroke-width="6"/>${keys}<rect x="-160" y="-82" width="320" height="82" fill="#2b2f3a" stroke="${OL}" stroke-width="6"/>
+    ${play ? [0, 1, 2].map(i => { const k = (T * .8 + i / 3) % 1; return `<g transform="translate(${f1(-60 + i * 60 + Math.sin(T * 3 + i) * 10)},${f1(-340 - k * 140)})" opacity="${f1((1 - k) * 100) / 100}">${txt(i % 2 ? '♪' : '♫', 0, 0, 44, '#2f7fd6', { sw: 6, stroke: '#fff' })}</g>`; }).join('') : ''}`);
+}
+// 跳高架（橫竿）
+function jumpBar(x, y, sc = 1, h = 120) {
+  return G_(x, y, sc, `<rect x="-130" y="${-h - 40}" width="14" height="${h + 40}" fill="#e23a3a" stroke="${OL}" stroke-width="4"/><rect x="116" y="${-h - 40}" width="14" height="${h + 40}" fill="#e23a3a" stroke="${OL}" stroke-width="4"/><rect x="-126" y="${-h - 6}" width="252" height="12" rx="6" fill="#ffd84d" stroke="${OL}" stroke-width="4"/>${[-80, -30, 20, 70].map(a => `<rect x="${a}" y="${-h - 6}" width="22" height="12" fill="#222"/>`).join('')}<rect x="-170" y="-14" width="340" height="14" rx="6" fill="#2f7fd6" stroke="${OL}" stroke-width="4"/>`);
+}
+// 菜園（菜長大：g 0~1）
+function vegPatch(x, y, sc = 1, g = 1, T = 0) {
+  let s = `<path d="M-220 0 L-180 -60 H180 L220 0Z" fill="#8a5a3a" stroke="${OL}" stroke-width="5" stroke-linejoin="round"/>`;
+  for (let i = 0; i < 5; i++) { const vx = -150 + i * 75, k = clamp(g * 1.2 - i * .08), sw = Math.sin(T * 1.5 + i) * 3;
+    if (k > .02) s += G_(vx, -40, k, `<path d="M0 0 Q${-30 + sw} -40 ${-8 + sw} -60 Q-6 -30 0 0Z" fill="#4fb35e" stroke="${OL}" stroke-width="3.5"/><path d="M0 0 Q${30 + sw} -40 ${8 + sw} -64 Q6 -30 0 0Z" fill="#5cc46a" stroke="${OL}" stroke-width="3.5"/><path d="M0 0 Q${sw} -50 ${sw} -76" stroke="#3f9e4d" stroke-width="5" fill="none"/>`); }
+  return G_(x, y, sc, s);
+}
+// 一盤菜（冒熱氣）
+function dishPlate(x, y, sc = 1, T = 0) {
+  const steam = [0, 1, 2].map(i => { const k = (T * .7 + i / 3) % 1; return `<path d="M${-30 + i * 30} ${f1(-40 - k * 60)} q10 -12 0 -24 q-10 -12 0 -24" stroke="#fff" stroke-width="6" fill="none" stroke-linecap="round" opacity="${f1((1 - k) * 80) / 100}"/>`; }).join('');
+  return G_(x, y, sc, `<ellipse cx="0" cy="0" rx="100" ry="24" fill="#fff" stroke="${OL}" stroke-width="5"/><path d="M-70 -6 Q-60 -44 -20 -40 Q0 -60 30 -42 Q70 -46 72 -6Z" fill="#4fb35e" stroke="${OL}" stroke-width="4"/><circle cx="-20" cy="-26" r="10" fill="#ff8a3d" stroke="${OL}" stroke-width="3"/><circle cx="24" cy="-24" r="9" fill="#e23a3a" stroke="${OL}" stroke-width="3"/>${steam}`);
+}
+// 牛奶盒（bad：壞掉冒臭氣）
+function milkBox(x, y, sc = 1, T = 0, bad = 0, tilt = 0) {
+  const stink = bad ? [0, 1, 2].map(i => { const k = (T * .8 + i / 3) % 1; return `<path d="M${-20 + i * 20} ${f1(-170 - k * 70)} q12 -12 0 -24 q-12 -12 0 -24" stroke="#6fae5a" stroke-width="6" fill="none" stroke-linecap="round" opacity="${f1((1 - k) * 100) / 100}"/>`; }).join('') : '';
+  const pour = tilt > 60 ? [0, 1, 2].map(i => { const k = (T * 2 + i / 3) % 1; return `<ellipse cx="${f1(70 + k * 10)}" cy="${f1(-20 + k * 120)}" rx="7" ry="10" fill="#fff" stroke="${OL}" stroke-width="2"/>`; }).join('') : '';
+  return G_(x, y, sc, `<g transform="rotate(${f1(tilt)} 0 -60)"><rect x="-44" y="-130" width="88" height="130" fill="#fff" stroke="${OL}" stroke-width="5"/><path d="M-44 -130 L0 -170 L44 -130Z" fill="#fff" stroke="${OL}" stroke-width="5" stroke-linejoin="round"/><rect x="-44" y="-100" width="88" height="40" fill="#2f7fd6"/>${txt('牛奶', 0, -70, 26, '#fff', { sw: 0 })}</g>${stink}${pour}`);
+}
+// 洗手臺
+function sink(x, y, sc = 1) {
+  return G_(x, y, sc, `<rect x="-150" y="-30" width="300" height="30" rx="8" fill="#c9d6e3" stroke="${OL}" stroke-width="5"/><path d="M-120 -30 Q-110 40 0 44 Q110 40 120 -30Z" fill="#e8f1f8" stroke="${OL}" stroke-width="5"/><path d="M60 -30 V-90 H110 V-76" fill="none" stroke="${OL}" stroke-width="16" stroke-linecap="round"/><path d="M60 -30 V-90 H110 V-76" fill="none" stroke="#b9c4d0" stroke-width="8" stroke-linecap="round"/>`);
+}
+// 腳踏車（flat：後輪破掉扁扁的）
+function bike(x, y, sc = 1, T = 0, flat = 0, moving = 0) {
+  const rot = moving ? T * 300 : 0;
+  const wheel = (wx, f) => f ? `<path d="M${wx - 60} 0 Q${wx - 64} -70 ${wx} -76 Q${wx + 64} -70 ${wx + 60} 0Z" fill="none" stroke="#222" stroke-width="12"/><path d="M${wx - 70} 2 H${wx + 70}" stroke="#222" stroke-width="12" stroke-linecap="round"/>`
+    : `<g transform="translate(${wx},-62) rotate(${f1(rot)})"><circle r="62" fill="none" stroke="#222" stroke-width="12"/><circle r="8" fill="#888"/>${[0, 45, 90, 135].map(a => `<path d="M0 0 L${f1(Math.cos(a * Math.PI / 180) * 56)} ${f1(Math.sin(a * Math.PI / 180) * 56)} M0 0 L${f1(-Math.cos(a * Math.PI / 180) * 56)} ${f1(-Math.sin(a * Math.PI / 180) * 56)}" stroke="#888" stroke-width="3"/>`).join('')}</g>`;
+  const fy = flat ? 10 : 0;
+  return G_(x, y, sc, `${wheel(-110, flat)}${wheel(110, 0)}<g transform="translate(0,${fy}) rotate(${flat ? 4 : 0})"><path d="M-110 -62 L-30 -62 L40 -150 L-60 -150 Z M-30 -62 L-70 -170 M40 -150 L110 -62 M40 -150 L30 -190" fill="none" stroke="#e23a3a" stroke-width="12" stroke-linejoin="round" stroke-linecap="round"/><rect x="-100" y="-186" width="64" height="16" rx="8" fill="#222"/><path d="M10 -196 H54" stroke="#222" stroke-width="10" stroke-linecap="round"/></g>${flat ? `<path d="M-200 -50 l-14 -12 M-196 -30 l-22 -2 M-186 -12 l-16 10" stroke="#e23a3a" stroke-width="5" stroke-linecap="round"/>` : ''}`);
+}
+// 雨傘架（空的）
+function umbrellaStand(x, y, sc = 1, n = 0) {
+  return G_(x, y, sc, `<rect x="-40" y="-110" width="80" height="110" rx="10" fill="#2f7fd6" stroke="${OL}" stroke-width="5"/>${n ? `<path d="M-10 -110 V-220 M14 -110 V-200" stroke="${OL}" stroke-width="8"/><path d="M-10 -220 q-20 -10 -10 -24" stroke="${OL}" stroke-width="6" fill="none"/>` : ''}`);
+}
+// 地上的玩具（散落，tidy 0~1 收好）
+function toysFloor(x, y, tidy = 0, T = 0) {
+  const k = clamp(tidy);
+  const items = [[-260, 0, 'car'], [-120, 10, 'block'], [40, -4, 'ball'], [180, 12, 'block2'], [300, 0, 'bear']];
+  return items.map(([dx, dy, kind], i) => {
+    const px = lerp(x + dx, x + 480, clamp(k * 1.6 - i * .15)), py = lerp(y + dy, y - 60, clamp(k * 1.6 - i * .15)), op = 1 - clamp(k * 1.6 - i * .15 - .7) / .3;
+    if (op <= .02) return '';
+    const g = kind === 'car' ? `<rect x="-40" y="-36" width="80" height="30" rx="8" fill="#e23a3a" stroke="${OL}" stroke-width="4"/><circle cx="-22" cy="-6" r="10" fill="#333"/><circle cx="22" cy="-6" r="10" fill="#333"/>`
+      : kind === 'ball' ? `<circle cx="0" cy="-26" r="26" fill="#ff8a3d" stroke="${OL}" stroke-width="4"/>`
+      : kind === 'bear' ? teddy(0, 0, .5)
+      : `<rect x="-24" y="-48" width="48" height="48" rx="6" fill="${kind === 'block' ? '#2f7fd6' : '#ffd84d'}" stroke="${OL}" stroke-width="4"/>`;
+    return `<g transform="translate(${f1(px)},${f1(py)})" opacity="${f1(op * 100) / 100}">${g}</g>`;
+  }).join('');
+}
+// 玩具箱
+function toyBox(x, y, sc = 1) {
+  return G_(x, y, sc, `<rect x="-110" y="-120" width="220" height="120" rx="10" fill="#ff8a3d" stroke="${OL}" stroke-width="5"/><rect x="-120" y="-136" width="240" height="26" rx="8" fill="#e0662a" stroke="${OL}" stroke-width="5"/>${starPath(0, -60, 26, 11, 5, -90, '#ffd84d', 4)}`);
+}
+// 掛在牆上的畫（h：掛上的進度，0 在手上）
+const wallPic = (x, y, sc = 1) => G_(x, y, sc, `<rect x="-80" y="-60" width="160" height="120" rx="6" fill="#fff" stroke="#9a5e34" stroke-width="12"/><path d="M-60 40 L-20 -10 L10 20 L30 0 L62 40Z" fill="#4fb35e" stroke="${OL}" stroke-width="3"/><circle cx="40" cy="-30" r="14" fill="#ffd84a" stroke="${OL}" stroke-width="3"/>`);
+
+const _drawBG11 = drawBG;
+drawBG = function (R, T) {
+  if (R.bg === 'garden') return bgGarden(T, R.bgo || {});
+  if (R.bg === 'wallout') return bgWallOut(T, R.bgo || {});
+  return _drawBG11(R, T);
+};
+
+// ===== 五上康軒 L9 短語練習（句型四～六）加的道具與背景 =====
+// 畫法照 svg-scene-atlas skill 的原則：遠→近分層、上半部不空、越遠越淡、前景框景
+// ---------- 背景 ----------
+// 舞臺（表演、說故事）：o.spot 聚光燈 x、o.back 後臺（布幕半開）
+function bgConcert(T, o = {}) {
+  let s = `<rect x="-200" y="-200" width="1680" height="1120" fill="#2b3a55"/>`;
+  s += `<rect x="60" y="40" width="1160" height="540" fill="#3d4f73"/>`;
+  for (let i = 0; i < 9; i++) s += `<circle cx="${120 + i * 130}" cy="70" r="12" fill="#ffd84d" opacity="${f1((.6 + Math.sin(T * 3 + i) * .4) * 100) / 100}"/>`;
+  const c = o.back ? .7 : 0;
+  s += `<path d="M-200 0 H${f1(260 + c * 200)} Q${f1(200 + c * 200)} 300 ${f1(240 + c * 200)} 600 H-200Z" fill="#c9302c" stroke="${OL}" stroke-width="6"/>`;
+  s += `<path d="M1480 0 H${f1(1020 - c * 200)} Q${f1(1080 - c * 200)} 300 ${f1(1040 - c * 200)} 600 H1480Z" fill="#c9302c" stroke="${OL}" stroke-width="6"/>`;
+  for (let i = 0; i < 4; i++) s += `<path d="M${f1(60 + i * 50 + c * 120)} 20 Q${f1(40 + i * 50 + c * 120)} 300 ${f1(70 + i * 50 + c * 140)} 590" fill="none" stroke="#a52421" stroke-width="5"/><path d="M${f1(1220 - i * 50 - c * 120)} 20 Q${f1(1240 - i * 50 - c * 120)} 300 ${f1(1210 - i * 50 - c * 140)} 590" fill="none" stroke="#a52421" stroke-width="5"/>`;
+  s += `<path d="M-200 -200 H1480 V40 Q640 110 -200 40Z" fill="#a52421" stroke="${OL}" stroke-width="6"/>`;
+  s += `<rect x="-200" y="580" width="1680" height="340" fill="#c58b5a" stroke="${OL}" stroke-width="6"/>${[630, 690].map(y => `<path d="M-200 ${y} H1480" stroke="#a8693a" stroke-width="4"/>`).join('')}`;
+  if (o.spot != null) s += `<path d="M${o.spot - 60} -40 L${o.spot + 60} -40 L${o.spot + 220} 720 L${o.spot - 220} 720Z" fill="#fff3a8" opacity=".28"/><ellipse cx="${o.spot}" cy="705" rx="220" ry="34" fill="#fff3a8" opacity=".45"/>`;
+  return s;
+}
+// 觀眾的頭（前景框景）
+function audienceFront(T, n = 9) {
+  let s = ''; for (let i = 0; i < n; i++) { const x = 70 + i * 145, y = 760 + Math.sin(T * 2 + i) * 4; s += `<circle cx="${x}" cy="${f1(y)}" r="62" fill="#1d2738"/><circle cx="${x}" cy="${f1(y + 70)}" r="90" fill="#1d2738"/>`; }
+  return s;
+}
+// 游泳池
+function bgPool(T) {
+  let s = `<rect x="-200" y="-200" width="1680" height="1120" fill="#e9f4ff"/>`;
+  for (let i = 0; i < 5; i++) s += `<rect x="${40 + i * 250}" y="60" width="200" height="170" rx="12" fill="url(#skyDay)" stroke="${OL}" stroke-width="5"/><path d="M${140 + i * 250} 60 V230" stroke="${OL}" stroke-width="4"/>`;
+  s += `<rect x="-200" y="300" width="1680" height="40" fill="#fff" stroke="${OL}" stroke-width="5"/>`;
+  s += `<rect x="-200" y="340" width="1680" height="600" fill="#5fb8f0"/>`;
+  [450, 560, 670].forEach(y => { for (let x = -200; x < 1480; x += 40) s += `<circle cx="${x}" cy="${y}" r="9" fill="${(x / 40) % 2 ? '#e23a3a' : '#fff'}" stroke="${OL}" stroke-width="2"/>`; });
+  for (let i = 0; i < 8; i++) s += `<path d="M${f1(-200 + ((T * 40 + i * 220) % 1700))} ${380 + (i % 3) * 110} q30 -10 60 0" fill="none" stroke="#fff" stroke-width="4" opacity=".6"/>`;
+  s += `<rect x="1180" y="250" width="70" height="60" fill="#fff" stroke="${OL}" stroke-width="4"/>${txt('25m', 1215, 292, 26, '#2f7fd6', { sw: 0 })}`;
+  return s;
+}
+// 水面（擋住下半身）
+function poolWaterFront(T) {
+  let s = `<path d="M-200 520 ${Array.from({ length: 18 }, (_, i) => `Q${-150 + i * 100} ${f1(508 + Math.sin(T * 3 + i) * 6)} ${-100 + i * 100} 520`).join(' ')} V920 H-200Z" fill="#5fb8f0" opacity=".82"/>`;
+  [560, 670].forEach(y => { for (let x = -200; x < 1480; x += 40) s += `<circle cx="${x}" cy="${y}" r="9" fill="${(x / 40) % 2 ? '#e23a3a' : '#fff'}" stroke="${OL}" stroke-width="2"/>`; });
+  return s;
+}
+// 海邊夕陽：p 0→1 太陽下沉、天色變紅
+function bgSunset(T, o = {}) {
+  const p = o.p ?? .5, sy = 220 + p * 240;
+  const top = p < .5 ? '#ffd28a' : '#ff9a5a', low = p < .5 ? '#ffe9b0' : '#ffc27a';
+  let s = `<defs><linearGradient id="sunsetG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${p > .7 ? '#e86a5a' : top}"/><stop offset="1" stop-color="${low}"/></linearGradient></defs><rect x="-200" y="-200" width="1680" height="760" fill="url(#sunsetG)"/>`;
+  s += cloudShape(260 + Math.sin(T * .2) * 20, 120, .7, '#ffe0c0') + cloudShape(980 - Math.sin(T * .2) * 20, 170, .55, '#ffd0b0');
+  s += `<circle cx="640" cy="${f1(sy)}" r="90" fill="#ff7a3d" stroke="#ff5a2a" stroke-width="6"/>`;
+  s += `<rect x="-200" y="420" width="1680" height="220" fill="${p > .6 ? '#e07a5a' : '#4fa3e8'}"/>`;
+  for (let i = 0; i < 5; i++) s += `<path d="M${560 + i * 8} ${450 + i * 32} h${160 - i * 16}" stroke="#ffd0a0" stroke-width="8" stroke-linecap="round" opacity="${f1((.4 + p * .4) * 100) / 100}"/>`;
+  for (let i = 0; i < 6; i++) s += `<path d="M${-200 + i * 300} ${f1(470 + Math.sin(T + i) * 6)} q75 -16 150 0 t150 0" fill="none" stroke="#fff" stroke-width="5" opacity=".5"/>`;
+  s += `<path d="M-200 600 Q300 560 700 590 T1480 570 V920 H-200Z" fill="#f3dca6" stroke="${OL}" stroke-width="5"/>`;
+  // 前景椰子樹（框景）
+  s += `<path d="M1180 700 Q1150 400 1210 160" fill="none" stroke="#a8693a" stroke-width="30" stroke-linecap="round"/>${[-150, -100, -40, 20, 70].map(a => `<path d="M1210 160 q${f1(Math.cos(a * Math.PI / 180) * 120)} ${f1(Math.sin(a * Math.PI / 180) * 60 - 20)} ${f1(Math.cos(a * Math.PI / 180) * 200)} ${f1(Math.sin(a * Math.PI / 180) * 90 + 60)}" fill="none" stroke="#3f9e4d" stroke-width="26" stroke-linecap="round"/>`).join('')}`;
+  return s;
+}
+// 沙漠
+function bgDesert(T, o = {}) {
+  let s = `<rect x="-200" y="-200" width="1680" height="1120" fill="#ffe7a8"/>`;
+  const h = 1 + Math.sin(T * 3) * .05;
+  s += `<circle cx="1040" cy="130" r="${f1(80 * h)}" fill="#ffd23f" opacity=".5"/><circle cx="1040" cy="130" r="62" fill="#ffb020" stroke="#f08a24" stroke-width="5"/>`;
+  s += `<path d="M-200 420 Q200 330 520 410 T1100 380 T1480 400 V920 H-200Z" fill="#f2c98f" opacity=".7"/>`;
+  s += `<path d="M-200 520 Q300 440 700 520 T1480 500 V920 H-200Z" fill="#e8b46a" stroke="${OL}" stroke-width="5"/>`;
+  if (o.heat) for (let i = 0; i < 5; i++) s += `<path d="M${120 + i * 250} ${f1(330 + Math.sin(T * 2 + i) * 10)} q15 -20 0 -40 q-15 -20 0 -40" fill="none" stroke="#f08a24" stroke-width="5" opacity=".6"/>`;
+  s += `<path d="M-200 680 Q200 640 600 690 T1480 670 V920 H-200Z" fill="#d9a050" stroke="${OL}" stroke-width="5"/>`;
+  return s;
+}
+const _drawBG5p = drawBG;
+drawBG = function (R, T) {
+  if (R.bg === 'concert') return bgConcert(T, R.bgo || {});
+  if (R.bg === 'pool') return bgPool(T);
+  if (R.bg === 'sunset') return bgSunset(T, R.bgo || {});
+  if (R.bg === 'desert') return bgDesert(T, R.bgo || {});
+  return _drawBG5p(R, T);
+};
+// ---------- 道具 ----------
+const cameraSVG = flash => `<g><rect x="-44" y="-30" width="88" height="60" rx="10" fill="#333" stroke="${OL}" stroke-width="4"/><rect x="-24" y="-42" width="30" height="14" rx="4" fill="#555" stroke="${OL}" stroke-width="3"/><circle r="20" fill="#6fb6ff" stroke="#ddd" stroke-width="6"/>${flash ? `<circle cx="30" cy="-20" r="40" fill="#fff" opacity=".85"/>` : ''}</g>`;
+// 照片（inner 以中心為原點，約 200×140）
+function photoCard(x, y, inner, sc = 1, rot = -4) {
+  return `<g transform="translate(${f1(x)},${f1(y)}) rotate(${rot}) scale(${f1(sc * 100) / 100})"><rect x="-120" y="-90" width="240" height="190" rx="6" fill="#fff" stroke="${OL}" stroke-width="5"/><rect x="-104" y="-74" width="208" height="140" fill="#cfefff"/><g>${inner}</g></g>`;
+}
+const guitarSVG = `<g transform="rotate(-30)"><rect x="-8" y="-150" width="16" height="110" fill="#8a5a3a" stroke="${OL}" stroke-width="3"/><path d="M0 -40 C-50 -40 -56 0 -34 14 C-60 34 -40 80 0 80 C40 80 60 34 34 14 C56 0 50 -40 0 -40Z" fill="#e0a050" stroke="${OL}" stroke-width="5"/><circle cx="0" cy="20" r="14" fill="#5a3a20"/></g>`;
+// 畫架：p 0→1 草圖完成度
+function easel(x, y, p = 1, sc = 1, inner = '') {
+  return G_(x, y, sc, `<path d="M-90 0 L-40 -320 M90 0 L40 -320 M0 -320 V0" stroke="#a8693a" stroke-width="12" stroke-linecap="round"/><rect x="-120" y="-310" width="240" height="220" rx="6" fill="#fff" stroke="${OL}" stroke-width="5"/>
+    <g opacity="${f1(clamp(p) * 100) / 100}" transform="translate(0,-200)">${inner}</g><rect x="-130" y="-96" width="260" height="16" rx="4" fill="#a8693a" stroke="${OL}" stroke-width="4"/>`);
+}
+// 衣服設計圖
+const shirtPlain = `<path d="M-60 -70 L-100 -46 L-84 -8 L-60 -20 L-60 76 L60 76 L60 -20 L84 -8 L100 -46 L60 -70 Q0 -46 -60 -70Z" fill="#fff" stroke="${OL}" stroke-width="4" stroke-linejoin="round"/>`;
+const shirtCool = `<path d="M-60 -70 L-100 -46 L-84 -8 L-60 -20 L-60 76 L60 76 L60 -20 L84 -8 L100 -46 L60 -70 Q0 -46 -60 -70Z" fill="#3f8fe0" stroke="${OL}" stroke-width="4" stroke-linejoin="round"/><path d="M-20 -20 L10 -20 L-6 10 L20 10 L-16 60 L-4 22 L-26 22Z" fill="#ffd84d" stroke="${OL}" stroke-width="3"/>${starPath(36, 40, 14, 6, 5, -90, '#fff', 3)}${starPath(-38, 50, 10, 4, 5, -90, '#ffd84d', 3)}`;
+// 拔河繩：x0~x1，中間紅布條 m
+function tugRope(x0, x1, y, m) {
+  return `<path d="M${f1(x0)} ${y} Q${f1((x0 + x1) / 2)} ${y + 10} ${f1(x1)} ${y}" fill="none" stroke="#c58b5a" stroke-width="12" stroke-linecap="round"/><path d="M${f1(m)} ${y} l-12 40 h24Z" fill="#e23a3a" stroke="${OL}" stroke-width="3"/>`;
+}
+function centerLine(x) { return `<path d="M${x} 600 V760" stroke="#fff" stroke-width="10" stroke-dasharray="20 14"/>`; }
+// 「化為」箭頭：從 a 變成 b（p 0→1）
+function turnInto(a, b, p, x = 640, y = 380) {
+  if (p <= .01) return '';
+  const wa = tw(a, 40) + 50, wb = tw(b, 40) + 50, gap = 150, tot = wa + gap + wb, ax = x - tot / 2 + wa / 2, bx = x + tot / 2 - wb / 2;
+  const q = clamp((p - .3) / .5);
+  return `<g opacity="${f1(Math.min(1, p * 3) * 100) / 100}"><rect x="${f1(ax - wa / 2)}" y="${y - 36}" width="${f1(wa)}" height="72" rx="36" fill="#fff" stroke="#333" stroke-width="5"/>${txt(a, ax, y + 14, 40, '#222', { sw: 0 })}
+    <path d="M${f1(ax + wa / 2 + 14)} ${y} H${f1(ax + wa / 2 + 14 + (gap - 40) * q)}" stroke="#e23a3a" stroke-width="12" stroke-linecap="round"/>${q > .95 ? `<path d="M${f1(bx - wb / 2 - 30)} ${y - 22} L${f1(bx - wb / 2 - 6)} ${y} L${f1(bx - wb / 2 - 30)} ${y + 22}" fill="none" stroke="#e23a3a" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>` : ''}
+    ${q > .6 ? `<g opacity="${f1(clamp((q - .6) / .4) * 100) / 100}"><rect x="${f1(bx - wb / 2)}" y="${y - 36}" width="${f1(wb)}" height="72" rx="36" fill="#e3f0ff" stroke="#2f7fd6" stroke-width="5"/>${txt(b, bx, y + 14, 40, '#1d5fb0', { sw: 0 })}</g>` : ''}</g>`;
+}
+// 考卷（分數）
+function testPaper(x, y, score, sc = 1, rot = 0) {
+  return `<g transform="translate(${f1(x)},${f1(y)}) rotate(${rot}) scale(${sc})"><rect x="-80" y="-100" width="160" height="200" rx="6" fill="#fff" stroke="${OL}" stroke-width="5"/>${[0, 1, 2, 3].map(i => `<path d="M-56 ${-30 + i * 34} H40" stroke="#aaa" stroke-width="5"/>`).join('')}${txt(String(score), 40, -50, 46, '#e23a3a', { sw: 0 })}</g>`;
+}
+// 包包設計（雲朵綿羊圖案）
+const bagCloud = `<g><path d="M-40 -60 Q0 -110 40 -60" fill="none" stroke="${OL}" stroke-width="8"/><rect x="-80" y="-60" width="160" height="130" rx="18" fill="#ffd3e0" stroke="${OL}" stroke-width="5"/>${cloudShape(-6, 0, .45, '#fff')}<circle cx="34" cy="-2" r="10" fill="#555"/>${starPath(-50, 44, 10, 4, 5, -90, '#ffd84d', 3)}${starPath(50, 44, 10, 4, 5, -90, '#3f8fe0', 3)}</g>`;
+const sheepCloud = `<g>${cloudShape(0, 0, .55, '#fff')}<circle cx="44" cy="-4" r="16" fill="#555"/><circle cx="48" cy="-8" r="3" fill="#fff"/><path d="M-30 26 v22 M0 30 v22 M24 26 v22" stroke="#555" stroke-width="7"/></g>`;
+// 籃框、投籃中的球
+function hoop(x, y, sc = 1) {
+  return G_(x, y, sc, `<rect x="-14" y="-380" width="28" height="380" fill="#9aa3b5" stroke="${OL}" stroke-width="4"/><rect x="-120" y="-460" width="150" height="110" rx="6" fill="#fff" stroke="${OL}" stroke-width="5"/><rect x="-80" y="-430" width="70" height="50" fill="none" stroke="#e23a3a" stroke-width="4"/><ellipse cx="-80" cy="-360" rx="54" ry="12" fill="none" stroke="#e23a3a" stroke-width="7"/><path d="M-130 -360 L-110 -300 L-50 -300 L-30 -360 M-110 -330 H-50" fill="none" stroke="#fff" stroke-width="4"/>`);
+}
+// 紙盒小汽車
+function boxCar(x, y, sc = 1, T = 0) {
+  return G_(x, y, sc, `<rect x="-170" y="-120" width="340" height="110" rx="10" fill="#e0b070" stroke="${OL}" stroke-width="6"/><rect x="-120" y="-100" width="80" height="50" rx="6" fill="#bfe3ff" stroke="${OL}" stroke-width="4"/><path d="M-170 -70 H170" stroke="#e23a3a" stroke-width="10"/>${starPath(90, -80, 18, 8, 5, -90, '#ffd84d', 4)}
+    ${[-110, 110].map(wx => `<g transform="translate(${wx},0) rotate(${f1(T * 200)})"><circle r="34" fill="#333" stroke="${OL}" stroke-width="4"/><circle r="12" fill="#ccc"/><path d="M0 -30 V30" stroke="#ccc" stroke-width="4"/></g>`).join('')}<circle cx="170" cy="-50" r="12" fill="#ffd84d" stroke="${OL}" stroke-width="3"/>`);
+}
+function scissorsSVG() { return `<g><path d="M-6 -50 L14 10 M6 -50 L-14 10" stroke="#888" stroke-width="7" stroke-linecap="round"/><circle cx="-18" cy="20" r="12" fill="none" stroke="#e23a3a" stroke-width="7"/><circle cx="18" cy="20" r="12" fill="none" stroke="#e23a3a" stroke-width="7"/></g>`; }
+// 仙人掌開花：b 0→1
+function cactusBloom(x, y, sc = 1, T = 0, b = 0) {
+  let s = cactus(x, y, sc, T);
+  if (b > .01) {
+    const r = 26 * b;
+    s += `<g transform="translate(${x},${f1(y - 215 * sc)}) scale(${sc})">${b > .8 ? `<circle r="${f1(70 + Math.sin(T * 4) * 6)}" fill="#fff3a8" opacity=".5"/>` : ''}${[0, 1, 2, 3, 4, 5].map(i => `<ellipse cx="${f1(Math.cos(i * 1.047) * r)}" cy="${f1(Math.sin(i * 1.047) * r)}" rx="${f1(r * .75)}" ry="${f1(r * .45)}" transform="rotate(${i * 60} ${f1(Math.cos(i * 1.047) * r)} ${f1(Math.sin(i * 1.047) * r)})" fill="#ff6f91" stroke="${OL}" stroke-width="3"/>`).join('')}<circle r="${f1(12 * b)}" fill="#ffd84d" stroke="${OL}" stroke-width="3"/></g>`;
+    if (b > .8) for (let i = 0; i < 4; i++) s += starPath(x - 90 + i * 60, y - 300 * sc - Math.sin(T * 3 + i) * 14, 14, 6, 5, -90, '#ffd84d', 3);
+  }
+  return s;
+}
+// 畢業證書
+const diplomaSVG = `<g><rect x="-70" y="-50" width="140" height="100" rx="6" fill="#fffaf0" stroke="${OL}" stroke-width="4"/>${txt('畢業證書', 0, -12, 22, '#a8361e', { sw: 0 })}<path d="M-44 14 H44 M-44 30 H20" stroke="#aaa" stroke-width="4"/><circle cx="46" cy="32" r="12" fill="#e23a3a"/></g>`;
+const pencilBookIcon = `<g><rect x="-60" y="-40" width="80" height="90" rx="4" fill="#3f8fe0" stroke="${OL}" stroke-width="4"/><path d="M-50 -20 H10 M-50 0 H10" stroke="#fff" stroke-width="4"/><g transform="translate(40,0) rotate(30)"><rect x="-8" y="-50" width="16" height="80" fill="#ffd84d" stroke="${OL}" stroke-width="3"/><path d="M-8 30 L0 48 L8 30Z" fill="#f2c9a4" stroke="${OL}" stroke-width="3"/></g></g>`;
+// 沙袋
+function punchBag(x, y, sw = 0) {
+  return `<g transform="translate(${x},${y}) rotate(${f1(sw)})"><path d="M0 -300 V-200" stroke="#555" stroke-width="6"/><rect x="-50" y="-200" width="100" height="200" rx="40" fill="#e23a3a" stroke="${OL}" stroke-width="6"/><path d="M-50 -150 H50 M-50 -50 H50" stroke="${OL}" stroke-width="4"/></g>`;
+}
+// 打勾月曆：n 格打勾
+function checkCalendar(x, y, n, sc = 1) {
+  let s = `<rect x="-150" y="-120" width="300" height="240" rx="10" fill="#fff" stroke="${OL}" stroke-width="5"/><rect x="-150" y="-120" width="300" height="44" rx="10" fill="#e23a3a" stroke="${OL}" stroke-width="5"/>${txt('跑步', 0, -88, 28, '#fff', { sw: 0 })}`;
+  for (let i = 0; i < 20; i++) { const cx = -120 + (i % 5) * 60, cy = -50 + Math.floor(i / 5) * 42; s += `<rect x="${cx - 20}" y="${cy - 16}" width="40" height="32" rx="4" fill="#f3f3f3" stroke="#bbb" stroke-width="2"/>${i < n ? `<path d="M${cx - 12} ${cy} l8 9 l16 -18" fill="none" stroke="#2e9e5b" stroke-width="5" stroke-linecap="round"/>` : ''}`; }
+  return G_(x, y, sc, s);
+}
+const noteSVG = (x, y, c = '#2f7fd6') => `<g transform="translate(${f1(x)},${f1(y)})"><path d="M0 0 V-46 L26 -54 V-8" fill="none" stroke="${c}" stroke-width="5"/><ellipse cx="-8" cy="2" rx="11" ry="8" fill="${c}"/><ellipse cx="18" cy="-6" rx="11" ry="8" fill="${c}"/></g>`;
+const brushPaper = (x, y, k = 1) => `<g transform="translate(${x},${y})"><rect x="-90" y="-60" width="180" height="120" rx="4" fill="#fff" stroke="${OL}" stroke-width="4"/>${[0, 1, 2, 3].slice(0, Math.ceil(k * 4)).map(i => `<path d="M-70 ${-34 + i * 24} H${f1(-70 + 130 * Math.min(1, k * 4 - i))}" stroke="#555" stroke-width="5"/>`).join('')}</g>`;
+
 // ===== 五上康軒 第九課 在挫折中成長：……甚至……、如果……就……、雖然……但…… =====
 const TOPIC = { title: '第九課　在挫折中成長', short: '在挫折中成長', series: '虎尾句型小教室', lesson: '五上康軒 第九課 在挫折中成長', lessonSay: '第九課', cast: ['gege', 'jiejie', 'meimei', 'didi'] };
 
@@ -1698,8 +2806,157 @@ const SD = {
     checks: [{ label: '說到「雖然」', test: t => /雖然/.test(t) }, { label: '說到「但」', test: t => /但/.test(t) }],
   },
 };
-const PATS = [SZ, RG, SD];
+
+// ===================== 句型四～六：短語練習（2026-12-13 加） =====================
+Object.assign(COL, {
+  orig: { f: '#ffffff', s: '#333333', t: '#222222', tag: '原來的' },
+  into: { f: '#e3f0ff', s: '#2f7fd6', t: '#1d5fb0', tag: '變成' },
+  of: { f: '#e6f6ea', s: '#2e9e5b', t: '#1f6e3e', tag: '什麼的' },
+  gain: { f: '#ffffff', s: '#333333', t: '#222222', tag: '收穫' },
+});
+const ringBG = () => ({ bg: 'stage', back: [boxingRing()] });
+const boxer = (o = {}) => P('jiejie', Object.assign({ tag: '拳擊選手', x: 520, y: 700, s: .85, hold: { k: 'prop', svg: gloveSVG('#e23a3a') } }, o));
+const tugTeam = (t, T, pull) => {
+  const d = pull * 160, m = 640 - d;
+  return { bg: 'track', back: [centerLine(640)], chars: [
+    tagP('didi', { x: 420 - d, y: 700, s: .7, face: 1, tilt: -14, ra: 80, la: 80, expr: pull > .5 ? 'laugh' : 'angry', fx: pull > .5 ? [F('spark')] : [F('sweat')] }),
+    tagP('ming', { x: 270 - d, y: 700, s: .7, face: 1, tilt: -14, ra: 80, la: 80, expr: 'angry' }),
+    P('gege', { tag: '對手', x: 860 - d, y: 700, s: .7, face: -1, tilt: 14, ra: 80, la: 80, expr: pull > .5 ? 'surprised' : 'angry' }),
+    P('jiejie', { tag: '對手', x: 1010 - d, y: 700, s: .7, face: -1, tilt: 14, ra: 80, la: 80, expr: pull > .5 ? 'surprised' : 'angry' })],
+    front: [tugRope(160 - d, 1120 - d, 590, m)] };
+};
+Object.assign(CLIPS, {
+  // ----- 句型四：……出……的…… -----
+  will: [
+    { who: 'N', text: '拳擊選手每天練習，被打倒了，又站起來。', d: 5.2, act: (t, T) => { const f = fade(t % 2.6, 1.2, 1.5) * (1 - fade(t % 2.6, 1.9, 2.4)); return { ...ringBG(),
+      chars: [boxer({ x: 460, tilt: -f * 60, y: 700 + f * 20, expr: f > .3 ? 'hurt' : 'angry', fx: [F('sweat')] })], front: [punchBag(820, 600, Math.sin(T * 4) * 12)] }; } },
+    { who: 'N', text: '一次又一次，她的心愈來愈堅強，什麼困難都不怕了！', d: 5.6, act: (t, T) => ({ ...ringBG(),
+      chars: [boxer({ x: 460, expr: 'laugh', ra: UP, fx: [F('spark')] })], front: [punchBag(820, 600, Math.sin(T * 6) * 18), strongArm(1060, 330, 1.4 * pop(t, 1)), t > 1.6 ? starPath(1130, 220, 40, 18, 5, -90, '#ffd84d', 5) : ''] }) },
+  ],
+  design: [
+    { who: 'N', text: '姐姐想幫班上設計一件班服。她畫了又改，改了又畫。', d: 5.4, act: (t, T) => ({ ...room(), chars: [tagP('jiejie', { x: 420, y: 690, expr: 'think', ra: 120 + Math.sin(T * 6) * 14, fx: [F('q')] })], front: [easel(780, 700, 1, 1, shirtPlain)] }) },
+    { who: 'N', text: '最後，她畫出一件和別人都不一樣的班服！', d: 4.8, act: (t, T) => ({ ...room(), chars: [tagP('jiejie', { x: 420, y: 690, expr: 'laugh', ra: UP, fx: [F('spark')] })], front: [easel(780, 700, 1, 1, `<g transform="scale(${f1((.6 + pop(t, .4) * .4) * 100) / 100})">${shirtCool}</g>`), t > 1.4 ? starPath(960, 300, 34, 15, 5, -90, '#ffd84d', 4) : ''] }) },
+  ],
+  photo: [
+    { who: 'N', text: '哥哥拿著相機，在花園裡等了好久好久。', d: 4.8, act: (t, T) => ({ bg: 'garden', bgo: { trees: [160, 1180], house: false }, chars: [tagP('gege', { x: 420, y: 700, s: .8, expr: 'think', ra: 140, hold: { k: 'prop', svg: cameraSVG(0) } })], front: [butterfly(820 + Math.sin(T * 1.4) * 160, 380 + Math.sin(T * 2.2) * 60, 1, T, '#ff8a3d'), gardenFrame(T, 1)] }) },
+    { who: 'N', text: '蝴蝶停在花上，喀嚓！他拍到一張好美的照片！', d: 5.4, act: (t, T) => ({ bg: 'garden', bgo: { trees: [160, 1180], house: false }, chars: [tagP('gege', { x: 420, y: 700, s: .8, expr: t > 1.4 ? 'laugh' : 'surprised', ra: 140, hold: { k: 'prop', svg: cameraSVG(t > 1 && t < 1.3) } })],
+      front: [butterfly(860, 520, 1, T * .2, '#ff8a3d'), gardenFrame(T, 1), t > 1.6 ? photoCard(1040, 420, `<g transform="translate(0,10)">${butterfly(0, 0, .9, 0, '#ff8a3d')}</g>`, pop(t, 1.6)) : '', comic('喀嚓！', 640, 330, 44, '#fff', pop(t, 1) * (1 - fade(t, 2, 2.4)), -6, '#e23a3a')] }) },
+  ],
+  habit: [
+    { who: 'N', text: '姐姐每天早上六點起床，到操場跑步。', d: 4.6, act: (t, T) => ({ bg: 'track', chars: [tagP('jiejie', { x: kf(t, [[0, 120], [4.4, 1000]]), y: 680, walk: 2, expr: 'happy', fx: [F('sweat')] })], front: [`<g transform="translate(1120,130)"><circle r="76" fill="#fffaf0" stroke="${OL}" stroke-width="5"/>${clockFace(0, 0, .55, 6, 0)}</g>`] }) },
+    { who: 'N', text: '一天、兩天……天天都跑。現在不用鬧鐘，她也會自己起床去跑步。', d: 6, act: (t, T) => ({ bg: 'track', chars: [tagP('jiejie', { x: 360, y: 680, expr: 'laugh', ra: UP, fx: t > 4 ? [F('spark')] : [] })], front: [checkCalendar(860, 330, Math.min(20, Math.floor(fade(t, .2, 3.8) * 20)), 1.1)] }) },
+  ],
+  song: [
+    { who: 'N', text: '哥哥一邊彈吉他，一邊把想到的旋律寫下來。', d: 5, act: (t, T) => ({ ...room(), chars: [tagP('gege', { x: 480, y: 650, sit: true, expr: 'happy', ra: 60 + Math.sin(T * 10) * 10, la: 40, hold: { k: 'prop', svg: guitarSVG } })], front: [deskFront(900, 650, 300), brushPaper(900, 560, fade(t, .4, 4.4)), noteSVG(600 + (T * 40) % 200, 300 - (T * 30) % 80), noteSVG(700 + (T * 30) % 160, 240, '#e23a3a')] }) },
+    { who: 'N', text: '他把歌唱給媽媽聽，媽媽聽得好感動，眼淚都流下來了。', d: 5.6, act: (t, T) => ({ ...room(), chars: [tagP('gege', { x: 420, y: 650, sit: true, expr: 'laugh', ra: 60 + Math.sin(T * 10) * 10, la: 40, hold: { k: 'prop', svg: guitarSVG } }), tagP('mama', { x: 880, y: 690, face: -1, expr: t > 1.8 ? 'cry' : 'happy', fx: t > 1.8 ? [F('hearts')] : [] })], front: [noteSVG(600 + (T * 40) % 200, 300 - (T * 30) % 80), noteSVG(680 + (T * 30) % 160, 240, '#e23a3a')] }) },
+  ],
+  tug: [
+    { who: 'N', text: '運動會拔河比賽，弟弟這一隊快要輸了！', d: 4.6, act: (t, T) => tugTeam(t, T, -.5 - Math.sin(T * 6) * .05) },
+    { who: 'N', text: '弟弟大喊一聲，用盡全身的力氣，把繩子拉了回來，贏了！', d: 5.6, act: (t, T) => { const R = tugTeam(t, T, -.5 + fade(t, 1, 3.6) * 1.4); R.front.push(comic('加油！', 420, 330, 48, '#fff', pop(t, .3) * (1 - fade(t, 1.4, 1.8)), -6, '#e23a3a')); if (t > 3.8) R.front.push(comic('贏了！', 640, 430, 56, '#fff', pop(t, 3.8), 4, '#2f7fd6')); return R; } },
+  ],
+  // ----- 句型五：將……化為…… -----
+  power: [
+    { who: 'N', text: '拳擊選手輸了比賽，好難過。', d: 4.2, act: (t, T) => ({ ...ringBG(), chars: [boxer({ x: 560, expr: 'sad', htilt: 14, fx: [F('sweat')] })], front: [comic('輸了', 980, 220, 60, '#fff', pop(t, .4), -6, '#2f7fd6')] }) },
+    { who: 'N', text: '她沒有放棄，把挫折變成力量，更努力的往前衝！', d: 5.6, act: (t, T) => ({ ...ringBG(), chars: [boxer({ x: kf(t, [[0, 400], [4, 560]]), walk: t < 4 ? 1.4 : 0, expr: 'angry', ra: UP, fx: [F('spark')] })], front: [turnInto('挫折', '前進的動力', fade(t, .6, 3.2), 940, 330)] }) },
+  ],
+  fail: [
+    { who: 'N', text: '哥哥的數學考卷，只考了六十分。', d: 4.2, act: (t, T) => ({ ...room(), chars: [tagP('gege', { x: 480, y: 640, sit: true, expr: 'sad', fx: [F('sweat')] })], front: [deskFront(720, 640, 480), testPaper(780, 520, 60, 1, -6)] }) },
+    { who: 'N', text: '他把錯的題目一題一題弄懂，就像幫小芽加養分。下一次，他考了九十五分！', d: 7, act: (t, T) => ({ ...room(), chars: [tagP('gege', { x: 480, y: 640, sit: true, expr: t > 4.4 ? 'laugh' : 'think', ra: t > 4.4 ? UP : 100, fx: t > 4.4 ? [F('spark')] : [F('bulb', 0, { t0: T - t + .3 })] })],
+      front: [deskFront(720, 640, 480), sprout(980, 590, fade(t, .6, 4), 1.2), t < 4.4 ? testPaper(780, 520, 60, 1, -6) : testPaper(780, 520, 95, 1 + pop(t, 4.4) * .1, 4)] }) },
+  ],
+  idea: [
+    { who: 'N', text: '妹妹看著天上的雲，想像那朵雲是一隻小綿羊。', d: 4.8, act: (t, T) => ({ bg: 'park', back: [`<g transform="translate(${f1(720 + Math.sin(T * .3) * 30)},170)">${sheepCloud}</g>`], chars: [tagP('meimei', { x: 420, y: 700, expr: 'happy', htilt: -16, ra: 150 })], front: [dreamBubble(380, 300, `<g transform="scale(.6)">${sheepCloud.replace(/#fff"/, '#cfe6ff"')}</g>`, fade(t, 1.6, 2.4))] }) },
+    { who: 'N', text: '她把想像畫進設計裡，做出一個好特別的包包！', d: 5.2, act: (t, T) => ({ ...room(), chars: [tagP('meimei', { x: 420, y: 690, expr: 'laugh', ra: UP, fx: [F('spark')] })], front: [`<g transform="translate(920,620) scale(${f1((1 + pop(t, .4) * .3) * 100) / 100})">${bagCloud}</g>`, turnInto('想像', '設計的元素', fade(t, 1.8, 4), 880, 430)] }) },
+  ],
+  brave: [
+    { who: 'N', text: '姐姐要上臺說故事，她躲在布幕後面，手一直發抖。', d: 5, act: (t, T) => ({ bg: 'concert', bgo: { back: true }, chars: [tagP('jiejie', { x: 200, y: 700, expr: 'sad', htilt: Math.sin(T * 30) * 2, fx: [F('sweat')] })], front: [audienceFront(T)] }) },
+    { who: 'N', text: '她深呼吸，對自己說：「我可以！」然後勇敢的走上臺。', d: 5.6, act: (t, T) => ({ bg: 'concert', bgo: { back: true, spot: t > 2.4 ? 640 : null }, chars: [tagP('jiejie', { x: kf(t, [[0, 200], [1.8, 200], [4, 640]]), y: 700, walk: t > 1.8 && t < 4 ? 1.2 : 0, expr: t > 1 ? 'laugh' : 'think', ra: t > 4 ? UP : 8, fx: t > 4 ? [F('spark')] : [] })],
+      front: [audienceFront(T), comic('我可以！', 380, 330, 44, '#fff', pop(t, .8) * (1 - fade(t, 2.2, 2.6)), -4, '#e23a3a')] }) },
+  ],
+  motive: [
+    { who: 'N', text: '哥哥的籃球隊輸了，他難過得說不出話。', d: 4.6, act: (t, T) => ({ bg: 'track', back: [scoreBoard(640, 200, 2, 5, 1)], chars: [tagP('gege', { x: 520, y: 700, expr: 'sad', htilt: 14, fx: [F('dots')] })], front: [ballIcon(700, 670, 1)] }) },
+    { who: 'N', text: '第二天，他比以前更早到球場，一球一球的練習投籃。', d: 5.6, act: (t, T) => { const ph = (t % 1.8) / 1.8; return { bg: 'track', back: [hoop(980, 700, 1)], chars: [tagP('gege', { x: 300, y: 700, expr: 'angry', ra: ph < .2 ? UP : 110, fx: [F('sweat')] })],
+      front: [ballIcon(lerp(340, 900, ph), 440 - Math.sin(ph * Math.PI) * 200, .8), turnInto('難過', '練習的動力', fade(t, 2.4, 4.6), 700, 440)] }; } },
+  ],
+  toy: [
+    { who: 'N', text: '家裡有一個不要的大紙盒。', d: 3.8, act: (t, T) => ({ ...room(), chars: [tagP('meimei', { x: 360, y: 690, expr: 'think', fx: [F('q')] })], front: [bigBox(780, 690, .9)] }) },
+    { who: 'N', text: '妹妹剪一剪、畫一畫，把紙盒變成一臺好玩的小汽車！', d: 5.6, act: (t, T) => t < 2.2
+      ? ({ ...room(), chars: [tagP('meimei', { x: 420, y: 690, expr: 'happy', ra: 110 + Math.sin(T * 12) * 16, hold: { k: 'prop', svg: scissorsSVG() } })], front: [bigBox(780, 690, .9)] })
+      : ({ ...room(), chars: [tagP('meimei', { x: kf(t, [[2.2, 560], [5.6, 760]]), y: 600, sit: true, expr: 'laugh', ra: UP, fx: [F('spark')] })], front: [boxCar(kf(t, [[2.2, 560], [5.6, 760]]), 690, .8, t > 2.2 ? t : 0)] }) },
+  ],
+  // ----- 句型六：（做什麼）（什麼）的（收穫） -----
+  glow: [
+    { who: 'N', text: '沙漠裡又熱又乾，仙人掌還是努力的活下去。', d: 4.8, act: (t, T) => ({ bg: 'desert', bgo: { heat: true }, back: [cactusBloom(640, 640, 1.3, T, 0)], chars: [tagP('didi', { x: 1040, y: 720, s: .7, face: -1, expr: 'hot', fx: [F('sweat')] })] }) },
+    { who: 'N', text: '有一天，仙人掌開出了美麗的花，閃閃發亮！', d: 5, act: (t, T) => ({ bg: 'desert', back: [cactusBloom(640, 640, 1.3, T, fade(t, .4, 2.6))], chars: [tagP('didi', { x: 1040, y: 720, s: .7, face: -1, expr: t > 2.4 ? 'laugh' : 'surprised', fx: [F('excl')] })] }) },
+  ],
+  dream: [
+    { who: 'N', text: '爺爺小時候家裡窮，沒辦法上學，他一直好想學寫字。', d: 5.4, act: (t, T) => ({ ...room(), chars: [tagP('yeye', { x: 460, y: 690, expr: 'think', htilt: -10 })], front: [dreamBubble(760, 200, `<g transform="scale(1.1)">${pencilBookIcon}</g>`, fade(t, .8, 1.6))] }) },
+    { who: 'N', text: '現在爺爺七十歲了，他去上課，終於拿到了畢業證書！', d: 5.4, act: (t, T) => ({ bg: 'class', bgo: { board: '畢業典禮' }, chars: [tagP('yeye', { x: 600, y: 700, expr: 'laugh', ra: UP, hold: { k: 'prop', svg: diplomaSVG }, fx: [F('spark')] }), tagP('meimei', { x: 920, y: 700, s: .7, face: -1, expr: 'laugh', ra: WAVE(T), la: WAVE(T + 1) })], front: [confetti(t - 1, 5)] }) },
+  ],
+  swim: [
+    { who: 'N', text: '弟弟上了一整個暑假的游泳課。', d: 4, act: (t, T) => ({ bg: 'pool', chars: [tagP('didi', { x: 300, y: 640, s: .8, expr: 'happy', ra: 150 + Math.sin(T * 4) * 30, la: 150 - Math.sin(T * 4) * 30 })], front: [poolWaterFront(T)] }) },
+    { who: 'N', text: '最後一天測驗，他一口氣游完二十五公尺，大家都拍手！', d: 6, act: (t, T) => ({ bg: 'pool', chars: [tagP('didi', { x: kf(t, [[0, 140], [4, 1140]]), y: 640, s: .8, tilt: t < 4 ? 50 : 0, expr: t < 4 ? 'angry' : 'laugh', ra: t < 4 ? 150 + Math.sin(T * 8) * 40 : UP, la: 150 - Math.sin(T * 8) * 40, fx: t > 4 ? [F('spark')] : [] })],
+      front: [poolWaterFront(T), t > 4 ? comic('二十五公尺！', 640, 420, 48, '#fff', pop(t, 4), -4, '#2f7fd6') : ''] }) },
+  ],
+  win: [
+    { who: 'N', text: '哥哥參加作文比賽，寫了又寫，改了又改。', d: 4.8, act: (t, T) => ({ ...room(), chars: [tagP('gege', { x: 500, y: 640, sit: true, expr: 'think', ra: 80 + Math.sin(T * 8) * 20, fx: [F('sweat')] })], front: [deskFront(720, 640, 480), brushPaper(780, 560, fade(t, .2, 4.6))] }) },
+    { who: 'N', text: '今天公布成績，他得了第一名，高興得跳了起來！', d: 5, act: (t, T) => ({ bg: 'class', bgo: { board: '作文比賽 第一名' }, chars: [tagP('gege', { x: 640, y: 700, expr: 'laugh', jump: Math.abs(Math.sin(T * 5)) * 40, ra: UP, la: UP, fx: [F('spark')] })], front: [medal(860, 420, 1.1 * pop(t, .6)), confetti(t - .6, 5)] }) },
+  ],
+  jump: [
+    { who: 'N', text: '小明練習跳高，橫桿愈來愈高，他一直跳不過去。', d: 5, act: (t, T) => { const c = t % 2.4, up = Math.sin(clamp(c / 1.2) * Math.PI) * 90; return { bg: 'track', back: [jumpBar(760, 700, 1.3, 160)],
+      chars: [tagP('ming', { x: kf(c, [[0, 360], [1, 640], [1.2, 700]]), y: 700 - up, walk: c < 1 ? 2 : 0, expr: c > 1.4 ? 'sad' : 'angry', fx: c > 1.4 ? [F('sweat')] : [] })] }; } },
+    { who: 'N', text: '他不斷練習。今天，他終於跳過了以前跳不過的高度！', d: 5.4, act: (t, T) => { const up = Math.sin(fade(t, .8, 2.2) * Math.PI) * 220; return { bg: 'track', back: [jumpBar(760, 700, 1.3, 160)],
+      chars: [tagP('ming', { x: kf(t, [[0, 320], [2.2, 960]]), y: 700 - up, walk: t < .8 ? 2 : 0, tilt: up > 60 ? -30 : 0, expr: t > 2.2 ? 'laugh' : 'angry', ra: t > 2.2 ? UP : 8, fx: t > 2.2 ? [F('spark')] : [] })], front: [t > 2.4 ? comic('過了！', 1080, 330, 52, '#fff', pop(t, 2.4), 6, '#e23a3a') : ''] }; } },
+  ],
+  sunset: [
+    { who: 'N', text: '傍晚，妹妹和阿婆到海邊散步。', d: 4.2, act: (t, T) => ({ bg: 'sunset', bgo: { p: .2 }, chars: [tagP('apo', { x: kf(t, [[0, 120], [4, 260]]), y: 710, walk: t < 4 ? 1 : 0 }), tagP('meimei', { x: kf(t, [[0, 260], [4, 420]]), y: 710, walk: t < 4 ? 1 : 0, expr: 'happy' })] }) },
+    { who: 'N', text: '太陽慢慢落到海裡，天空變成橘紅色，好美啊！', d: 5.6, act: (t, T) => ({ bg: 'sunset', bgo: { p: .2 + fade(t, 0, 5) * .7 }, chars: [tagP('apo', { x: 260, y: 710, expr: 'laugh', face: 1 }), tagP('meimei', { x: 420, y: 710, expr: 'laugh', ra: UP, fx: [F('hearts')] })] }) },
+  ],
+});
+const CY = mkPat({ name: '……出……的……', tpl: [['s', 'v', 'v'], ['kw', '出'], ['s', 'a', 'adj'], ['kw', '的'], ['s', 'n', 'n']],
+  mean: '「……出……的……」是一種短語：做了一件事，做出了怎樣的東西。',
+  where: '「出」的前面放動作，「出」和「的」中間放怎樣，「的」後面放東西。',
+  sample: { v: '訓練', a: '強壯', n: '身體' },
+  steps: [it => `先說動作：${it.v}。`, it => `做出怎樣的？${it.a}的。`, it => `最後說東西：${it.n}。`],
+  ITEMS: [
+    { id: 'will', part: 1, v: '磨練', a: '堅強', n: '意志', wv: '弄丟', wa: '軟弱', wn: '玩具', ask: '一次又一次站起來，磨練出什麼？', words: ['磨練', '堅強', '意志'] },
+    { id: 'design', part: 1, v: '設計', a: '獨特', n: '作品', wv: '打破', wa: '無聊', wn: '早餐', ask: '姐姐畫了又改，設計出什麼？', words: ['設計', '獨特', '作品'] },
+    { id: 'photo', part: 1, v: '拍攝', a: '精采', n: '畫面', wv: '吃掉', wa: '模糊', wn: '襪子', ask: '哥哥等了好久，拍攝出什麼？', words: ['拍攝', '精采', '畫面'] },
+    { id: 'habit', part: 2, v: '培養', a: '良好', n: '習慣', wv: '丟掉', wa: '懶惰', wn: '鞋子', ask: '姐姐天天跑步，培養出什麼？', words: ['培養', '良好', '習慣'] },
+    { id: 'song', part: 2, v: '創作', a: '動人', n: '歌曲', wv: '撕破', wa: '難聽', wn: '便當', ask: '哥哥寫歌，創作出什麼？', words: ['創作', '動人', '歌曲'] },
+    { id: 'tug', part: 2, v: '發揮', a: '驚人', n: '力量', wv: '忘記', wa: '微小', wn: '衣服', ask: '弟弟用盡全力，發揮出什麼？', words: ['發揮', '驚人', '力量'] },
+  ] });
+const JH = mkPat({ name: '將……化為……', tpl: [['kw', '將'], ['s', 'a', 'orig'], ['kw', '化為'], ['s', 'b', 'into']],
+  mean: '「將……化為……」是一種短語：把一樣東西，變成另一樣新的東西。',
+  where: '「將」的後面放原來的，「化為」的後面放變成的。',
+  sample: { a: '淚水', b: '前進的力量' },
+  steps: [it => `原來的是：${it.a}。`, it => `把它變成：${it.b}。`],
+  ITEMS: [
+    { id: 'power', part: 1, a: '挫折', b: '前進的動力', wa: '快樂', wb: '放棄的理由', ask: '輸了比賽，她把挫折變成什麼？', words: ['挫折', '前進', '動力'] },
+    { id: 'fail', part: 1, a: '失敗', b: '成長的養分', wa: '晚餐', wb: '傷心的眼淚', ask: '考不好，哥哥把失敗變成什麼？', words: ['失敗', '成長', '養分'] },
+    { id: 'idea', part: 1, a: '想像', b: '設計的元素', wa: '鞋子', wb: '吵架的原因', ask: '妹妹把想像變成什麼？', words: ['想像', '設計', '元素'] },
+    { id: 'brave', part: 2, a: '緊張', b: '上臺的勇氣', wa: '蛋糕', wb: '逃跑的理由', ask: '姐姐把緊張變成什麼？', words: ['緊張', '上臺', '勇氣'] },
+    { id: 'motive', part: 2, a: '難過', b: '練習的動力', wa: '零食', wb: '放棄的藉口', ask: '輸了球，哥哥把難過變成什麼？', words: ['難過', '練習', '動力'] },
+    { id: 'toy', part: 2, a: '紙盒', b: '好玩的玩具', wa: '雨水', wb: '一堆垃圾', ask: '妹妹把紙盒變成什麼？', words: ['紙盒', '好玩', '玩具'] },
+  ] });
+const DD = mkPat({ name: '……的……', say: '的', tpl: [['s', 'v', 'v'], ['s', 'o', 'of'], ['kw', '的'], ['s', 'n', 'gain']],
+  mean: '這種短語，用來說：做了一件事以後，得到的收穫或成果。',
+  where: '先說做什麼，再說是什麼的，「的」後面放收穫。',
+  sample: { v: '實現', o: '心中', n: '願望' },
+  steps: [it => `先說做什麼：${it.v}。`, it => `是什麼的？${it.o}的。`, it => `最後說收穫：${it.n}。`],
+  ITEMS: [
+    { id: 'glow', part: 1, v: '綻放', o: '生命', n: '光彩', wv: '收起', wn: '垃圾', ask: '仙人掌開花了，綻放出什麼？', words: ['綻放', '生命', '光彩'] },
+    { id: 'dream', part: 1, v: '完成', o: '年少', n: '夢想', wv: '忘記', wn: '功課', ask: '爺爺拿到畢業證書，完成了什麼？', words: ['完成', '年少', '夢想'] },
+    { id: 'swim', part: 1, v: '展現', o: '學習', n: '成效', wv: '隱藏', wn: '煩惱', ask: '弟弟游完二十五公尺，展現了什麼？', words: ['展現', '學習', '成效'] },
+    { id: 'win', part: 2, v: '享受', o: '成功', n: '喜悅', wv: '害怕', wn: '難過', ask: '哥哥得了第一名，他在享受什麼？', words: ['享受', '成功', '喜悅'] },
+    { id: 'jump', part: 2, v: '突破', o: '自己', n: '極限', wv: '降低', wn: '鞋子', ask: '小明跳過了以前跳不過的高度，他突破了什麼？', words: ['突破', '自己', '極限'] },
+    { id: 'sunset', part: 2, v: '欣賞', o: '落日', n: '美景', wv: '討厭', wn: '垃圾', ask: '妹妹和阿婆在海邊欣賞什麼？', words: ['欣賞', '落日', '美景'] },
+  ] });
+
+const PATS = [SZ, RG, SD, CY, JH, DD];
 finishPats();
+// 句型四～六是短語：遊戲說明改成「短語」
+[CY, JH, DD].forEach((D, k) => { D.phrase = true; Object.assign(D.PAT.ui, { gTitle: `短語遊戲：<br>${D.name}`, gLead: `${TOPIC.lesson}　句型${NUM[k + 3]}（短語練習）<br>第一關：課本的三個短語。<br>第二關：看三段新的短片，自己照樣寫短語。`, interLead: `接下來是第二關：看新的短片，自己照樣寫短語。` }); });
 
 const PY_TABLE = {"a":"呵啊腌阿","ai":"乃剴呃呆哀哎唉噫噯埃奇愛挨捱曖璦癌皚矮礙艾藹謁閡隘靄","an":"俺安岸干庵按暗案氨盒菴諳鉗銨陰鞍鵪黯","ang":"仰昂盎腌醃骯","ao":"傲凹嗷囂奧媼懊拗敖棍澆澳熬燠翱聱襖遨鏖鼇","ba":"八叭吧壩巴扒把拔捌杷湃灞爸疤笆罷耙芭跋霸靶","bai":"伯佰扒拜排擘擺敗柏派白百襬","ban":"並伴半姅彬扮扳拌搬斑板版班瓣瘢絆舨般豳辦辨鈑闆阪頒","bang":"並傍幫彭徬梆棒榜磅紡綁膀蚌螃謗邦鎊","bao":"保刨包呆堡報寶抱暴曝瀑炮爆砲胞苞葆薄袍裒褒褓豹鉋鑤雹飽鮑","bei":"俾倍備北卑孛怫悖悲憊揹杯波焙狽盃碑箄背臂菩葡蓓被襬貝跋輩邶鋇陂","ben":"奔本畚笨苯賁","beng":"俸傍崩抨旁榜泵甭繃蚌蹦迸","bi":"仳俾匕卑嗶埤壁妣婢媲幅幣庇弊弼彼必愎拂敝斃服枇檗比沘泌波璧畢痺瞥碧祕秘筆箄篦紕肥脾臂荸蔽薜蘗被裨襞詖費賁跛蹕辟逼避鄙鉍閉陂陛陴馥鼻","bian":"便匾卞封弁扁拚汴砭編蝙褊變貶辨辮辯遍邊釆鞭","biao":"婊嫖彪杓標膘苞表錶鏖鏢鑣驃鰾","bie":"別彆拔捌撇癟秘蔽鱉","bin":"份儐彬檳殯濱瀕繽臏豳賓頻鬢","bing":"丙並併兵冰屏平并拼摒枋柄檳炳病秉稟鉼餅","bo":"亳伯佛剝勃募博卜孛帛怕拍拔搏撥播擘暴柏檗泊波渤潑潘瀑爆玻發白百箔簸簿缽脖膊舶菠菩蒲蔔蕃薄薜蘗跑跛鈸鉑駁魄","bu":"不佈僕卜哺埔埠堡布怖捕撲步溥簿補誧部鈽附","ca":"擦蔡","cai":"彩才採材猜睬綵纔菜蔡裁財踩采","can":"參孱慘慚摻殘燦璨蠶餐","cang":"倉傖滄臧艙蒼藏","cao":"嘈操曹槽漕澡糙草造","ce":"側冊廁惻測策赦","cen":"岑涔","ceng":"僧增層曾繒","cha":"叉喳土察岔差捷插搽斜查茶荼詫釵","chai":"儕差拆搓查柴豺釵齜","chan":"佔儳兔剷單嬋孱嶄巉憚懺攙毚潺澶產禪纏羼蟬蟾諂讒讖鏟闡顫饞","chang":"倀倘倡償儻唱嘗嚐場娼嫦尚常廠徜悵敞昌暢氅淌猖脹腸萇裳長鯧","chao":"剿勦吵嘮嘲巢抄晁朝潮濤炒紹綽縐超鈔","che":"坼宅尺徹扯拆掣撤斥池澈車","chen":"傖堪填塵宸帘忱晨枕棧橙櫬沈沉湛瀋琛疢疹瞋稱縝臣襯諶讖趁辰闖陳","cheng":"丞乘倀傖呈嗆城徵懲成承撐敞槍橙淨澄盛盯瞠秤程稱誠逞郢醒鎗鐺騁黨","chi":"侈匙叱吃呎啻喜喫嗤嘯墀她尺弛恥抬拆拖持提敕斥柢池沱治泜滯熾痴癡祇移笞翅胝莉蚩褫豉赤踟遲飭飾馳驪魑齒齣","chong":"傭僮充寵崇憧樁沖涌潼盅種舂虫蟲衝重","chou":"丑仇儔圳妯惆愁扭抽檮溴疇稠籌綢臭裯躊酬醜鈕鯈","chu":"儲出初助廚怵杵楚楮櫥歜淑畜矗硫礎祝絀絮芻著處褚觸諸跦躇鋤除雛黜齣","chuai":"啜揣踹","chuan":"串傳喘團川惴穿舛船釧","chuang":"倉創幢床愴瘡窗舂闖","chui":"吹垂捶椎槌炊箠郵錘鎚陲","chun":"唇春淳純肫脣蠢醇鶉","chuo":"促啜戳斫簇綴綽荃踱躇輟鏃齪","ci":"伺刺司嵯廁慈措柴次此滋瓷疵磁祠茨茲薺詞賜辭雌","cong":"匆叢囪從樅淙窗縱總聰蔥","cou":"奏揍族湊簇藪輳","cu":"且促卒戚槭簇粗縐趣趨蹙蹴醋錯","cuan":"爨竄篡","cui":"催卒察崔悴摧淬璀瘁粹翠脆萃衰隹","cun":"吋存寸忖村浚皴蹲","cuo":"厝嵯挫措搓摧撮昔最營磋蹉銼錯","da":"塌塔大怛憚打搭疸瘩答褡躂迭達靼韃","dai":"代呆大岱帶待怠戴棣歹殆毒玳袋貸載迨逮遞馱黛","dan":"丹但冉啖啗單壇彈忱怛憚憾撢擔旦檐氮淡湛澶澹疸石簞耽膽蛋訑詹誕贍","dang":"儅噹擋檔燙當瘍盪蕩襠讜鐺黨","dao":"倒儔刀到受叨啁導島悼惆搗檮洮燾盜禱稻裯蹈道陶鳥","de":"地底得德登的","dei":"得","deng":"凳嶝橙澄燈登瞪磴等蹬鄧","di":"低啻嘀地堤娣嫡帝底弔弟抵提敵柢棣櫂氐滌滴牴狄的砥笛第締翟胝荻蒂詆諦蹄迪逐逮遞適邸鏑隄題","dian":"佃佔典唸墊奠巔店惦拈殿沾涎滇澱玷甸癲碘蜓鈿電靛顛點","diao":"凋刀刁叼吊弔彫掉碉稠綢蜩調貂趙跳釣雕鯛鳥","die":"佚喋涉爹牒疊碟窒絰耋至蝶褶諜跌踢軼迭鐵","ding":"丁仃叮奠定汀盯訂酊釘錠頂鼎","diu":"丟","dong":"冬凍動咚峒恫懂東桐棟洞湩甬筒胴董鼕","dou":"兜吋投抖斗枓瀆痘竇脰蚪讀豆逗逾都陡鬥","du":"嘟土堵塗妒宅度杜櫝毒渡瀆牘犢獨督睪睹竇竺篤肚蠹詫讀賭都鍍頓髑黷","duan":"斷段短端緞耑踹鍛","dui":"兌堆奪對敦槌碓追鎚隊","dun":"俊噸囤墩惇敦沌燉盹盾豚蹲躉遁鈍頓","duo":"剁咄墮多奪度惰捶朵橢沱綞舵跺踱躲鐸陀隋馱點","e":"亞俄偽厄叱呃哦啞噩堊娥婀峨庵惡愕扼曷歹玀萼蛾訛詻軛遏邑鄂鍔阿隘額顎餓鬲鱷鵝","en":"恩","er":"二儿兒洱濡爾而耳貳邇餌","fa":"乏伐撥汎法泛琺發砝筏罰貶醱閥髮","fan":"伋凡反墦帆幡梵楓樊氾汎泛煩犯番礬範繁繙翻范蕃藩蟠販返釩飯","fang":"仿倣坊妨彷房放方枋紡肪舫芳訪防","fei":"匪吠啡妃屝廢怫扉斐沸痱紼翡肥肺腓芾菲裴誹費霏非飛","fen":"份分匪吩噴墳奔奮忿愍憤扮拚棻氛汾焚盼粉糞紛芬賁頒","feng":"丰俸奉封峰捧楓泛烽瘋縫蜂諷豐逢鋒風馮鳳鵬","fo":"佛","fou":"不否缶芣","fu":"付伏伕佛俘俯傅副包匐咐哺報夫婦孚孵富市幅府弗彿復怫扶拂撫敷斧服氟沸浮涪溥父甫福符紱紼縛脯腐腑腹膚芙芣芾莆菔蝠袱複覆訃負費賦賻赴趺輔輻釜鈇阜附頫馥駙麩","ga":"伽呷咖嘎噶尬戛胳軋","gai":"丐垓改核概汽溉芥蓋該賅鈣骸","gan":"乾坩奸尷干幹感捍敢杆柑桿榦橄汗淦甘疳稈竿肝贛趕","gang":"亢伉剛岡崗扛抗杠槓港溝綱缸肛釭鋼阬","gao":"告咎搞杲槁浩皋稿篙糕縞羔膏蒿誥鎬高","ge":"介個割可各合咯哥噶屹戈擱格歌浩疙箇紇胳膈葛蓋蛤鉀鉻鎘閘閣閤隔革骼鬲鴿","gei":"給","gen":"亙根痕艮跟","geng":"亙亢哽埂庚恆更梗硬羹耕耿賡邢頸","gong":"供公共功宮工廾弓恭拱攻杠汞磺礦紅肱蚣貢贛躬釭鞏龔","gou":"佝勾區句垢夠媾拘搆枸構溝狗苟詬購遘鉤雊","gu":"估僱古告呱咕固姑孤故枯沽滑牯皋瞽穀罟股苦菰蛄蠱詁谷賈轂辜鈷錮雇顧骨骰鴣鵠鼓","gua":"刮卦呱寡惴括挂掛瓜聒舌褂颳","guai":"乖怪拐摑枴","guan":"串倌冠官慣斡果棺櫬權淪灌琯盥矜管綸罐莞菅觀貫關館鰥鸛","guang":"光廣恍擴洸獷胱逛","gui":"傀劊匱哇圭娃晷桂桅概檜櫃歸珪瑰癸皈祈繪規詭貴跪蹶軌閨鬼鮭鱖龜","gun":"棍混渾滾琯袞輥錕鯀","guo":"划唬國堝幗摑果槨活渦猓聒蝸蟈裹過郭鍋","ha":"呵哈蛤蝦","hai":"亥咳嗨孩害氦浬海還閡駭骸","han":"函含喊寒嵌幹悍感憾捍撼旱桿榦汗涵淦漢瀚灘焊甘罕翰蚶酣鈐銲韓頜頷鼾","hang":"吭巷杭桁沆炕航行","hao":"嗥嚎壕好妞昊毫浩濠皋皓耗膠蒿號蠔豪貉郝鄗鎬顥","he":"何劾合呵和喝嗑嚇壑害愒揭曷核格河洽涸盍盒禾紇翮苛荷蚵褐訶貉賀赫轄郃閡闔霍頜鵠鶴","hei":"嗨嘿黑","hen":"很恨掀狠痕艮","heng":"亨哼恆桁橫行衡","hng":"哼","hong":"哄宏弘汪泓洪港烘紅薨虹訌轟閎鬨鴻黌","hou":"侯候厚后吼喉堠後猴篌詬逅鱟","hu":"乎互呼和唬囫壺弧忽惚戲戶扈擭斛核楛沍湖滬濩狐琥瑚瓠穫糊羽胡苦葫虎蝴許護鈷雇鬍鵠","hua":"划劃化叱嘩學找樺滑猾畫稞花華話譁豁鮭","huai":"劃喟坏壞徊懷槐淮踝","huan":"喚奐宦寰幻患換援桓歡汍洹渙澴灌煥環瘓皖眩緩豢還鍰鸛","huang":"凰幌徨恍惶慌晃洸湟煌璜皇磺篁簧肓芒茫荒蝗謊遑隍韹黃","hui":"匯卉喙回墮壞彗彙徊徽恢悔惠慧揮晦暉會檜毀沬灰燬燴琿皓睢穢繪茴蒐蕙虫虺蛔詼誨諱賄輝迴違韋麾","hun":"婚捆揮昆昏梡梱棍混渾湣琿葷餛魂","huo":"伙化壑夥惑或擭活濩火獲瓠禍穫豁貨越隻霍","ji":"乩亟伋倚其冀几劑勣即厝及吉唧嘰圾基奇妓姬嫉季寂寄居屐岌嵇己幾忌急悸戟戢技揖擊擠既暨期棋棘楫極機汲洎激濟犄璣畸畿疾瘠睽瞿磯祭稷稽積箕籍系紀級結給緝績繫繼羈肌脊芰薊薺藉蟻覬計訐記譏谿跡蹟躋輯隔際集雞霽革颳飢饑騎驥髻鯽麂齊","jia":"伽佳假傢價加咖嘉夏夾嫁家戛押拮挈挾揩暇架柙浹甲痂稼胛茄莢葭蝦袈豭賈迦鉀頡頰駕駱","jian":"件健僭儉兼前剪劍咸喊囝堅塹奸姦孱尖建揀撿柬檢檻殲毽淺減湔漸澗濫濺煎監瞼筧箋箭箴簡緘縑繭纖肩腱艦艱荐菅薦見諫賤踐錢鍊鍵鑑鑒閒間險韉餞騫鹹鹼","jiang":"僵匠姜將強彊槳江漿獎疆紅絳蔣薑虹講醬降韁","jiao":"交僑僥剿勦卻叫咬喬嘐嚼妖姣嬌學攪教校椒橋澆激焦狡皎矯礁窖糾絞繳腳膠菽蕉蛟覺角跤較轎郊鄗酵醮鉸餃驕鮫","jie":"亥介借假偕傑價劫唧嗟圾她姐孑屆戒截拮拾捷接揭暨杰桀桔楷概渴潔界疥皆睫砝碣祖竭節籍紇結羯芥藉街解訐詰誡階頡髻","jin":"今僅儘勁吟噤巾斤晉津浸燼瑾盡矜禁筋緊縉襟覲觔謹近進金錦饉","jing":"井京兢勁境徑憬敬旌景晶檠氏涇淨獷璟痙睛竟競粳精經荊莖菁蜻警逕醒鏡阱陘青靖靜頸驚鯨","jiong":"坷炯熒窘迥","jiu":"久九咎啾就廄愁揪救柩灸玖疚穋究糾繆臼舅舊赳蹴酒韭鳩","ju":"且仇佝侷俱倨具劇句告咀姐娶局居屨巨懼拒拘拱掬據枸桔橘沮渠炬狙疽瞿矩砠租簍聚舉苣莒菊處蛆足距跼踞車遽鄒鄹鉅鋤鋸雛鞠颶駒驕齟","juan":"倦卷圈娟捐捲涓狷甄眩眷絹蕊蜷踡身鐫雋鵑","jue":"乙倔劂厥嗟噱嚼孓屈崛抉掘攫構決爵狂獗玨穴絕腳蕞蕨蛙覺角觼訣譎蹶較闋闕鱖鴃","jun":"俊君均峻旬浚濬竣筠菌軍郡鈞雋駿龜","ka":"卡咖咯喀","kai":"凱剴劾喫愒愷愾慨揩楷渴溘豈開雉","kan":"侃刊勘喊坎堪崁嵌戡檻監看瞰砍餡","kang":"亢伉坑康慷扛抗杭沆炕糠荒阬骯","kao":"拷搞槁烤犒考銬靠","ke":"克刻剋可咳喀嗑坷客恪柯棵殼渴溘盍瞌碣磕科稞窠緙苛蚵蝌課軻顆髁","kei":"刻剋","ken":"啃垠墾懇狠肯齦","keng":"吭坑硎鏗阬","kong":"倥孔崆恐控硿穹空腔","kou":"佝口叩嫗寇扣毆溝釦","ku":"古哭庫掘枯楛窟苦褲跨酷骷","kua":"垮夸胯誇跨髁","kuai":"傀儈塊快會檜筷膾魁","kuan":"完寬梡棵款顆髖","kuang":"兄劻匡呈壙廣曠枉框況湟狂眶磺礦筐誑逛","kui":"傀匱喟夔奎愧揆歸潰盔睽窺簣缺葵虧踩逵闋頃餽魁","kun":"卵困坤崑捆昆梱焜琨睏綑錕頑餛髡鰥","kuo":"廓括擴會燭蛞闊","la":"剌啦喇垃拉摺癩臘落藍蠟辣邋","lai":"來厲徠懶瀨癘癩睞籟萊賴釐","lan":"婪嵐懶攔攬斕欄欖漣濫瀾煉爛籃籣纜藍蘭襤覽諫闌","lang":"廊朗榔浪狼琅瑯羹螂郎","lao":"佬僚勞嘐嘮姥撈潦烙牢癆絡老落酪","le":"了勒叻樂肋","lei":"儡勒壘嫘擂淚漯盧磊累縲羸耒肋蕾鐳雷類","leng":"冷愣楞稜","li":"位例俐俚儷列利力勵厲叻吏哩唳喱壢娌慄戾捩曆李栗梨欐歷泣浬淚溧漓澧瀝犁犛狸珞理琍璃痢癘礪礫禮立笠籬粒罹翮荔莉蒞蜊蝕蠡蠣裡貍邐酈醴里釐鋰鎘鑠隸離霾靂颯驪鬲鯉麗黎","lia":"倆","lian":"奩帘廉憐戀撿攣斂楝欄殮漣濂瀲煉簾練羸聯臉苓蓮輦連鍊鏈鐮零鰱","liang":"亮倆兩晾梁樑涼粱糧良諒蹣輛量魎","liao":"了佬僇僚勞嘹寥寮廖撩料暸潦燎療瞭繚聊遼","lie":"例冽列劣咧捩栗洌烈獵膊臘裂邋鬣","lin":"任凜吝懍拎林淋燐琳璘痳磷稟臨藺賃躪轔遴鄰霖鱗麟","ling":"令伶冷凌另嶺拎昤櫺泠玲稜綾羚翎聆苓菱蔆蛉釘鈴陵零靈領鴒齡","liu":"六劉柳榴泖泵流游溜瀏琉留瘤硫碌聊遛鉚陸霤餾","lo":"咯","long":"嚨壟寵弄攏朧瓏矓窿籠聾蝕隆隴龍龐","lou":"嘍婁摟樓漏牢瘺簍螻鏤陋露髏","lu":"侶僇六呂嚕壘婁屢履廬律慮戮擄旅樓櫓櫚氯滷濾瀘爐率盧碌祿穋簍綠縷膂膚臚蘆虜褸角谷賂路酪鋁錄鏤鑪閭陸露顱驢魯鱸鷺鹵鹿麓","luan":"亂卵孿巒攣灤鑾鸞","lun":"侖倫崙掄淪綸論輪","luo":"儸囉果格洛漯烙爍犖猓玀珞碌礫籮絡羅落蘿蝸螺蠡裸詻路邏酪鉻鏍鑼雒駱騾","lve":"掠率略藥詻","ma":"嗎嘛媽嬤抹摩瑪痲痳碼罵螞蟆貊靡馬驀麻","mai":"埋派脈貍買賣邁霾麥","man":"埋屘幔幕慢曼滿漫瞞縵蔓蠻蹣鏝饅鰻","mang":"忙朦杗氓盲芒茫莽蟒龍","mao":"冒卯帽懋描毛泖牟犛瑁矛耄耗茂茅茆貌貓貿鉚錨髦","me":"么末麼","mei":"味墨妹媒媚寐昧枚某梅楣每沒沬湄煤玫眉糜美莓袂鎂霉魅黴","men":"們悶懣捫滿燜瞞門","meng":"夢孟懵明朦檬氓濛猛甍盟瞑矇艋萌蒙虻蜢蟒錳霧","mi":"冪咪密弭彌摩敉汨泌瀰爾瞇祕秘米糜糸羋蜜覓謎謐辟迷靡麋","mian":"偭免冕冥勉娩棉沔泯湎湣澠眠瞑綿緬面靦麵","miao":"吵妙廟描杪渺眇瞄秒紗緲苗藐邈","mie":"咩咪滅篾羋蔑","min":"岷愍憫抿敏民汶泯湣玟皿眠繩閔閩","ming":"冥名命明暝皿盟瞑茗萌螟酩銘鳴","miu":"繆謬","mo":"么伯佰冒勿嘿墨寞帕抹摩摸摹撫昧末模歿沫漠無百磨秣糢脈膜茉莫藐蘑蟆謨貉貊貌陌驀魔默","mou":"件某毋牟畝眸繆謀","mu":"募嘿墓姆姥幕慕拇暮木模母沐牟牡牧畝目睦穆苜莫","n":"嗯","na":"南吶呶哪娜拿捺納那鈉","nai":"乃奈奶妳氖耐能迺","nan":"冉南喃囝攤楠灘男赧難","nang":"噥囊曩","nao":"呶惱撓橈澆瑙腦蟯鐃鬧","ne":"呢哪訥","nei":"內餒","nen":"嫩","neng":"而耐能","ng":"唔嗯","ni":"你倪兒匿呢妮妳尼彌怩慝擬旎暱泥溺濘瀰爾睨膩逆霓","nian":"唸年廿念拈捻撚攆涊碾輦輾黏","niang":"娘孃釀","niao":"嬝尿溺裊鳥","nie":"倪囁孽幸捏捻攝涅聶臬躡鎳鑷齧","nin":"您","ning":"佞冰凝嚀寧年擰攘檸濘獰疑苧","niu":"妞忸扭拗牛紐鈕","nong":"儂噥弄濃穠膿農","nou":"耨","nu":"努呶女奴帑弩怒絮褥駑","nuan":"暖煖","nuo":"娜懦挪掉糯諾那難需","nve":"瘧虐","o":"哦喔噢","ou":"偶區嘔握樞歐毆渥甌紆耦藕遇鷗","pa":"叭吧啪帕怕扒把杷爬琶耙芭葩趴","pai":"俳啡徘拍排派湃牌脾迫","pan":"伴判半卞叛姍審弁扳拌拚攀槃潘瀋片畔番盤盼磐繁胖般蟠踫蹣鄱闆","pang":"乓仿傍彭彷徬房旁滂磅胖膀螃逢鎊龐","pao":"刨包匏咆庖抱拋泡炮皰砲胞苞袍跑鉋鮑","pei":"佩倍呸啡坏培妃沛珮肺胚裴賠轡配陪","pen":"吩噴汾盆","peng":"亨彭抨捧旁朋棚滂澎烹砰硼碰篷膨蓬踫逢鵬","pi":"丕仳僻副劈匹否啤坏埤培媲屁庇扑批披拂枇比毗琵疋疲痞癖皮睥篦紕罷脾蚌被裨譬辟鄱鈹闢陂陴霹鼙","pian":"便偏平扁片篇翩胼蝙褊辯駢騙","piao":"剽嫖朴漂瓢瞟票縹膘飄驃","pie":"撇瞥蔽","pin":"匕品姘娉嬪拼泵牝聘蘋貧頻顰","ping":"乒坪娉屏平憑枰瓶砰秤聘萍蘋評鉼馮","po":"剖叵坡婆朴泊潑珀破粕繁膊跛迫鄱醱釙霸頗魄","pou":"剖培抱涪裒部","pu":"仆僕匍卜噗圃埔堡扑扶撲普暴曝朴樸浦溥濮瀑璞甫砲脯莆菩葡蒲譜蹼鋪","qi":"七乞亟企俟其切刺勤吃吱啟器圻奇契妻岐崎己悽愒愾慼憩戚技抵挈揭支旗期杞枝柒棄棋棲槭欺歧氣汽泣淇淒溪漆漬濟琦琪甭畦畸砌磧示祁祇祈祺稽綺緝耆臍萋薺訖豈起蹊迄錡饑騎鰭麒齊","qia":"價卡客恰洽","qian":"乾仟倩前千塹寨嵌愆搴柑欠歉涔淒淺漸潛牽筋箝簽籤縴腱虔謙譴遣遷鈐鉗鉛錢開阡韆騫黔齦","qiang":"創嗆將強彊慶戕控搶槍檣牆繈羌腔薔鎗鏘","qiao":"俏僑削喬峭巧悄愀愁憔招搞撬敲樵橇橋橾殼焦瞧硝窯竅翹蕉誚譙跤蹺鄗醮鍬雀鞘","qie":"且伽切喋契妾怯愜挈捷漆砌竊茄鍥","qin":"侵勤噙寢嶔撳擒櫬欽沁浸滲琴矜禽秦芹覃親頜","qing":"倩傾卿情慶擎晴檠氫涇清磬精罄蜻親請輕青頃鯖鯨","qiong":"瓊穹窮鞠","qiu":"丘仇囚惆愀梂毬求泅球秋蚯裘邱酋鞦鰍鳩龜","qu":"劬區去取娶屈嶇巨戌曲毆渠璩瞿組苣蛆蛐衢誇趣趨跼軀遽鉤鞠驅麴齲","quan":"串佺全券勸卷圈圳拳拴捲栓權泉犬甽畎痊荃蜷詮踡銓鸛","que":"卻屈榷決瘸確缺芍闋闕雀鵲","qun":"群裙遁","ran":"冉染然燃苒髯","rang":"嚷壤孃攘瓤禳讓鑲","rao":"嬈撓擾橈繚繞蟯饒","re":"偌惹熱若","ren":"人仁仞任儿刃壬妊忍涊稔紉荏衽認軔韌飪","reng":"仍戎扔耳","ri":"日","rong":"冗容嶸戎榕榮溶熔絨茸蓉融鎔隔頌","rou":"揉柔肉蹂鞣","ru":"乳儒入嚅女如孺月汝濡燸肉茹蠕褥辱需","ruan":"濡燸軟阮","rui":"瑞睿蕊鈉銳","run":"潤閏","ruo":"偌弱惹溺篛若鶸","sa":"卅撒殺灑蔡薩颯","sai":"塞思腮賽鰓","san":"三傘參散糝霰","sang":"喪嗓桑","sao":"哨嫂掃搔橾燥繅騷","se":"嗇塞寨泣漬澀瑟穡色薔鉍","sen":"森滲","seng":"僧","sha":"傻剎噎廈接杉殺沙煞砂紗莎裟賒霎鯊","shai":"晒曬殺篩色","shan":"刪善壇姍山扇摻擅擔攙杉柵檀汕潸煽珊疝禪縿繕纔羶膳舢芟蟬衫訕贍跚閃陝顫鱔","shang":"上傷商場尚晌殤湯裳觴賞","shao":"勺召哨少招捎杓梢燒稍紹芍邵鞘韶","she":"奢射懾折拾捨攝歙涉睫碟社聶舌舍葉蛇蛞設賒赦麝","shei":"誰","shen":"什伸信參呻哂娠嬸審慎沈深滲瀋甚申砷神糝紳脤腎莘蜃身震","sheng":"丞乘剩勝升姓昇澠牲生甥盛省笙繩聖聲賸陞","shi":"世事什仕似使侍勢匙十史嗜噬塒士失奭始室實寺尸屍屎峙市師式弒恃拭拾斯施是時柿殖氏汁液溼澤濕獅矢石示筮篩繹耆肢舍舐虱蝕蝨螫視訑試詩誓識豉豕赫軾逝遞適郝釋食飭飾駛","shou":"受售壽守手授收濤熟狩獸瘦綬首","shu":"俞倏叔售嗽塾墅娶孰屬庶恕戍抒數暑曙書朮朱束杼梳樞樹橾殊淑漱熟疋疏署舒菽蔬薯藪藷蜀術豎豫贖輸述透野鐲除黍鼠","shua":"刷唆涮耍","shuai":"帥摔率甩綏蟀衰","shuan":"專拴栓汕涮踹閂","shuang":"塽孀淙爽雙霜","shui":"水睡稅誰","shun":"俊吮巡盾瞬舜順","shuo":"勺嗽妁數朔杓溯濯爍療碩藥說鑠","si":"以伺似俟兕司嗣嘶四姒寺已巳廝徙思撕斯析死泗祀祠私糸絲耜肄肆食飴飼駟鷥","song":"宋崧嵩忪悚慫松淞聳訟誦送頌鬆","sou":"叟嗽嗾搜擻敕族艘蒐藪颼餿","su":"俗卹嗉囌塑夙宿搬溯甦穌簌粟素縮肅蓿蘇訴速酥","suan":"撰痠算蒜選酸","sui":"尿彗歲燧睢碎祟穗粹綏莎蓑誶遂遺邃隊隋隧隨雖髓","sun":"孫損榫潠筍蓀飧餐","suo":"些唆嗦娑所抄梭歲沙犧獻瑣簑索縮莎蓑衰鎖霍","ta":"他塌塔太她它拓搭撻榻漯濕牠獺踏蹋達遝遢韃","tai":"台大太態抬檯汰泰胎能臺苔薹跆颱","tan":"但嘆坍坦壇彈探撢攤曇檀歎毯沈淡漢潭澹灘炎炭痰癱碳禪罈舔蕈袒覃談譚貪","tang":"倘儻唐堂塘帑搪擴棠淌湯燙瑭糖膛蕩螳趟躺醣鏜鐺黨","tao":"叨啕套姚挑掏桃檮洮淘滔濤燾籌絛綢萄討跳逃陶韜頫饕","te":"匿式慝特職貸","teng":"滕疼籐藤謄騰","ti":"剃剔啼嚏堤屜弟悌惕提是替梯棣涕狄緹肆蟬衹詆諦踢蹄躍逖適銻錫隄題體","tian":"佃典吞填天忝恬沾添滇甜田甸畋瞋腆舔鈿鎮闐靦","tiao":"佻姚挑桃條眺稠窕脩蜩覜調跳迢頫鯈","tie":"占帖蝶貼鐵餮","ting":"亭停听奠婷庭廳廷挺梃汀聽艇蜓霆","tong":"僮同峒彤恫恿慟桐桶洞湩潼痛瞳童筒統蟲通重銅鼕","tou":"偷愉投褕諭諳透逗頭骰","tu":"余兔凸吐圖土塗屠徒杜禿突荼菟跌途酴","tuan":"團專敦湍磚糰鶉","tui":"弟推腿蛻褪追退頹","tun":"吞囤屯沌燉純肫臀褪豚飩","tuo":"他佗唾妥它惰托拓拖柝橢池沱牠磚脫蛇託跎迆迤陀隋馱駝魄鴕","wa":"凹哇娃媧挖汙瓦窪蛙襪譁鞋","wai":"外夭崴歪","wan":"丸免剜娩婉完宛彎惋挽晚汍灣玩皖碗綰腕莞莧萬蔓蜿豌貫輓關頑","wang":"亡匡妄尢往忘惘旺望枉汪王皇網罔輞魍","wei":"于位倭偉偎偽危味唯喂圍圩委威娓尉尾崴巍帷幃微惟慰有未桅洧渭濰為煨熨猥畏痿睢立維緯胃芟萎葦蔚薇衛褽諉謂逶違遺闈隹韋餵魏鮪","wen":"免刎吻問塭娩抆文昧汶溫玟瘟眼穩紊紋聞蚊限雯","weng":"嗡壅甕翁蓊","wo":"倭喔堝夭我握撾擭斡沃渥渦瘟窩臥萵蝸齷","wu":"五亡伍侮兀務勿午吳吾唔喔嗚圬塢嫵寤屋巫悟惡憮戊捂於晤梧武毋母汙污渥烏無物舞蕪蜈誣誤鎢霧騖鵡鼯齬","xi":"係僖兮卻吸咦唏喜嘻夕奚媳嬉屎嵇希席徙息悉惜愾戲撕擊既昔晞晰曦析棲檄歙氣汐洗淅溪潟濕灑烯熄熙熹犀犧獻璽矽禧稀系細繫義羲習翕脅膝蓆蜥蜴蟋褶襲西訢譆谿蹊釐銑錫錯隙鰓","xia":"下俠匣呀呷嚇夏峽廈押斜暇柙浹煆狎狹瑕瞎給葭蝦轄遐郃霞黠","xian":"仙僩先咸啣姍嫌嫻寰峴弦憲捍掀探暹洗涎濂灑獻現省矣祆秈筧絃線縣縿纖羨肩脅腺舷莧蘚蜆見賢軒銑銜閑閒限陷險霰顯餡鮮鹹","xiang":"亨享傢像向嚮巷庠廂想樣橡洋湘瓖相祥箱翔襄詳象鄉鑲降響項餉饗香鬨","xiao":"俏傚削叟呼咻哨哮唬嘐嘯囂姣孝宵小崤搜撓效曉校梟梢消淆瀟爻狡硝笑篠簫絞縿肖芍蕭詨較逍銷霄騷驍驕","xie":"些偕勰協卸唏夾契寫屑懈挾接摺擷攜斜桔械楔榭歇歙汁泄洩溉潰瀉燮紲耶脅蟹蠍血褻解諜諧謝豫迦邂邪鞋頁頡鮭","xin":"信尋心新昕欣款興芯莘薪訢辛釁鋅馨","xing":"倖刑型姓幸形性悻惺星杏熒猩省研硎腥興行邢醒陘","xiong":"兄兇凶匈洶熊胸雄","xiu":"休修咻嗅宿岫朽溴煦秀繡羞脩臭莠袖鏽","xu":"休余勗卹吁呼咻噓圩墟姐婿嶼序徐怵恤戌敘旭栩洫煦畜絮緒續胥芋蓄蓿虛規訏許酗雩需須頊鬚","xuan":"券喧宣懸撰旋昕晅暄暖洵涓渲滋漩澴炫煖玄玆璿瓊癬盤眩絃絢絹縣萱諼軒選還鉉","xue":"削哮噱學決穴薛血雪靴","xun":"勛勳壎孫尋巡巽徇循旬梭殉汛洵浚潠潭潯濬燻筍絢荀葷蕈薰訊訓詢迅遁遜醺馴","ya":"丫亞厭吾呀啞堊壓崖御押札歇氬浥涯烏牙琊疋碣芽蚜衙訝軋邪閘雅鴉鴨鵪","yan":"但俺偃儼兗厭咽唁嚥嚴堰奄妍嫣宴岩巖巡庵延彥掩晏檐殷氤沿涎淡淫淹湮演炎焉焰煙燄燕狠癌眼研硯筵簷縯胭腌艷菴菸衍覃言諺豔贗這郾醃釅鉛閻險雁靨顏饜驗魘鹽鼴","yang":"仰佯央徉怏恙揚昂映暘楊樣殃氧泱洋漾烊煬瘍癢秧羊英詳鍚陽鞅颺養鴦","yao":"么僥吆咬堯夭妖姚嬈崤幼搖曜杳榣樂洮淫爻猶瑤由瘧窈窯約耀肴腰舀藥要謠遙邀鑰陶餚鷂","ye":"也冶咽喝噎墅夜射拽掖暍曄曳椰業液爺耶腋荼葉蠱謁邪鄴野靨頁餘","yi":"一乙也亦以伊佚佾依倚偯儀億刈劓印台听咦咿噎噫囈圯壹夕失夷奕姨姬它宜射尾屹崎已巳帟弈弋彝役怠怡意憶懿抑揖擇施旖易栘椅毅汽沂泄洩洫浥溢漪澤焉熙犄異疑疙疫痍益睪矣礙移紲維綺縊繹義羿翌翳翼肄胰臆艾藝蛇蛾蜴蟻衣袂裔訑詣誼譯議貽軼迆迤迭逸遺邑醫釋錡鎰雉頤食飴驛黝","yin":"印吟听因圻垠壹夤姻寅尹引慇欽殷氤沂淫湮潭潯癮縯胤茵蔭蚓言訢鄞銀陰隱霪音飲齦","ying":"吋呎哽嚶塋央嬰嬴影應映景楹櫻瀛熒營瑛瑩瓔盈硬穎縈繩纓罌膺英莖螢蠅贏迎逞郢韹鶯鷹鸚","yo":"唷喲育","yong":"佣俑傭勇壅容庸恿慵擁永泳涌湧用甬臃臾蛹詠踴遇邕鄘雍","you":"佑侑優又友右囿宥尢尤幼幽悠憂攸有柚油泅游牖猶猷由疣祐聱脩莠誘遊郵酉釉鈾魷鯈黝鼬","yu":"予于余俞吁吳吾唷喻噢圄圉圩域堉妤娛嫗宇寓尉峪崛嶼庾御愈愉愚慾懊或敔於昱栩梧榆欲歟毓汙浴淤渝漁澦澳煜煨熨燠獄玉王瑜瘀瘉癒盂禦禹禺竽籲粥紆羽聿育腴臾與舒芋苑菸萸蔚虞蝓蟈衙裕褕覦語諛諭譽谷豫貍輿迂逾遇郁隅雨雩預餘馭鬱魚齬","yuan":"允元冤原員園圓垣媛宛怨愿捐援沅涓淵湲源爰猿穿緣苑袁轅遠阮院隕願騵鳶鴛","yue":"刖囝妁岳嶽悅曰月樂爍玥籥粵約越躍軏鑠鑰閱","yun":"云允勻員均孕宛尉尹怨慍昀暈氳熨瘟盾筍筠紜耘芸蘊運醞隕雲韻","za":"偺匝咋咱扎砸紮臢雜","zai":"仔再哉在宰才栽災載","zan":"偺咱暫涔湔濺瓚簪臢讚贊鏨","zang":"奘戕臟臧葬藏贓髒","zao":"噪早棗槽澡灶燥皂窖糟繅草藻蚤譟躁造遭鑿","ze":"仄側則咋嘖廁措擇柞澤睪稷笮謫責","zei":"賊鯽","zen":"僭怎","zeng":"增憎曾綜繒贈","zha":"乍吒咋喋喳扎插搾札柞查柵榨渣炸眨砟笮紮蚱詐軋閘齟","zhai":"側債宅寨度摘擇柴牴疵祭窄翟責齋","zhan":"佔占展嶄戰斬棧氈沾湔湛澶盞瞻站綻蘸袒詹謙譫輾醮霑顫點","zhang":"丈仗帳幛張彰掌杖樟漲漳獐璋瘴章脹蟑賬長障","zhao":"兆召啁嘲找招昭晁朝桃棹櫂沼濯炤照爪罩肇蚤詔趙釗","zhe":"哲嘀囁堵庶折摺攝斥浙者聶蔗蜇螫褚褶謫赭軼輒轍這遮陬鷓","zhei":"這","zhen":"偵唇圳慎戡振斟朕枕楨榛滇珍甄甽疹真砧禎箴縝臻診貞賑趁針鎮陣陳震鴆鼎","zheng":"丁丞倀偵崢幀征徵怔承拯掙政敞整正爭猙症癥睜瞠禎箏蒸証諍證貞趟鄭錚鯖","zhi":"之值制卮只吱咫址埃執姪實峙幟徵志恃抵拓指摭摯擲支旨智枝梔植櫛止殖氏氐汁治泜滯炙痔痣直知砥示祁祇祉祗秩稚窒紙緻織置耆職肢胝脂至致芝芷蛭蜘衹製誌識質趾躑躓輊遲酈隻雉鳩","zhong":"中仲冢塚忠忪潼盅眾種童終腫舂董蚣蟲衷踵重鍾鐘","zhou":"侏冑周咒啁啄喙妯宙州帚扭晝柚注洲皺祝籀粥紂縐肘育胄舟調軸逐週鈾驟","zhu":"主之予佇住侏助囑屬庶拄斗朝朮朱杼枓柱株楮注渚煮燭珠矚硃祝竹竺筑箸築苧茁茱著藷蛀蛛褚註誅諸豬貯跦躅軸逐逗銖鑄阻除駐","zhua":"抓撾爪","zhuai":"拽轉","zhuan":"傳僎囀專巽撰沌湍磚篆耑賺轉顓","zhuang":"僮壯奘妝幢憧撞樁狀莊裝贛","zhui":"垂墜惴椎槌箠綴致贅追錐鎚隊隧隹","zhun":"准屯淳準甽盹純肫諄飩","zhuo":"勺卓啄啜拙捉擢斫桌棹涿準濁濯灼琢箸繳茁著蕞躅酌鐲","zi":"事仔吱咨姊姿子字孜孳恣梓次淄滋滓漬玆疵籽紫緇自茲訾諮貲資輜鋅錙髭齜","zong":"傯宗從棕樅粽綜縱總蹤鬃","zou":"奏揍芻走鄒鄹陬","zu":"俎卒族淬砠祖租組詛足蹴鏃鑿阻","zuan":"纂賺鑽","zui":"咀嘴堆摧撮最罪蕞醉雋","zun":"僎尊撙樽蹲遵","zuo":"乍佐作做坐左座挫撮昨柞琢砟祚笮醋鑿"};
 
@@ -2190,7 +3447,7 @@ function usePat(i) {
 }
 if (ALLP) {
   $('patRow').hidden = false;
-  $('optPat').innerHTML = ALLP.map((p, i) => `<button data-v="${i}" aria-pressed="false">句型${'一二三四五'[i]}<small>${esc(p.PAT.plain)}</small></button>`).join('');
+  $('optPat').innerHTML = ALLP.map((p, i) => `<button data-v="${i}" aria-pressed="false">句型${'一二三四五六'[i]}<small>${esc(p.PAT.plain)}</small></button>`).join('');
   $('optPat').querySelectorAll('button').forEach(b => b.onclick = () => usePat(+b.dataset.v));
 }
 (function kindCSS() {
