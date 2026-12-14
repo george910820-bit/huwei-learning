@@ -103,6 +103,12 @@
   .done{font-family:var(--title);font-size:28px;padding:8px 34px;border-radius:999px;border:none;background:#E07A3B;color:#fff;box-shadow:0 5px 0 #A9541F;cursor:pointer}
   .done:disabled{opacity:.45}
   .locked .card,.locked .tok,.locked td.pick,.locked .ck{pointer-events:none}
+  .cfm{position:fixed;inset:0;background:rgba(30,45,60,.55);display:grid;place-items:center;z-index:50}
+  .cfm .box{background:#fff;border-radius:24px;padding:28px 34px;text-align:center;display:flex;flex-direction:column;gap:18px;max-width:90vw;box-shadow:0 10px 40px rgba(0,0,0,.25)}
+  .cfm .q{font-family:var(--title);font-size:32px}
+  .cfm .s{font-size:21px;color:var(--muted)}
+  .cfm .bt{display:flex;gap:16px;justify-content:center;flex-wrap:wrap}
+  .cfm .no{font-family:var(--title);font-size:26px;padding:8px 28px;border-radius:999px;border:3px solid #9FB3C2;background:#fff;color:#4A6072;cursor:pointer}
   .banner{font-family:var(--title);font-size:26px;color:var(--c-r);background:var(--c-r-l);border-radius:16px;padding:10px 18px;text-align:center}
   /* 連線燈號 */
   .net{font-size:16px;color:var(--muted);background:#F1F5F8;border-radius:999px;padding:4px 12px}
@@ -336,11 +342,19 @@ function start(){
 const gridHead = () => `<tr><th class="w">誰</th>${COLS.map(([c,t])=>`<th class="${c}">${t}</th>`).join('')}</tr>`;
 const whoCell = r => `<td class="wcell"><span class="e">${r.e}</span>${r.name}</td>`;
 const doneBar = locked => locked
-  ? `<div class="banner">✔ 完成了！等一下和老師一起討論 <button class="tbtn" id="edit" style="margin-left:10px">我要修改</button></div>`
-  : `<div class="row" style="justify-content:center"><button class="done" id="done">完成 ✔</button></div>`;
+  ? `<div class="banner">🔒 已送出！等一下和老師一起討論</div>`
+  : `<div class="row" style="justify-content:center"><button class="done" id="done">送出 ✔</button></div>`;
 function bindDone(st, k){
-  if($('#done')) $('#done').onclick = () => { st.done[k] = true; save(); render(); };
-  if($('#edit')) $('#edit').onclick = () => { st.done[k] = false; save(); render(); };
+  if($('#done')) $('#done').onclick = () => {
+    const m = document.createElement('div'); m.className = 'cfm';
+    m.innerHTML = `<div class="box"><div class="q">確定要送出嗎？</div><div class="s">送出後就不能再修改了喔！</div>
+      <div class="bt"><button class="no" id="cfNo">再檢查一下</button><button class="done" id="cfYes">確定送出 ✔</button></div></div>`;
+    document.body.appendChild(m);
+    m.querySelector('#cfNo').onclick = () => m.remove();
+    m.querySelector('#cfYes').onclick = () => { m.remove(); st.done[k] = true; save(); render(); };
+  };
+  // 送出後，平板上的「重新作答」也藏起來（只有老師在大屏按「清空兩人作答」才能重來）
+  $('#reset').hidden = !!st.done[k];
 }
 
 /* ===== 版本A：拖曳字卡 ===== */
@@ -457,7 +471,7 @@ function board(){
     const v = st[w], r = ROLES[w], on = !!v.online, pane = $('#pane'+w);
     pane.style.setProperty('--pc', r.color); pane.classList.toggle('on', on);
     const status = !on ? '<span class="st"><span class="wait">⏳</span> 等待連線…</span>'
-      : (v.done && v.done[ROWS[bRound].id]) ? '<span class="st done">✔ 已完成</span>' : '<span class="st on">🟢 已連線・作答中</span>';
+      : (v.done && v.done[ROWS[bRound].id]) ? '<span class="st done">🔒 已送出</span>' : '<span class="st on">🟢 已連線・作答中</span>';
     const body = (!on || showQR[w])
       ? `<div class="qrbox">${qrSVG(w)}<div class="h" style="color:${r.color}">${r.name}　請用 iPad 相機掃描</div><div class="s">${on ? '已經連上了，按右上角「看作答」回到作答畫面' : '連上後，這裡會自動切換成你的作答畫面'}</div></div>`
       : (w==='A' ? liveA(v) : liveB(v));
