@@ -224,14 +224,14 @@ th{color:#645c50;font-weight:700}
 .btext{font-size:30px;font-weight:800;color:#3b352e;font-family:'Figtree','Noto Sans TC',sans-serif}
 .btext.big{font-size:38px}
 .bhead.col .btext{font-size:24px}
-.card{position:absolute;border-radius:16%;background:#fff;border:3px solid #d8c9b0;box-sizing:border-box;box-shadow:0 5px 0 #d8c9b0;transition:left .35s ease,top .35s ease,width .35s ease,height .35s ease,opacity .3s;z-index:20}
+.card{position:absolute;transition:left .35s ease,top .35s ease,width .35s ease,height .35s ease,opacity .3s;z-index:20}
 .card svg{display:block;width:100%;height:100%;overflow:visible;pointer-events:none}
 .card.live{cursor:grab;z-index:30}
 .card.wait{opacity:.45}
 .card.bob{animation:bob 1.6s ease-in-out infinite}
-.card.drag{transition:none;z-index:100;box-shadow:0 14px 22px rgba(46,43,37,.28)}
-.card.placed{border-width:2px;box-shadow:none;z-index:10;border-radius:10px}
-.card.glow{border-color:#e07a2e;box-shadow:0 0 0 8px rgba(246,160,107,.5),0 0 22px #f6a06b}
+.card.drag{transition:none;z-index:100;filter:drop-shadow(0 10px 12px rgba(46,43,37,.3))}
+.card.placed{z-index:10}
+.card.glow{filter:drop-shadow(0 0 10px #f6a06b) drop-shadow(0 0 4px #f6a06b)}
 .card.ghost{opacity:.85;z-index:90}
 @keyframes bob{0%,100%{margin-top:0}50%{margin-top:-6px}}
 .hint{position:absolute;left:14px;top:150px;width:132px;height:64px;border-radius:18px;border:0;background:#e1eecc;color:#3d472b;font-size:22px;font-weight:700;cursor:pointer;z-index:5}
@@ -1493,7 +1493,7 @@ class Game extends React.Component {
       if (c.glowC === cd.id && cd.st === 'deck') cls += ' glow';
       if (c.ghost && c.ghost.id === cd.id && cd.st === 'deck') { const r = this.binRect(c, c.ghost.bi); x = r.x + r.w / 2; y = r.y + BINS.head + 80; size = 110; cls += ' ghost'; }
       const dx = fx && fx.id === cd.id ? fx.dx || 0 : 0;
-      kids.push(h('div', { key: 'cd' + cd.id, className: cls, style: { left: x - size / 2 + dx, top: y - size / 2, width: size, height: size, padding: Math.round(size * 0.07) }, onPointerDown: e => this.downCard(e, cd.id) }, shapeSvg(cd.sh, cd.col, 4)));
+      kids.push(h('div', { key: 'cd' + cd.id, className: cls, style: { left: x - size / 2 + dx, top: y - size / 2, width: size, height: size }, onPointerDown: e => this.downCard(e, cd.id) }, shapeSvg(cd.sh, cd.col, 4)));
     });
     if (!c.done) kids.push(h('button', { key: 'hint', className: 'hint', onClick: () => this.hintShow() }, '▶ 示範'));
     if (c.done) kids.push(h('button', { key: 'next', className: 'nextbtn', onClick: () => this.onArrow(), 'aria-label': '下一步' }, ICON.next));
@@ -1508,7 +1508,7 @@ class Game extends React.Component {
     const W = SW * scale, H = SH * scale;
     return h('div', { className: 'stagewrap' },
       h('div', { style: { width: W, height: H, position: 'relative' } },
-        h('div', { ref: this.stageRef, className: 'stage' }, kids)));
+        h('div', { ref: this.stageRef, className: 'stage', style: { transform: `scale(${scale})` } }, kids)));
   }
   renderRetry() {
     const c = this.state.cur, s = this.S(), { got, n } = c ? this.starInfo(c) : { got: 0, n: 0 };
