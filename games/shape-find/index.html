@@ -1003,7 +1003,7 @@ const thumb = k => {
   else body = [h('circle', { cx: 80, cy: 44, r: 24, fill: '#f6a06b' }), h('circle', { cx: 80, cy: 44, r: 36, fill: 'none', stroke: '#f6a06b', strokeWidth: 4, opacity: .5 }), h('rect', { x: 70, y: 70, width: 20, height: 14, rx: 3, fill: '#5a514a' })];
   return h('svg', { viewBox: '0 0 160 96', className: 'fbthumb' }, bg, body);
 };
-const DEFAULTS = { count: 10, kinds: { circle: true, square: false, triangle: true, rect: false }, extra: 0, pv: 'same', vr: 'none', intro: true, autoNext: true,
+const DEFAULTS = { count: 10, kinds: { circle: true, square: false, triangle: true, rect: false }, extra: 0, pv: 'same', pvHalf: true, vr: 'none', intro: true, autoNext: true,
   fb: { redo: true, wait: true, cross: false, listen: true, fast: false, star: true, alert: true },
   redoShow: 'glow', redoAgain: true, waitSec: 3, waitDim: true, waitShow: true,
   crossSize: 'card', crossSound: 'soft', crossShake: true, fastSec: 1, starPass: 70, starFail: 'again', alertN: 3,
@@ -1178,7 +1178,7 @@ class Game extends React.Component {
       const n = qs.length;
       if (n >= 2 && qs[n - 1].target === qs[n - 2].target) { const alt = bag.findIndex(k => k !== qs[n - 1].target); if (alt >= 0) j = alt; else { bag = shuffle(sel.filter(k => k !== qs[n - 1].target)); j = 0; } }
       const target = bag.splice(j, 1)[0];
-      qs.push({ target, opts: [...sel, ...shuffle(others).slice(0, extra)] });
+      qs.push({ target, opts: [...sel, ...shuffle(others).slice(0, extra)], half: s.pvHalf && i >= Math.ceil(s.count / 2) });
     }
     return qs;
   }
@@ -1203,7 +1203,7 @@ class Game extends React.Component {
     const ans = cards[pos];
     let pcol = ans.col;
     if (s.pv === 'diff') { const c2 = MIXCOL.filter(c => c !== ans.col); pcol = c2[rnd(0, c2.length - 1)]; }
-    return { ...qd, cards, pos, pcol, pv: s.pv, vr: s.vr, phase: 'ask', open: false, tOn: 0, errors: 0, wrongs: [], prompted: false, hints: 0, fast: 0, glow: -1, xcard: -1, waitOn: false, waitLeft: 0, alerts: 0, done: false, ok: -1 };
+    return { ...qd, cards, pos, pcol, pv: qd.half ? 'none' : s.pv, vr: s.vr, phase: 'ask', open: false, tOn: 0, errors: 0, wrongs: [], prompted: false, hints: 0, fast: 0, glow: -1, xcard: -1, waitOn: false, waitLeft: 0, alerts: 0, done: false, ok: -1 };
   }
   newRound() {
     this.clearTimers(); this.posHist = [];
@@ -1286,7 +1286,7 @@ class Game extends React.Component {
     const c = this.state.cur, s = this.S(), card = c.cards[i];
     let questions = this.state.questions;
     const again = this.fbOn('redo') && s.redoAgain !== false && !c.requeued && !c.rq;
-    if (again) questions = [...questions, { target: c.target, opts: c.opts, rq: true }];
+    if (again) questions = [...questions, { target: c.target, opts: c.opts, rq: true, half: !!s.pvHalf }];
     const consec = this.state.consec + 1, alertOn = this.fbOn('alert') && consec >= (s.alertN || 3);
     this.setState({ lock: true, questions, consec, alert: this.state.alert || alertOn });
     this.setCur({ errors: c.errors + 1, wrongs: [...c.wrongs, kname(card.k)], requeued: c.requeued || again, open: false, glow: -1, alerts: (c.alerts || 0) + (alertOn && consec === (s.alertN || 3) ? 1 : 0) });
@@ -1547,6 +1547,7 @@ class Game extends React.Component {
         others ? group('加干擾形狀', '多放沒學的形狀當卡片，但不會考它。例：學三角形＋圓形，多放一張正方形。', pick('extra', [[0, '不加'], ...Array.from({ length: others }, (_, i) => [i + 1, '加 ' + (i + 1) + ' 張'])])) : null,
         group('每輪幾題', '重複練習用。題目平均分給每種形狀，同一個形狀不會連續 3 題。', pick('count', [[6, '6 題'], [10, '10 題'], [15, '15 題'], [20, '20 題']])),
         group('上面的題目圖（提示褪除）', '同顏色：題目圖跟答案卡片一樣顏色（最簡單）。不同顏色：要看形狀才找得到。只聽聲音：上面只有喇叭，聽「找圓形」作答。', pick('pv', Object.entries(PV))),
+        s.pv !== 'none' ? toggle('每輪後半只聽聲音（褪除）', '開：每輪前一半題目上面有圖形；後一半上面不出現圖形，只聽「找圓形」作答。點錯重出的題目也算後半。', 'pvHalf') : null,
         group('卡片變化（類化）', '方向會變：三角形會倒過來、轉向，長方形會直放。大小會變：再加大小不同。正方形不會轉成菱形。', pick('vr', Object.entries(VR))),
         toggle('開始前先教（直接教學）', '每輪開始先一個一個出現形狀並唸「這是圓形」，點一下再聽、按箭頭下一個。', 'intro'),
         toggle('答對後自動下一題', '開：答對「叮」一聲後自動換下一題。提示紀錄開著時，一定會出現箭頭讓老師先點提示量。', 'autoNext'),
