@@ -34,7 +34,12 @@ html,body{margin:0;height:100%;background:#1b1410;overflow:hidden;font-family:"N
 #bubble{position:absolute;max-width:560px;background:#fff;border:4px solid var(--ink);border-radius:22px;padding:14px 20px;font-size:30px;line-height:1.4;font-weight:700;z-index:12;display:none;box-shadow:0 6px 0 rgba(0,0,0,.18)}
 #bubble .who{font-size:18px;font-weight:800;color:#fff;padding:2px 10px;border-radius:99px;display:inline-block;margin-bottom:4px}
 #bubble::after{content:"";position:absolute;left:var(--tx,50%);bottom:-22px;border:12px solid transparent;border-top:14px solid var(--ink);transform:translateX(-50%)}
-#cap{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);width:1080px;background:rgba(255,250,240,.96);border:4px solid var(--ink);border-radius:18px;padding:14px 22px;font-size:30px;line-height:1.45;font-weight:700;z-index:12;display:none;text-align:center}
+#cap{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);width:890px;background:rgba(255,250,240,.96);border:4px solid var(--ink);border-radius:18px;padding:14px 22px;font-size:30px;line-height:1.45;font-weight:700;z-index:12;display:none;text-align:center}
+#prevBtn{position:absolute;left:26px;bottom:26px;z-index:25;font:inherit;font-size:24px;font-weight:800;padding:12px 22px;border-radius:16px;border:4px solid var(--ink);background:#fff;cursor:pointer;display:none}
+#replay{position:absolute;inset:0;z-index:14;display:none;pointer-events:none;background:#87b9cf}
+#replay .lay{position:absolute;inset:0}#replay .full>svg{width:100%;height:100%;display:block}
+#replay .rcap{position:absolute;left:190px;right:190px;bottom:22px;background:#fffaf0;border:4px dashed var(--ink);border-radius:18px;padding:14px 22px;font-size:30px;line-height:1.45;font-weight:700;text-align:center;z-index:30}
+.who{font-size:18px;font-weight:800;color:#fff;padding:2px 10px;border-radius:99px;display:inline-block}
 #nextBtn{position:absolute;right:26px;bottom:26px;z-index:25;font:inherit;font-size:24px;font-weight:800;padding:12px 22px;border-radius:16px;border:4px solid var(--ink);background:var(--gold);cursor:pointer;display:none;animation:nb 1.2s infinite}
 @keyframes nb{50%{transform:translateY(-5px)}}
 #panel{position:absolute;inset:54px 0 0 0;z-index:15;display:none;align-items:center;justify-content:center;padding:20px}
@@ -91,7 +96,8 @@ html,body{margin:0;height:100%;background:#1b1410;overflow:hidden;font-family:"N
   <div id="menu"></div>
   <div id="bubble"></div><div id="cap"></div>
   <div id="panel"></div>
-  <button id="nextBtn">下一步 ▶</button>
+  <div id="replay"></div>
+  <button id="prevBtn">◀ 上一句</button><button id="nextBtn">下一步 ▶</button>
 </div></div>
 <script>
 // 火燒連環船 人物三種畫風產生器
@@ -432,11 +438,26 @@ function speak(text,who='narr'){
 let RUN=0; const ABORT={};
 function guard(my){if(my!==RUN)throw ABORT;}
 const wait=(ms,my)=>new Promise(r=>setTimeout(r,ms)).then(()=>guard(my));
-function nextClick(my,label='下一步 ▶'){
-  return new Promise((res)=>{const b=$('nextBtn');b.textContent=label;b.style.display='block';
-    const go=()=>{b.style.display='none';removeEventListener('keydown',kd);sfx('click');res();};
-    const kd=e=>{if(e.key===' '||e.key==='ArrowRight'||e.key==='Enter'){e.preventDefault();go();}};
-    b.onclick=go;addEventListener('keydown',kd);
+// 上一句／下一句：HIST 記住每一句的畫面，可以往回看
+let HIST=[], navT=0;
+function snapLine(html,who){return {html,who,bg:$('bg').innerHTML,actors:$('actors').innerHTML.replace(/ pop"/g,'"'),fx:$('fx').innerHTML};}
+function showPast(h){
+  const r=$('replay');r.innerHTML=`<div class="lay full">${h.bg}</div><div class="lay">${h.actors}</div><div class="lay">${h.fx}</div><div class="rcap">${h.who?`<span class="who" style="background:${SIDEC(h.who)}">${CH[h.who].name}</span><br>`:''}${h.html}</div>`;
+  r.style.display='block';speak(h.html.replace(/<[^>]+>/g,''),h.who||'narr');
+}
+function hidePast(){$('replay').style.display='none';$('replay').innerHTML='';}
+function nextClick(my,label,line){
+  const lab=label||(line?'下一句 ▶':'下一步 ▶');
+  return new Promise((res)=>{const b=$('nextBtn'),pv=$('prevBtn');let at=HIST.length;
+    const paint=()=>{b.textContent=at<HIST.length?'下一句 ▶':lab;b.style.display='block';pv.style.display=line&&at>0?'block':'none';};
+    const ok=()=>{const n=Date.now();if(n-navT<130)return false;navT=n;return true;};
+    const go=()=>{ if(!ok())return; try{speechSynthesis.cancel()}catch(e){} sfx('click');
+      if(at<HIST.length){at++;if(at<HIST.length)showPast(HIST[at]);else hidePast();paint();return;}
+      b.style.display='none';pv.style.display='none';removeEventListener('keydown',kd);res();};
+    const back=()=>{ if(!line||at<=0||!ok())return; sfx('click');at--;showPast(HIST[at]);paint();};
+    const kd=e=>{if(my!==RUN){removeEventListener('keydown',kd);return;}
+      if(e.key===' '||e.key==='ArrowRight'||e.key==='Enter'){e.preventDefault();go();}else if(e.key==='ArrowLeft'){e.preventDefault();back();}};
+    b.onclick=go;pv.onclick=back;addEventListener('keydown',kd);paint();
   }).then(()=>guard(my));
 }
 // students
@@ -470,15 +491,17 @@ async function say(id,text,my,o={}){
   let left=Math.min(1270-bw,Math.max(10,r.x-bw/2)); let top=Math.max(64,r.y-r.w*1.55-bh-10);
   b.style.left=left+'px';b.style.top=top+'px';b.style.setProperty('--tx',Math.min(bw-30,Math.max(30,r.x-left))+'px');
   if(o.mood)mood(id,o.mood); if(o.anim)anim(id,o.anim); if(o.sfx)sfx(o.sfx);
-  await speak(text,id); guard(my);
+  speak(text,id);
   if(o.keep)return;
-  await nextClick(my);
+  await nextClick(my,null,true);
+  HIST.push(snapLine(text,id));
   b.style.display='none';
 }
 async function narr(text,my,o={}){
   const c=$('cap');c.innerHTML=text;c.style.display='block';if(o.sfx)sfx(o.sfx);
-  await speak(text.replace(/<[^>]+>/g,''),'narr');guard(my);
-  await nextClick(my);
+  speak(text.replace(/<[^>]+>/g,''),'narr');
+  await nextClick(my,null,true);
+  HIST.push(snapLine(text,null));
   if(!o.keep)c.style.display='none';
 }
 function capOff(){$('cap').style.display='none';$('bubble').style.display='none';}
@@ -508,7 +531,7 @@ const BG={
     ${waves(300,'#8cc6df')}${waves(370,'#8cc6df')}${waves(440,'#8cc6df')}
     <text x="640" y="385" text-anchor="middle" font-size="64" font-weight="900" fill="#ffffff" opacity=".55" letter-spacing="40">長江</text>
     <g font-size="30" font-weight="900"><rect x="20" y="70" width="220" height="50" rx="25" fill="#2f5d9e"/><text x="130" y="105" fill="#fff" text-anchor="middle">北岸 曹軍</text>
-    <rect x="20" y="650" width="280" height="50" rx="25" fill="#c0392b"/><text x="160" y="685" fill="#fff" text-anchor="middle">南岸 孫劉聯軍</text></g></svg>`,
+    <rect x="20" y="515" width="280" height="50" rx="25" fill="#c0392b"/><text x="160" y="550" fill="#fff" text-anchor="middle">南岸 孫劉聯軍</text></g></svg>`,
   tent:`<svg viewBox="0 0 1280 720" preserveAspectRatio="none"><rect width="1280" height="720" fill="#7d2b22"/>
     <path d="M0 0L640 -40L1280 0V520H0Z" fill="#a8372b"/>${[...Array(9)].map((_,i)=>`<path d="M${i*160} 0V520" stroke="#8e2e25" stroke-width="10"/>`).join('')}
     <path d="M0 520H1280V720H0Z" fill="#c9a36a"/><path d="M0 520H1280" stroke="#8a6a3b" stroke-width="8"/>
@@ -540,7 +563,7 @@ const BG={
     const lab=(t,l,a,sz,col,extra='')=>`<text x="${X(l)}" y="${Y(a)}" font-size="${sz}" font-weight="900" fill="${col}" text-anchor="middle" ${extra}>${t}</text>`;
     const reg=(id,pts,c)=>`<path id="${id}" d="${P(pts)}" fill="${c}" opacity="0" stroke="#fff" stroke-width="3" style="transition:opacity .8s"/>`;
     return `<svg viewBox="0 0 1280 720" preserveAspectRatio="none"><rect width="1280" height="720" fill="#e9dcb6"/>
-    ${reg('mN',WEI,'#a9c3ea')}${reg('mW',SHU,'#b5dcae')}${reg('mE',WU,'#f0b3aa')}${reg('mM',JING,'#b5dcae')}
+    ${reg('mN',WEI,'#a9c3ea')}${reg('mW',SHU,'#8fcf86')}${reg('mE',WU,'#f0b3aa')}${reg('mM',JING,'#c9efb4')}
     <path d="${P(SEA)}" fill="#9fd0e6"/><path d="${P(TW)}" fill="#e9dcb6" stroke="#8a6a3b" stroke-width="2"/>
     <path d="${'M'+SEA.slice(1,-3).map(([l,a])=>X(l)+' '+Y(a)).join('L')}" fill="none" stroke="#7aa9c2" stroke-width="3"/>
     ${lab('鮮卑',110,41.45,24,'#8a6a3b')}${lab('羌胡',99.3,35.5,24,'#8a6a3b')}${lab('大海',124,30,32,'#fff')}${lab('夷洲',121.1,23.9,18,'#8a6a3b')}
@@ -548,11 +571,12 @@ const BG={
     <path id="rivGlow" d="${S(RIV)}" fill="none" stroke="#fff36b" stroke-width="30" stroke-linecap="round" stroke-linejoin="round" opacity="0" style="transition:opacity .6s"/>
     <path d="${S(RIV)}" fill="none" stroke="#1f73b7" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
     <g font-size="30" font-weight="900"><rect x="${+X(106)-48}" y="${+Y(32.3)+8}" width="96" height="42" rx="21" fill="#1f73b7" stroke="#fff" stroke-width="3"/><text x="${X(106)}" y="${+Y(32.3)+39}" fill="#fff" text-anchor="middle">長江</text></g>
+    <g id="jz" opacity="0" style="transition:opacity .8s"><path d="${P(JING)}" fill="none" stroke="#2e8b57" stroke-width="6" stroke-linejoin="round"/>${lab('荊州',111.9,27.7,34,'#1f6b40','stroke="#fff" stroke-width="6" paint-order="stroke"')}</g>
     <g id="compass" font-size="24" font-weight="900" fill="#2b2420"><text x="1200" y="100" text-anchor="middle">北</text><path d="M1200 110V170M1190 125L1200 110L1210 125" stroke="#2b2420" stroke-width="4" fill="none"/><text x="1200" y="198" text-anchor="middle">南</text></g>
     <g id="lN" opacity="0" style="transition:opacity .6s"><rect x="120" y="70" width="300" height="76" rx="14" fill="#fff" stroke="#2f5d9e" stroke-width="4"/><text x="270" y="102" font-size="24" font-weight="900" fill="#2f5d9e" text-anchor="middle">北方：平地多</text><text x="270" y="133" font-size="22" font-weight="700" fill="#2b2420" text-anchor="middle">士兵騎馬打仗</text></g>
     <g id="lS" opacity="0" style="transition:opacity .6s"><rect x="560" y="470" width="330" height="76" rx="14" fill="#fff" stroke="#c0392b" stroke-width="4"/><text x="725" y="502" font-size="24" font-weight="900" fill="#c0392b" text-anchor="middle">南方：河流湖泊多</text><text x="725" y="533" font-size="22" font-weight="700" fill="#2b2420" text-anchor="middle">士兵坐船打仗</text></g>
     <g id="star" opacity="0" style="transition:opacity .6s" transform="translate(${+X(113.9)-560} ${+Y(29.8)-430})"><circle cx="560" cy="430" r="30" fill="#ffcf3a" stroke="#2b2420" stroke-width="4"><animate attributeName="r" values="26;34;26" dur="1.2s" repeatCount="indefinite"/></circle><path d="M560 450q-18 -16 -6 -36q4 10 10 8q-4 -14 8 -26q6 20 8 30q8 -6 6 -16q14 18 -6 40Z" fill="#e8472b"/><rect x="510" y="466" width="100" height="40" rx="10" fill="#2b2420"/><text x="560" y="495" font-size="26" font-weight="900" fill="#fff" text-anchor="middle">赤壁</text></g>
-    <g id="three" opacity="0" style="transition:opacity .8s" font-size="76" font-weight="900" fill="#fff" stroke="#2b2420" stroke-width="3" text-anchor="middle"><text x="${X(112)}" y="${Y(36.3)}">魏</text><text x="${X(103)}" y="${Y(27.3)}">蜀</text><text x="${X(116.3)}" y="${Y(26.5)}">吳</text></g>
+    <g id="three" opacity="0" style="transition:opacity .8s" font-size="76" font-weight="900" fill="#fff" stroke="#2b2420" stroke-width="3" text-anchor="middle"><text x="${X(112)}" y="${Y(36.3)}">魏</text><text x="${X(106.6)}" y="${Y(26.6)}">蜀</text><text x="${X(116.3)}" y="${Y(26.5)}">吳</text></g>
     <text x="1260" y="710" font-size="18" fill="#2b2420" opacity=".6" text-anchor="end">示意圖</text></svg>`;})(),
   paper:`<svg viewBox="0 0 1280 720" preserveAspectRatio="none"><rect width="1280" height="720" fill="#e9dcc0"/></svg>`,
   title:`<svg viewBox="0 0 1280 720" preserveAspectRatio="none"><defs><linearGradient id="sk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff9a5a"/><stop offset=".55" stop-color="#ffcf7a"/><stop offset=".56" stop-color="#3f7ea6"/><stop offset="1" stop-color="#244e6e"/></linearGradient></defs><rect width="1280" height="720" fill="url(#sk)"/>${waves(470,'#6aa6c9')}${waves(560,'#6aa6c9')}${waves(650,'#6aa6c9')}</svg>`,
@@ -639,7 +663,7 @@ function readScene(P,title,fs=36){
 }
 async function summary(text,html,my){
   panel(`<div class="card" style="text-align:center"><span class="tag">${text}</span><p class="q" style="font-size:44px;margin:18px 0;line-height:1.5">${html}</p></div>`);
-  sfx('fanfare');await speak(text+'：'+html.replace(/<[^>]+>/g,''));guard(my);
+  sfx('fanfare');speak(text+'：'+html.replace(/<[^>]+>/g,''));
   await nextClick(my);panelOff();
 }
 async function endCard(n,learned,next,my){
@@ -877,11 +901,11 @@ async function sPang(my){
 async function sPlay6(my){
   setBg('china');setBgmMood('calm');
   const MX=l=>(l-96.5)*44+20, MY=a=>(42.5-a)*30+54;
-  on('mN');on('mE');show('caocao',{x:MX(116.5),y:MY(36.2),w:110});show('sunquan',{x:MX(118),y:MY(25.6),w:110});
+  on('mN');on('mE');on('mW');show('caocao',{x:MX(116.5),y:MY(36.2),w:110});show('sunquan',{x:MX(118),y:MY(25.6),w:110});show('liubei',{x:MX(103),y:MY(27.6),w:110});
   await narr('赤壁一戰之後，孫權<b>鞏固</b>了江南——把長江南邊守得更穩了。',my);
-  on('mM');show('liubei',{x:MX(111.6),y:MY(26),w:100});
+  on('mM');on('jz');anim('liubei','bounce');
   await narr('劉備也趁這個機會，占領了<b>荊州</b>大部分的地方。',my,{sfx:'pop'});
-  off('mM');on('mW');on('three');show('liubei',{x:MX(103),y:MY(29.3),w:100});
+  on('three');
   const ding=fx(`<svg class="ding" style="left:1080px;top:205px" width="150" height="142" viewBox="0 0 200 190"><path d="M30 60H170L160 130Q100 150 40 130Z" fill="#c9a04a" stroke="#2b2420" stroke-width="5"/><path d="M50 60Q50 30 70 30M150 60Q150 30 130 30" fill="none" stroke="#2b2420" stroke-width="6"/><path d="M55 132L40 180M100 142V185M145 132L160 180" stroke="#2b2420" stroke-width="10" stroke-linecap="round"/><text x="100" y="112" font-size="34" font-weight="900" text-anchor="middle" fill="#2b2420">鼎</text></svg>`);
   sfx('fanfare');
   await narr('從此，曹操、孫權和劉備<b>三足鼎立</b>：就像「鼎」有三隻腳，三邊各站一邊，誰也吃不掉誰。',my);
@@ -927,13 +951,13 @@ async function sSort(my){
     guard(my);hideTurn();
   }
   $('sq').textContent='全部排好了！這就是〈火燒連環船〉的故事！';sfx('fanfare');
-  await speak('全部排好了！');guard(my);
+  speak('全部排好了！');
   await nextClick(my);
   p.querySelector('.spool').style.display='none';p.querySelector('.slabel').style.display='none';
   for(let k=0;k<SEGS.length;k++){const sl=$('slot'+k);sl.classList.add('big');sl.innerHTML=`<span class="sn">${k+1}</span>${cardHTML(k)}`;}
   // read the whole story in order, highlighting each slot
-  for(let k=0;k<SEGS.length;k++){const sl=$('slot'+k);sl.classList.add('now');await speak(SEGS[k]);guard(my);sl.classList.remove('now');}
-  await nextClick(my);panelOff();
+  let reading=true;(async()=>{for(let k=0;k<SEGS.length&&reading&&my===RUN;k++){const sl=$('slot'+k);sl.classList.add('now');await speak(SEGS[k]);sl.classList.remove('now');}})();
+  await nextClick(my);reading=false;panelOff();
 }
 const css2=document.createElement('style');css2.textContent=`
 .sortwrap{width:100%;max-width:1240px;background:var(--paper);border:5px solid var(--ink);border-radius:22px;padding:10px 16px 14px;box-shadow:0 8px 0 rgba(0,0,0,.25)}
@@ -997,7 +1021,7 @@ $('bMenu').onclick=()=>{$('menu').classList.toggle('on');sfx('click');};
 buildMenu();
 async function go(i){
   RUN++;const my=RUN;try{speechSynthesis.cancel()}catch(e){}
-  clearActors();capOff();panelOff();hideTurn();$('nextBtn').style.display='none';
+  clearActors();capOff();panelOff();hideTurn();$('nextBtn').style.display=$('prevBtn').style.display='none';HIST=[];hidePast();
   const sc=SCENES[i]; if(sc.lesson)LESSON=sc.lesson;
   $('sec').textContent=(sc.lesson?'第 '+sc.lesson+' 節｜':'')+sc.name;
   try{await sc.run(my);guard(my);
@@ -1022,15 +1046,17 @@ async function sMap(my){
   await narr('長江<b style="color:#c0392b">南邊</b>、靠海這邊，是孫權的<b>吳國</b>。',my);
   on('lS');sfx('pop');
   await narr('南方河流、湖泊很多，士兵很會<b>坐船</b>，在水上打仗。',my);
-  off('lS');on('mM');show('liubei',{x:MX(111.6),y:MY(26),w:100});
-  await narr('<b style="color:#2e8b57">劉備</b>兵很少，只有長江中間這一小塊。他和孫權<b>聯手</b>，一起對抗曹操。',my);
+  off('lS');on('mW');show('liubei',{x:MX(103),y:MY(27.6),w:110});
+  await narr('長江<b style="color:#2e8b57">西邊</b>，是劉備的地盤。他的兵很少。',my,{sfx:'pop'});
+  await narr('曹操的大軍往南打，想消滅劉備和孫權。所以劉備和孫權<b>聯手</b>，一起對抗曹操。',my,{sfx:'drum'});
   on('star');sfx('drum');
   await narr('兩邊就在長江邊的<b>赤壁</b>打了一仗，這就是<b>赤壁之戰</b>。',my);
   mood('caocao','hurt');anim('caocao','shake');sfx('no');
   await narr('曹操的士兵是北方人，<b>不習慣坐船</b>，船一搖晃就頭暈想吐——這是曹軍的<b>弱點</b>！',my);
-  mood('caocao',null);off('star');off('lN');off('lS');off('mM');on('mW');on('three');sfx('fanfare');
-  show('liubei',{x:MX(103),y:MY(29.3),w:100});show('caocao',{x:MX(116.5),y:MY(36.2),w:110});show('sunquan',{x:MX(119.5),y:MY(27.6),w:110});
-  await narr('赤壁之戰以後，三邊各佔一塊地，變成<b>三國鼎立</b>：曹操這邊叫<b>魏</b>，劉備到西邊建立<b>蜀</b>，孫權叫<b>吳</b>。',my);
+  mood('caocao',null);off('star');off('lN');on('mM');on('jz');sfx('pop');
+  await narr('赤壁之戰以後，劉備多占了<b style="color:#2e8b57">荊州</b>大部分的地方。',my);
+  on('three');sfx('fanfare');
+  await narr('三邊各佔一塊地，變成<b>三國鼎立</b>：曹操這邊叫<b>魏</b>，劉備叫<b>蜀</b>，孫權叫<b>吳</b>。',my);
 }
 async function sStart(my){
   setBg('title');setBgmMood('calm');
@@ -1240,7 +1266,7 @@ async function sSum1(my){
   await choose('黃蓋被罰打幾下軍棍？',[{t:'五下',fb:'再找找課文第三句。'},{t:'一百下',fb:'再找找課文第三句。'},{t:'五十下',ok:true,fb:'對！五十下軍棍。'}],my);
   await choose('曹操為什麼接受黃蓋投降？',[{t:'因為確認黃蓋真的被打了',ok:true,fb:'對！消息屬實，曹操就相信了。'},{t:'因為黃蓋送他禮物',fb:'課文最後一句說，曹操確認了什麼？'},{t:'因為周瑜叫他接受',fb:'周瑜是敵人喔。'}],my);
   const p=panel(`<div class="card" style="text-align:center"><span class="tag">意義段一 段意</span><p class="q" style="font-size:44px;margin:18px 0">黃蓋用<span style="color:#c0392b">苦肉計</span>，<br>假裝向曹操<span style="color:#2f5d9e">投降</span>，曹操相信了。</p></div>`);
-  sfx('fanfare');await speak('意義段一的段意：黃蓋用苦肉計，假裝向曹操投降，曹操相信了。');guard(my);
+  sfx('fanfare');speak('意義段一的段意：黃蓋用苦肉計，假裝向曹操投降，曹操相信了。');
   await nextClick(my);panelOff();
 }
 
