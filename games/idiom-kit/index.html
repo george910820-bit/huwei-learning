@@ -1,0 +1,1349 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>成語小教室｜成語教材包</title>
+<meta name="claude:search" content="國小資源班的成語教材包網頁。老師課前從成語庫（依版本、年級、課次）勾選今天要上的成語，上課時每個成語先看四格漫畫讓學生演戲，再點上排成語猜答案，接著看解答頁的意思與例句，最後統整複習。圓圓Q版卡通人物、有音效與背景音樂。">
+<style>
+:root{--ink:#3b2a22;--paper:#f3e9d6;--cream:#fffaf0;--gold:#f3b23c;--red:#d64545;--green:#2e8b57;--font:'Noto Sans TC','Microsoft JhengHei','PingFang TC','Heiti TC',sans-serif}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:#2b2420;overflow:hidden;font-family:var(--font);color:#2a2420;-webkit-user-select:none;user-select:none}
+#wrap{position:fixed;inset:0;display:flex;align-items:center;justify-content:center}
+#stage{position:relative;width:1280px;height:720px;background:var(--paper);overflow:hidden;transform-origin:center center;flex:none}
+button{font-family:var(--font);cursor:pointer}
+.screen{position:absolute;inset:0;display:none}
+.screen.on{display:block}
+
+/* ---------- setup ---------- */
+#setup{background:linear-gradient(#fbe3c2,#f3e9d6 40%)}
+#addBtn{position:absolute;right:40px;top:40px;font-size:22px;font-weight:800;padding:8px 18px;border-radius:14px;border:4px solid var(--ink);background:#fff;box-shadow:0 4px 0 var(--ink)}
+.title{position:absolute;left:40px;top:22px;font-size:54px;font-weight:900;letter-spacing:6px;color:var(--ink)}
+.subtitle{position:absolute;left:44px;top:96px;font-size:24px;font-weight:700;color:#7a5a3e}
+.lib{position:absolute;left:40px;top:142px;width:800px;height:548px;background:var(--cream);border:5px solid var(--ink);border-radius:24px;padding:12px 18px;overflow:hidden}
+.lib{display:flex;flex-direction:column}
+.step{display:flex;align-items:center;gap:8px;font-size:20px;font-weight:900;margin:0 0 5px}
+.step small{font-size:20px;color:#7a5a3e;margin-left:8px}
+.sn{display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:50%;background:var(--ink);color:#fff;font-size:20px}
+.vers{display:flex;gap:12px;margin-bottom:8px}
+.ver{flex:1;display:flex;flex-direction:column;align-items:center;gap:0;padding:3px 6px;border:4px solid var(--ink);border-radius:16px;background:#fff;color:var(--ink)}
+.ver b{font-size:22px}.ver small{font-size:14px;color:#7a5a3e}
+.ver.on{background:var(--ink);color:#fff}.ver.on small{color:#f3e0c4}
+.gt{display:flex;flex-wrap:nowrap;gap:6px;align-items:center;padding:5px 10px;border:3px dashed #b9a98f;border-radius:16px;margin-bottom:8px}
+.gbtn{font-size:19px;font-weight:800;padding:5px 9px;white-space:nowrap;border-radius:12px;border:3px solid var(--ink);background:#fff;color:var(--ink)}
+.gbtn.on{background:var(--gold)}
+.gbtn.none{opacity:.45;border-style:dashed}
+.gbtn.none.on{opacity:1}
+.sep{width:3px;height:34px;background:#b9a98f;border-radius:2px;margin:0 4px}
+.lessons{flex:1;overflow-y:auto;min-height:0}
+.ltabs{display:flex;gap:10px;margin-bottom:8px;padding-top:6px;overflow-x:auto;flex:none}
+.ltab{flex:none;display:flex;flex-direction:column;align-items:flex-start;gap:0;padding:3px 14px;border:3px solid var(--ink);border-radius:14px;background:#fff;color:var(--ink);position:relative}
+.ltab b{font-size:20px}.ltab small{font-size:15px;color:#7a5a3e;max-width:220px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ltab.on{background:var(--gold)}
+.badge{position:absolute;top:-10px;right:-8px;background:var(--green);color:#fff;font-size:14px;font-weight:800;padding:1px 8px;border-radius:99px}
+.lesson .sn{width:30px;height:30px;font-size:18px}
+.lcnt{font-size:18px;color:#7a5a3e;font-weight:700}
+.emptyL{font-size:22px;color:#7a5a3e;line-height:1.7;padding:16px;border:3px dashed #cbb8a0;border-radius:16px;text-align:center}
+.lib h3{margin:0 0 10px;font-size:24px}
+.lesson{border:3px solid #d9c3a3;border-radius:18px;padding:8px 12px;background:#fff;flex:1;min-height:0;overflow-y:auto}
+.lesson .lhead{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.lesson .src{font-size:22px;font-weight:900}
+.lesson .ltitle{font-size:22px;font-weight:700;color:#7a5a3e}
+.lesson .all{margin-left:auto;font-size:20px;font-weight:800;border:3px solid var(--ink);border-radius:12px;background:#fff6d6;padding:6px 14px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.chip{font-size:24px;font-weight:900;letter-spacing:2px;padding:4px 12px;border-radius:16px;border:4px solid #cbb8a0;background:#fff;color:#8a7a6a;transition:transform .12s}
+.chip.sel{border-color:var(--ink);background:#ffe27a;color:var(--ink)}
+.chip.sel::before{content:'✔ ';font-size:22px}
+.chip:active{transform:scale(.94)}
+.side{position:absolute;left:870px;top:142px;width:370px;height:548px;background:var(--cream);border:5px solid var(--ink);border-radius:24px;padding:18px 20px;display:flex;flex-direction:column}
+.side h3{margin:0 0 10px;font-size:26px}
+#todayList{flex:1;overflow-y:auto;display:flex;flex-direction:column;gap:8px}
+#todayList .t{font-size:22px;font-weight:900;letter-spacing:3px;padding:4px 14px;border-radius:12px;border:3px solid var(--ink)}
+#todayList .empty{font-size:22px;color:#8a7a6a;line-height:1.6}
+.big{font-size:32px;font-weight:900;padding:10px 20px;border-radius:20px;border:5px solid var(--ink);background:var(--gold);box-shadow:0 6px 0 var(--ink);margin-top:12px}
+.big:disabled{background:#ddd;color:#999;box-shadow:none;cursor:not-allowed}
+.big:not(:disabled):active{transform:translateY(4px);box-shadow:0 2px 0 var(--ink)}
+.toggles{display:flex;gap:8px;margin-top:10px}
+.tog{flex:1;font-size:17px;font-weight:800;padding:8px 4px;border-radius:14px;border:3px solid var(--ink);background:#fff;white-space:nowrap}
+
+/* ---------- lesson ---------- */
+#lesson{background:var(--paper)}
+#row{position:absolute;left:16px;right:16px;top:12px;height:64px;display:flex;gap:12px;justify-content:center}
+.pill{flex:1;max-width:200px;font-size:30px;font-weight:900;letter-spacing:3px;border-radius:18px;border:4px solid transparent;transition:transform .15s,opacity .2s,filter .2s;white-space:nowrap;padding:0 6px}
+.pill.click{cursor:pointer;box-shadow:0 5px 0 rgba(59,42,34,.35)}
+.pill.click:hover{transform:translateY(-3px)}
+.pill.cur{border-color:var(--ink);transform:scale(1.06)}
+.pill.dim{opacity:.38;filter:saturate(.5)}
+.pill.wrong{animation:shake .45s;border-color:var(--red)}
+.pill.right{border-color:var(--green);box-shadow:0 0 0 6px #b7f0c8}
+@keyframes shake{0%,100%{transform:translateX(0)}20%{transform:translateX(-10px)}40%{transform:translateX(10px)}60%{transform:translateX(-7px)}80%{transform:translateX(7px)}}
+#body{position:absolute;left:0;right:0;top:88px;height:566px}
+.comic{position:absolute;left:20px;top:0;height:566px;cursor:zoom-in}
+.comic svg{height:566px;width:auto;display:block}
+.rp{position:absolute;left:790px;right:20px;top:0;bottom:0;display:flex;flex-direction:column;gap:14px}
+.card{background:var(--cream);border:4px solid var(--ink);border-radius:22px;padding:14px 18px}
+.card h4{margin:0 0 8px;font-size:28px;font-weight:900;display:flex;align-items:center;gap:10px}
+.num{display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:50%;background:var(--ink);color:#fff;font-size:24px;flex:none}
+.card p{margin:0;font-size:24px;line-height:1.55;font-weight:600}
+.roles{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.role{font-size:24px;font-weight:900;padding:4px 14px;border-radius:99px;background:#fff;border:3px solid var(--ink)}
+#fb{min-height:60px;font-size:30px;font-weight:900;text-align:center;padding-top:8px}
+.ans-title{font-size:84px;font-weight:900;letter-spacing:10px;line-height:1.05;margin:2px 0 4px}
+.reveal{position:relative;border:4px solid var(--ink);border-radius:20px;background:#fff;padding:12px 16px;cursor:pointer;min-height:96px}
+.reveal .lab{display:inline-block;font-size:22px;font-weight:900;padding:2px 14px;border-radius:99px;margin-bottom:6px;letter-spacing:4px}
+.reveal .txt{font-size:30px;font-weight:800;line-height:1.5;transition:opacity .35s,transform .35s}
+.reveal.hide .txt{opacity:0;transform:translateY(10px)}
+.reveal .cover{position:absolute;inset:0;border-radius:16px;display:flex;align-items:center;justify-content:center;font-size:28px;font-weight:900;color:#7a5a3e;background:repeating-linear-gradient(45deg,#fff4dc 0 16px,#fbe9c4 16px 32px);transition:opacity .3s}
+.reveal:not(.hide) .cover{opacity:0;pointer-events:none}
+.hintbtn{align-self:flex-start;font-size:20px;font-weight:800;border:3px solid var(--ink);border-radius:12px;background:#fff;padding:4px 12px}
+#hint{font-size:22px;font-weight:700;color:#5a4a3e;line-height:1.5;display:none}
+.blank{display:inline-block;min-width:150px;border-bottom:4px solid currentColor;margin:0 4px}
+/* review */
+.rgrid{position:absolute;left:40px;right:40px;top:58px;bottom:10px;display:grid;grid-template-columns:repeat(3,1fr);grid-auto-rows:1fr;gap:16px}
+.rhead{position:absolute;left:40px;top:0;font-size:36px;font-weight:900}
+.rhead small{font-size:22px;color:#7a5a3e;margin-left:14px}
+.rall{position:absolute;right:40px;top:0;font-size:22px;font-weight:800;border:3px solid var(--ink);border-radius:14px;background:#fff;padding:6px 16px}
+.rcard{border:5px solid var(--ink);border-radius:22px;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:10px 16px;text-align:center;transition:transform .2s}
+.rcard:active{transform:scale(.97)}
+.rcard .n{font-size:46px;font-weight:900;letter-spacing:6px}
+.rcard .m{font-size:24px;font-weight:800;line-height:1.45;margin-top:6px;opacity:0;max-height:0;transition:opacity .35s}
+.rcard.open .m{opacity:1;max-height:200px}
+.rcard .tap{font-size:20px;font-weight:700;color:#7a5a3e;margin-top:6px}
+.rcard.open .tap{display:none}
+/* bottom bar */
+#bar{position:absolute;left:0;right:0;bottom:0;height:58px;background:var(--ink);display:flex;align-items:center;gap:10px;padding:0 16px}
+#bar button{font-size:20px;font-weight:800;padding:6px 14px;border-radius:12px;border:3px solid #fff;background:#4a3a32;color:#fff}
+#bar .sp{flex:1}
+#pageInfo{color:#fff;font-size:22px;font-weight:800}
+#bar #nextBtn{background:var(--gold);color:var(--ink);border-color:var(--gold);font-size:24px}
+/* add dialog */
+#addDlg{position:absolute;inset:0;background:rgba(43,36,32,.7);display:none;align-items:center;justify-content:center;z-index:50}
+#addDlg.on{display:flex}
+.dlg{width:760px;background:var(--cream);border:5px solid var(--ink);border-radius:24px;padding:22px 28px}
+.dlg h3{margin:0 0 8px;font-size:32px}
+.dlg p{font-size:22px;line-height:1.6;margin:6px 0}
+.dlg .small{font-size:19px;color:#7a5a3e}
+.dlg textarea{width:100%;height:200px;font-family:var(--font);font-size:22px;line-height:1.5;border:3px solid var(--ink);border-radius:14px;padding:10px 14px;resize:none;background:#fff;-webkit-user-select:text;user-select:text}
+.dbtn{display:flex;gap:12px;justify-content:flex-end;margin-top:10px}
+.dbtn button{font-size:22px;font-weight:800;padding:8px 20px;border-radius:14px;border:3px solid var(--ink);background:#fff}
+.dbtn #copyTpl{background:var(--gold)}
+/* zoom + celebrate */
+#zoom{position:absolute;inset:0;background:rgba(43,36,32,.82);display:none;align-items:center;justify-content:center;z-index:30;cursor:zoom-out}
+#zoom.on{display:flex}
+#zoom svg{width:1000px;height:auto;border-radius:20px}
+#zoom .zt{position:absolute;bottom:18px;color:#fff;font-size:22px;font-weight:800}
+#cele{position:absolute;inset:0;pointer-events:none;z-index:40;display:none;align-items:center;justify-content:center}
+#cele.on{display:flex}
+#cele .msg{white-space:nowrap;font-size:110px;font-weight:900;color:#fff;-webkit-text-stroke:6px var(--ink);paint-order:stroke;animation:pop .6s cubic-bezier(.2,1.6,.4,1)}
+@keyframes pop{from{transform:scale(.3);opacity:0}to{transform:scale(1);opacity:1}}
+.conf{position:absolute;width:16px;height:24px;border-radius:4px;animation:fall 1.4s ease-in forwards}
+@keyframes fall{from{transform:translateY(-60px) rotate(0)}to{transform:translateY(800px) rotate(720deg)}}
+</style>
+</head>
+<body>
+<div id="wrap"><div id="stage">
+
+  <!-- ===== 課前：選成語 ===== -->
+  <div id="setup" class="screen on">
+    <div class="title">成語小教室</div>
+    <div class="subtitle">成語教材包｜課前先選版本、年級學期和課次，勾選今天要上的成語，再按「開始上課」</div>
+    <button id="addBtn">➕ 怎麼新增成語？</button>
+    <div class="lib" id="lib"></div>
+    <div class="side">
+      <h3>今天要上 <span id="cnt">0</span> 個成語</h3>
+      <div id="todayList"></div>
+      <div class="toggles"><button class="tog" id="clearBtn">清空</button><button class="tog bgmBtn">🎵 音樂：開</button><button class="tog sfxBtn">🔊 音效：開</button></div>
+      <button class="big" id="startBtn" disabled>開始上課 ▶</button>
+
+    </div>
+  </div>
+
+  <!-- ===== 上課 ===== -->
+  <div id="lesson" class="screen">
+    <div id="row"></div>
+    <div id="body"></div>
+    <div id="bar">
+      <button id="homeBtn">🏠 選成語</button>
+      <button class="bgmBtn">🎵 音樂：開</button>
+      <button class="sfxBtn">🔊 音效：開</button>
+      <span class="sp"></span>
+      <span id="pageInfo"></span>
+      <span class="sp"></span>
+      <button id="prevBtn">◀ 上一頁</button>
+      <button id="nextBtn">下一頁 ▶</button>
+    </div>
+  </div>
+
+  <div id="addDlg"><div class="dlg">
+    <h3>➕ 新增成語</h3>
+    <p>四格漫畫要由 Claude 畫，所以新增成語請在 Claude 對話裡貼上這段，填好版本、年級、課次和成語：</p>
+    <textarea id="addTpl" readonly>成語教材包新增成語：
+版本：＿＿（康軒／南一／翰林）
+年級：＿年級＿學期
+課次：第＿課〈＿＿＿〉
+成語：＿＿＿＿、＿＿＿＿、＿＿＿＿</textarea>
+    <p class="small">Claude 畫好後會更新這個網頁，連結不變，原本的成語都會保留。</p>
+    <div class="dbtn"><button id="copyTpl">📋 複製這段文字</button><button id="closeDlg">關閉</button></div>
+  </div></div>
+  <div id="zoom"></div>
+  <div id="cele"></div>
+</div></div>
+
+<script>
+// ===== 圓圓Q版人物（沿用《火燒連環船》畫風：2 頭身、深咖啡粗外框、大眼睛、角色色貼紙邊、名牌）=====
+// 座標：原點在兩腳中間的地面，往上是負 y。
+const LINE = '#3b2a22', LW = 3.6;
+let _uid = 0;
+const FONT = "'Noto Sans TC','Noto Sans CJK TC','Microsoft JhengHei','PingFang TC',sans-serif";
+
+function shade(hex, k) {
+  let c = hex.replace('#', ''); if (c.length === 3) c = c.split('').map(x => x + x).join('');
+  let r = parseInt(c.slice(0, 2), 16), g = parseInt(c.slice(2, 4), 16), b = parseInt(c.slice(4, 6), 16);
+  const f = v => k < 1 ? Math.round(v * k) : Math.round(v + (255 - v) * (k - 1));
+  return '#' + [f(r), f(g), f(b)].map(v => Math.max(0, Math.min(255, v)).toString(16).padStart(2, '0')).join('');
+}
+const L = (fill, w = LW) => `fill="${fill}" stroke="${LINE}" stroke-width="${w}" stroke-linejoin="round" stroke-linecap="round"`;
+const LN = (col, w) => `fill="none" stroke="${col}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"`;
+const P = pts => pts.map(p => p.map(v => +v.toFixed(1)).join(',')).join(' ');
+
+const PEOPLE = {
+  boy:     { name: '弟弟', tagC: '#2f6fb0', skin: '#f6d9bd', hair: 'short', hairC: '#2a1f1a', shirt: '#ffffff', bottom: 'shorts', bottomC: '#34507f', collar: '#2f6fb0' },
+  boy2:    { name: '小明', tagC: '#2f6fb0', skin: '#f3cfae', hair: 'spiky', hairC: '#2a1f1a', shirt: '#ffffff', bottom: 'shorts', bottomC: '#34507f', collar: '#2f6fb0' },
+  girl:    { name: '小美', tagC: '#c0392b', skin: '#f8dcc4', hair: 'bob', hairC: '#3a2a22', shirt: '#ffffff', bottom: 'skirt', bottomC: '#c2475b', collar: '#c0392b' },
+  girl2:   { name: '小華', tagC: '#d35400', skin: '#f6d6b8', hair: 'pony', hairC: '#4a3122', shirt: '#ffffff', bottom: 'skirt', bottomC: '#c2475b', collar: '#d35400' },
+  sister:  { name: '妹妹', tagC: '#e0679a', skin: '#f8dcc4', hair: 'pony', hairC: '#3a2a22', shirt: '#ffd6e4', bottom: 'skirt', bottomC: '#e0679a', small: true },
+  mom:     { name: '媽媽', tagC: '#2e8b57', skin: '#f8dcc4', hair: 'bun', hairC: '#4a3122', shirt: '#f2a7b8', sleeve: 'long', bottom: 'longskirt', bottomC: '#6b5b95', apron: '#fce9a8', adult: true },
+  dad:     { name: '爸爸', tagC: '#2e8b57', skin: '#f0c9a6', hair: 'short', hairC: '#1f1a17', shirt: '#6fa8dc', sleeve: 'long', bottom: 'pants', bottomC: '#5a4a3e', adult: true },
+  doctor:  { name: '醫生', tagC: '#16a085', skin: '#f6d9bd', hair: 'short', hairC: '#2a1f1a', shirt: '#ffffff', sleeve: 'long', bottom: 'pants', bottomC: '#5c7a9c', adult: true, glasses: true, coat: true },
+  teacher: { name: '老師', tagC: '#8a5f0a', skin: '#f6d9bd', hair: 'bob', hairC: '#3a2a22', shirt: '#9bc7a4', sleeve: 'long', bottom: 'longskirt', bottomC: '#4e5a80', adult: true },
+  princess:{ name: '小美', tagC: '#c0392b', skin: '#f8dcc4', hair: 'bob', hairC: '#3a2a22', shirt: '#ffc8dd', sleeve: 'long', bottom: 'longskirt', bottomC: '#ff8fb8', crown: true },
+  grandma: { name: '奶奶', tagC: '#7a5ab8', skin: '#f3d3b4', hair: 'bun', hairC: '#d4d0d8', shirt: '#b79ad9', sleeve: 'long', bottom: 'longskirt', bottomC: '#6b5b95', adult: true, old: true, glasses: true },
+};
+
+// 手臂姿勢（右手；左手自動鏡射）。點從肩膀出發。
+const ARMS = {
+  down:     [[34, -132], [46, -104], [48, -80]],
+  hold:     [[34, -132], [36, -104], [14, -96]],
+  holdwide: [[34, -132], [52, -112], [52, -92]],
+  up:       [[34, -132], [58, -160], [64, -192]],
+  give:     [[34, -132], [66, -122], [96, -118]],
+  link:     [[34, -132], [60, -110], [86, -100]],
+  hip:      [[34, -132], [58, -110], [38, -90]],
+  point:    [[34, -132], [70, -146], [104, -156]],
+  mouth:    [[34, -132], [40, -110], [16, -158]],
+  wave:     [[34, -132], [64, -146], [70, -180]],
+  stop:     [[34, -132], [70, -140], [92, -150]],
+  press:    [[34, -132], [40, -100], [26, -66]],
+  head:     [[34, -132], [70, -170], [44, -212]],
+  grab:     [[34, -132], [64, -124], [86, -132]],
+};
+
+const MOODS = {
+  happy:   { brow: 'normal', eye: 'normal', mouth: 'smile' },
+  joy:     { brow: 'normal', eye: 'calm', mouth: 'grin' },
+  talk:    { brow: 'normal', eye: 'normal', mouth: 'grin' },
+  nervous: { brow: 'worry', eye: 'normal', mouth: 'wobble', sweat: true },
+  shock:   { brow: 'worry', eye: 'big', mouth: 'shout', mark: '!' },
+  angry:   { brow: 'angry', eye: 'normal', mouth: 'teeth', vein: true },
+  shout:   { brow: 'angry', eye: 'normal', mouth: 'shout', vein: true },
+  sad:     { brow: 'worry', eye: 'normal', mouth: 'frown', tear: true },
+  sick:    { brow: 'worry', eye: 'calm', mouth: 'shout', sick: true },
+  think:   { brow: 'worry', eye: 'normal', mouth: 'flat', mark: '?' },
+  calm:    { brow: 'normal', eye: 'normal', mouth: 'flat' },
+  proud:   { brow: 'normal', eye: 'calm', mouth: 'smile' },
+  relief:  { brow: 'worry', eye: 'calm', mouth: 'smile', sweat: true },
+  oops:    { brow: 'worry', eye: 'normal', mouth: 'flat', sweat: true, mark: '?' },
+  effort:  { brow: 'angry', eye: 'calm', mouth: 'teeth', sweat: true },
+};
+
+function hairBack(c, cx, hy, r) {
+  if (c.hair === 'bob') return `<path d="M${cx - r * 1.05} ${hy - r * 0.1} Q ${cx - r * 1.12} ${hy + r * 0.75} ${cx - r * 0.72} ${hy + r * 0.82} L ${cx + r * 0.72} ${hy + r * 0.82} Q ${cx + r * 1.12} ${hy + r * 0.75} ${cx + r * 1.05} ${hy - r * 0.1} Z" ${L(c.hairC)}/>`;
+  if (c.hair === 'pony') return `<path d="M${cx + r * 0.7} ${hy - r * 0.55} Q ${cx + r * 1.7} ${hy - r * 0.5} ${cx + r * 1.35} ${hy + r * 0.55} Q ${cx + r * 1.2} ${hy - r * 0.05} ${cx + r * 0.8} ${hy - r * 0.1} Z" ${L(c.hairC)}/>`;
+  if (c.hair === 'bun') return `<circle cx="${cx}" cy="${hy - r * 1.02}" r="${r * 0.32}" ${L(c.hairC)}/>`;
+  return '';
+}
+
+function hairTop(c, cx, hy, r) {
+  if (c.hair === 'spiky') {
+    let d = `M${cx - r * 0.99} ${hy - r * 0.05}`;
+    const n = 9;
+    for (let i = 0; i <= n; i++) {
+      const a = Math.PI + Math.PI * i / n;
+      const R = (i % 2 ? 1.17 : 1.0) * r;
+      d += ` L ${(cx + Math.cos(a) * R).toFixed(1)} ${(hy - r * 0.05 + Math.sin(a) * R * 0.98).toFixed(1)}`;
+    }
+    d += ` L ${cx + r * 0.99} ${hy - r * 0.05} Q ${cx + r * 0.55} ${hy - r * 0.55} ${cx} ${hy - r * 0.48} Q ${cx - r * 0.55} ${hy - r * 0.55} ${cx - r * 0.99} ${hy - r * 0.05} Z`;
+    return `<path d="${d}" ${L(c.hairC)}/>`;
+  }
+  const fr = c.hair === 'bun' ? 0.62 : 0.5;
+  return `<path d="M${cx - r * 1.0} ${hy - r * 0.05} Q ${cx - r * 0.98} ${hy - r * 1.06} ${cx} ${hy - r * 1.06} Q ${cx + r * 0.98} ${hy - r * 1.06} ${cx + r * 1.0} ${hy - r * 0.05} Q ${cx + r * 0.7} ${hy - r * fr} ${cx + r * 0.15} ${hy - r * (fr - 0.02)} L ${cx} ${hy - r * (fr - 0.18)} L ${cx - r * 0.12} ${hy - r * (fr - 0.02)} Q ${cx - r * 0.7} ${hy - r * fr} ${cx - r * 1.0} ${hy - r * 0.05} Z" ${L(c.hairC)}/>`;
+}
+
+function faceSvg(c, m, cx, hy, r, look) {
+  const k = r / 60, ey = hy + 8 * k, ex = 21 * k, lx = look * 5 * k;
+  let o = '';
+  const browY = ey - 18 * k;
+  for (const d of [-1, 1]) {
+    const x = cx + d * ex + lx;
+    const bc = c.old ? '#9a9a9a' : '#1a1a1a';
+    if (m.brow === 'worry') o += `<path d="M${x - d * 12 * k} ${browY - 6 * k} L ${x + d * 10 * k} ${browY + 1 * k}" ${LN(bc, 4.6 * k)}/>`;
+    else if (m.brow === 'angry') o += `<path d="M${x - d * 12 * k} ${browY + 6 * k} L ${x + d * 12 * k} ${browY - 6 * k}" ${LN(bc, 6 * k)}/>`;
+    else o += `<path d="M${x - 10 * k} ${browY} Q ${x} ${browY - 6 * k} ${x + 10 * k} ${browY}" ${LN(bc, 3.8 * k)}/>`;
+    if (m.eye === 'calm' || (c.old && m.eye === 'normal')) o += `<path d="M${x - 9 * k} ${ey} Q ${x} ${ey - 8 * k} ${x + 9 * k} ${ey}" ${LN('#1a1a1a', 4 * k)}/>`;
+    else if (m.eye === 'big') o += `<ellipse cx="${x}" cy="${ey}" rx="${11 * k}" ry="${12 * k}" fill="#fff" stroke="#1a1a1a" stroke-width="${2.6 * k}"/><circle cx="${x}" cy="${ey}" r="${5 * k}" fill="#1a1a1a"/>`;
+    else o += `<ellipse cx="${x}" cy="${ey}" rx="${8 * k}" ry="${10 * k}" fill="#1a1a1a"/><circle cx="${x + 3 * k}" cy="${ey - 4 * k}" r="${3.2 * k}" fill="#fff"/><circle cx="${x - 3 * k}" cy="${ey + 4 * k}" r="${1.4 * k}" fill="#fff"/>`;
+    o += `<ellipse cx="${cx + d * 36 * k + lx}" cy="${ey + 16 * k}" rx="${8 * k}" ry="${4.5 * k}" fill="${m.sick ? '#e8594a' : '#f08a8a'}" opacity="${m.vein || m.sick ? 0.7 : 0.4}"/>`;
+  }
+  if (c.old) for (const d of [-1, 1]) o += `<path d="M${cx + d * 32 * k + lx} ${ey + 2 * k} l ${d * 6 * k} ${3 * k}" ${LN(shade(c.skin, 0.7), 2)}/>`;
+  o += `<path d="M${cx - 2 * k + lx} ${ey + 12 * k} Q ${cx + 1 * k + lx} ${ey + 15 * k} ${cx + 3 * k + lx} ${ey + 12 * k}" ${LN(shade(c.skin, 0.7), 2.4 * k)}/>`;
+  const mx = cx + lx, my = ey + 27 * k;
+  const mouths = {
+    smile: `<path d="M${mx - 9 * k} ${my - 2 * k} Q ${mx} ${my + 7 * k} ${mx + 9 * k} ${my - 2 * k}" ${LN('#6a2a20', 3.4 * k)}/>`,
+    grin: `<path d="M${mx - 11 * k} ${my - 3 * k} Q ${mx} ${my + 12 * k} ${mx + 11 * k} ${my - 3 * k} Z" fill="#8a2a24" stroke="#5a1a16" stroke-width="2"/><path d="M${mx - 8 * k} ${my - 1 * k} L ${mx + 8 * k} ${my - 1 * k}" ${LN('#fff', 3 * k)}/>`,
+    shout: `<ellipse cx="${mx}" cy="${my + 2 * k}" rx="${8 * k}" ry="${10 * k}" fill="#8a2a24" stroke="#5a1a16" stroke-width="2"/>`,
+    wobble: `<path d="M${mx - 11 * k} ${my + 2 * k} l ${5.5 * k} ${-4 * k} l ${5.5 * k} ${4 * k} l ${5.5 * k} ${-4 * k} l ${5.5 * k} ${4 * k}" ${LN('#6a2a20', 3.2 * k)}/>`,
+    flat: `<path d="M${mx - 8 * k} ${my} L ${mx + 8 * k} ${my}" ${LN('#6a2a20', 3.4 * k)}/>`,
+    frown: `<path d="M${mx - 9 * k} ${my + 4 * k} Q ${mx} ${my - 5 * k} ${mx + 9 * k} ${my + 4 * k}" ${LN('#6a2a20', 3.4 * k)}/>`,
+    teeth: `<rect x="${mx - 11 * k}" y="${my - 5 * k}" width="${22 * k}" height="${11 * k}" rx="${4 * k}" fill="#fff" stroke="#5a1a16" stroke-width="2"/><path d="M${mx - 11 * k} ${my + 0.5 * k} L ${mx + 11 * k} ${my + 0.5 * k}" stroke="#5a1a16" stroke-width="1.6"/>`,
+  };
+  o += mouths[m.mouth];
+  if (c.glasses) o += `<g fill="none" stroke="${LINE}" stroke-width="2.6"><circle cx="${cx - ex + lx}" cy="${ey}" r="${14 * k}"/><circle cx="${cx + ex + lx}" cy="${ey}" r="${14 * k}"/><path d="M${cx - ex + 14 * k + lx} ${ey} L ${cx + ex - 14 * k + lx} ${ey}"/></g>`;
+  if (m.sweat) o += `<path d="M${cx + r * 0.9} ${hy - r * 0.35} q ${-9 * k} ${15 * k} 0 ${20 * k} q ${9 * k} ${-5 * k} 0 ${-20 * k} Z" fill="#8fd0f2" stroke="${LINE}" stroke-width="2"/>`;
+  if (m.tear) o += `<path d="M${cx - ex + lx} ${ey + 12 * k} q ${-6 * k} ${12 * k} 0 ${16 * k} q ${6 * k} ${-4 * k} 0 ${-16 * k} Z" fill="#8fd0f2" stroke="${LINE}" stroke-width="2"/>`;
+  if (m.vein) o += `<g transform="translate(${cx + r * 0.62} ${hy - r * 0.62})" fill="none" stroke="#e0453a" stroke-width="4" stroke-linecap="round"><path d="M-10 -3 Q-4 -4 -3 -10"/><path d="M3 -10 Q4 -4 10 -3"/><path d="M10 3 Q4 4 3 10"/><path d="M-3 10 Q-4 4 -10 3"/></g>`;
+  return o;
+}
+
+function limb(pts, w, fill) {
+  return `<polyline points="${P(pts)}" ${LN(LINE, w + LW * 2)}/><polyline points="${P(pts)}" ${LN(fill, w)}/>`;
+}
+
+// opt: {who, x, y, s, mood, armL, armR, legs:'stand'|'tiptoe'|'walk'|'run', look:-1|0|1, tag, border, name, item, cane:'L'|'R', flip, tilt}
+function person(opt) {
+  const c = Object.assign({}, PEOPLE[opt.who]);
+  if (opt.name) c.name = opt.name;
+  const m = MOODS[opt.mood || 'happy'];
+  const id = 'p' + (++_uid);
+  const r = c.adult ? 54 : 58;
+  const tall = c.adult ? 1.22 : 1;
+  const hy = -200 * tall - (c.adult ? 6 : 0), cx = 0;
+  const y0 = -142 * tall;
+  const bw = 34, hw = 44;
+  let back = '', legs = '', body = '', arms = '', head = '', top = '';
+  back += hairBack(c, cx, hy, r);
+  // ---- legs ----
+  const shirtBottom = c.adult ? -96 * tall : -72;
+  const pants = c.bottom === 'pants';
+  const legTop = c.bottom === 'longskirt' ? -22 : pants ? shirtBottom + 4 : -56;
+  const lp = opt.legs || 'stand';
+  for (const d of [-1, 1]) {
+    let lx = d * 15, fy = -8, fx = d * 17, kx = null;
+    if (lp === 'walk') { fx = d * 24; if (d === 1) fy = -18; }
+    if (lp === 'run') { fx = d === 1 ? 40 : -34; fy = d === 1 ? -22 : -10; kx = d === 1 ? 34 : -22; }
+    if (lp === 'tiptoe') { fy = -12; }
+    if (lp === 'wide') { fx = d * 34; }
+    const pts = kx === null ? [[lx, legTop], [fx, fy]] : [[lx, legTop], [kx, (legTop + fy) / 2], [fx, fy]];
+    legs += limb(pts, pants ? 22 : 16, pants ? c.bottomC : c.skin);
+    if (!c.adult) legs += limb([[fx * 0.98, fy - 12], [fx, fy - 2]], 17, '#ffffff');
+    if (lp === 'tiptoe') legs += `<ellipse cx="${fx}" cy="${fy + 2}" rx="10" ry="12" ${L('#4a3a32')}/>`;
+    else legs += `<ellipse cx="${fx + d * 4}" cy="${fy + 2}" rx="16" ry="9" ${L('#4a3a32')}/>`;
+  }
+  // ---- body ----
+  body += `<path d="M${cx - bw} ${y0} Q ${cx - bw - 10} ${(y0 + shirtBottom) / 2} ${cx - bw - 6} ${shirtBottom} L ${cx + bw + 6} ${shirtBottom} Q ${cx + bw + 10} ${(y0 + shirtBottom) / 2} ${cx + bw} ${y0} Q ${cx} ${y0 - 12} ${cx - bw} ${y0} Z" ${L(c.shirt)}/>`;
+  if (c.bottom === 'shorts') body += `<path d="M${cx - bw - 6} ${shirtBottom - 6} L ${cx + bw + 6} ${shirtBottom - 6} L ${cx + bw + 8} ${-50} L ${cx + 4} ${-50} L ${cx} ${-62} L ${cx - 4} ${-50} L ${cx - bw - 8} ${-50} Z" ${L(c.bottomC)}/>`;
+  if (c.bottom === 'skirt') body += `<path d="M${cx - bw - 6} ${shirtBottom - 6} L ${cx + bw + 6} ${shirtBottom - 6} L ${cx + bw + 16} ${-46} Q ${cx} ${-40} ${cx - bw - 16} ${-46} Z" ${L(c.bottomC)}/>`;
+  if (c.bottom === 'longskirt') body += `<path d="M${cx - bw - 6} ${shirtBottom - 6} L ${cx + bw + 6} ${shirtBottom - 6} L ${cx + hw + 8} ${-18} Q ${cx} ${-12} ${cx - hw - 8} ${-18} Z" ${L(c.bottomC)}/>`;
+  if (pants) body += `<path d="M${cx - bw - 6} ${shirtBottom - 6} L ${cx + bw + 6} ${shirtBottom - 6} L ${cx + bw + 6} ${shirtBottom + 16} L ${cx - bw - 6} ${shirtBottom + 16} Z" ${L(c.bottomC)}/>`;
+  if (c.coat) body += `<path d="M${cx - bw - 4} ${y0 + 4} Q ${cx - bw - 12} ${shirtBottom} ${cx - bw - 8} ${shirtBottom + 34} L ${cx - 6} ${shirtBottom + 34} L ${cx - 4} ${y0 + 30} Z" ${L('#ffffff')}/><path d="M${cx + bw + 4} ${y0 + 4} Q ${cx + bw + 12} ${shirtBottom} ${cx + bw + 8} ${shirtBottom + 34} L ${cx + 6} ${shirtBottom + 34} L ${cx + 4} ${y0 + 30} Z" ${L('#ffffff')}/><path d="M${cx - 10} ${y0 - 2} L ${cx} ${y0 + 26} L ${cx + 10} ${y0 - 2} Z" ${L('#9fc8e8')}/>`
+    + `<path d="M${cx - 16} ${y0 - 2} C ${cx - 24} ${y0 + 40} ${cx + 24} ${y0 + 40} ${cx + 16} ${y0 - 2}" ${LN('#2c3e50', 4)}/><circle cx="${cx}" cy="${y0 + 36}" r="7" ${L('#9aa0a8', 3)}/>`;
+  if (c.apron) body += `<path d="M${cx - 22} ${y0 + 14} L ${cx + 22} ${y0 + 14} L ${cx + 30} ${-34} Q ${cx} ${-28} ${cx - 30} ${-34} Z" ${L(c.apron)}/><rect x="${cx - 14}" y="${shirtBottom + 6}" width="28" height="18" rx="4" ${L(shade(c.apron, 0.92))}/>`;
+  if (c.collar) body += `<path d="M${cx - 18} ${y0 - 4} L ${cx} ${y0 + 16} L ${cx + 18} ${y0 - 4}" ${L('#ffffff')}/><path d="M${cx - 5} ${y0 + 12} L ${cx} ${y0 + 34} L ${cx + 5} ${y0 + 12} Z" ${L(c.collar)}/>`;
+  else if (!c.coat) body += `<path d="M${cx - 14} ${y0 - 4} Q ${cx} ${y0 + 12} ${cx + 14} ${y0 - 4}" ${LN(LINE, LW)}/>`;
+  // ---- arms ----
+  const sy = (y0 + 10) - (-132);
+  const armPts = (name, d) => (ARMS[name] || ARMS.down).map(([x, y]) => [d * x, y + sy]);
+  const hands = [];
+  for (const [name, d] of [[opt.armL || 'down', -1], [opt.armR || 'down', 1]]) {
+    const p = armPts(name, d);
+    const long = c.sleeve === 'long' || c.coat;
+    const sleeveC = c.coat ? '#ffffff' : c.shirt;
+    arms += limb(p, 14, c.skin);
+    const sl = long ? [p[0], p[1], [p[1][0] + (p[2][0] - p[1][0]) * 0.75, p[1][1] + (p[2][1] - p[1][1]) * 0.75]]
+                    : [p[0], [p[0][0] + (p[1][0] - p[0][0]) * 0.5, p[0][1] + (p[1][1] - p[0][1]) * 0.5]];
+    arms += limb(sl, long ? 20 : 24, sleeveC);
+    hands.push(p[2]);
+  }
+  let caneSvg = '';
+  if (opt.cane) {
+    const h = opt.cane === 'L' ? hands[0] : hands[1];
+    caneSvg = `<path d="M${h[0]} ${h[1] - 8} L ${h[0] + (opt.cane === 'L' ? -6 : 6)} -4" ${LN(LINE, 11)}/><path d="M${h[0]} ${h[1] - 8} L ${h[0] + (opt.cane === 'L' ? -6 : 6)} -4" ${LN('#8a5a2e', 5)}/>`;
+  }
+  const handSvg = hands.map(([x, y]) => `<circle cx="${x}" cy="${y}" r="10.5" ${L(c.skin)}/>`).join('');
+  // ---- head ----
+  for (const d of [-1, 1]) head += `<ellipse cx="${cx + d * r * 0.96}" cy="${hy + 6}" rx="7" ry="9" ${L(c.skin)}/>`;
+  head += `<circle cx="${cx}" cy="${hy}" r="${r}" ${L(c.skin)}/>`;
+  head += faceSvg(c, m, cx, hy, r, opt.look || 0);
+  head += hairTop(c, cx, hy, r);
+  if (c.hair === 'bob') for (const d of [-1, 1]) head += `<path d="M${cx + d * r * 1.0} ${hy - r * 0.1} Q ${cx + d * r * 1.06} ${hy + r * 0.5} ${cx + d * r * 0.86} ${hy + r * 0.78}" ${LN(c.hairC, 10)}/>`;
+  if (c.crown) head += `<path d="M${cx - 30} ${hy - r * 0.92} L ${cx - 34} ${hy - r * 1.42} L ${cx - 15} ${hy - r * 1.18} L ${cx} ${hy - r * 1.52} L ${cx + 15} ${hy - r * 1.18} L ${cx + 34} ${hy - r * 1.42} L ${cx + 30} ${hy - r * 0.92} Z" ${L('#ffd447', 3)}/><circle cx="${cx}" cy="${hy - r * 1.1}" r="5" fill="#e0679a"/>`;
+  if (c.hair === 'pony') head += `<circle cx="${cx + r * 0.78}" cy="${hy - r * 0.42}" r="7" ${L('#e25c4b')}/>`;
+  if (m.mark === '!') top += `<g transform="translate(${cx + r * 1.15} ${hy - r * 0.95}) rotate(12)"><path d="M-7 -30 L7 -30 L4 4 L-4 4 Z" ${L('#ffd447', 3)}/><circle cx="0" cy="15" r="6" ${L('#ffd447', 3)}/></g>`;
+  if (m.mark === '?') top += `<g transform="translate(${cx + r * 1.15} ${hy - r * 0.95})"><path d="M-10 -12 C-10 -30 16 -32 16 -14 C16 -3 3 -2 3 9" ${LN(LINE, 12)}/><path d="M-10 -12 C-10 -30 16 -32 16 -14 C16 -3 3 -2 3 9" ${LN('#9b7bd8', 7)}/><circle cx="3" cy="23" r="6" ${L('#9b7bd8', 3)}/></g>`;
+  // ---- assemble ----
+  const shadow = `<ellipse cx="0" cy="0" rx="${hw + 10}" ry="9" fill="#000" opacity="0.12"/>`;
+  let defs = '', filt = '';
+  if (opt.border !== false) {
+    defs = `<filter id="fb${id}" x="-40%" y="-30%" width="180%" height="160%"><feMorphology in="SourceAlpha" operator="dilate" radius="3.5" result="d1"/><feMorphology in="SourceAlpha" operator="dilate" radius="9" result="d2"/><feFlood flood-color="${c.tagC}"/><feComposite in2="d2" operator="in" result="col"/><feFlood flood-color="#ffffff"/><feComposite in2="d1" operator="in" result="wh"/><feDropShadow in="col" dx="0" dy="3" stdDeviation="3" flood-color="#000" flood-opacity=".25" result="cols"/><feMerge><feMergeNode in="cols"/><feMergeNode in="wh"/><feMergeNode in="SourceGraphic"/></feMerge></filter>`;
+    filt = ` filter="url(#fb${id})"`;
+  }
+  let tag = '';
+  if (opt.tag !== false) {
+    const ty = hy - r - (c.hair === 'bun' ? r * 0.55 : c.hair === 'spiky' ? r * 0.35 : 0) - 22 + (opt.tagDy || 0);
+    const tw = c.name.length * 31 + 30;
+    const tx = opt.tagDx || 0;
+    tag = `<g><rect x="${tx - tw / 2}" y="${ty - 44}" width="${tw}" height="46" rx="23" fill="${c.tagC}" stroke="#fff" stroke-width="3"/><text x="${tx}" y="${ty - 10.5}" text-anchor="middle" font-size="30" font-weight="800" fill="#fff" font-family="${FONT}" letter-spacing="1">${c.name}</text></g>`;
+  }
+  const s = (opt.s || 1) * (c.small ? 0.78 : 1);
+  const flip = opt.flip ? 'scale(-1 1)' : '';
+  const tilt = opt.tilt ? `rotate(${opt.tilt})` : '';
+  return `<g transform="translate(${opt.x} ${opt.y}) scale(${s})"><defs>${defs}</defs>${shadow}<g${filt}><g transform="${tilt} ${flip}">${back}${legs}${body}${caneSvg}${arms}${opt.item || ''}${handSvg}${head}${top}</g></g>${tag}</g>`;
+}
+
+// ---------- 對話框 ----------
+function bubble(x, y, w, h, tx, ty, text, fs = 30, kind = 'say') {
+  const bx = Math.max(x + 24, Math.min(x + w - 24, tx));
+  const by = ty > y + h ? y + h : y;
+  const lines = text.split('\n');
+  let t = '';
+  lines.forEach((ln, i) => {
+    const yy = y + h / 2 + (i - (lines.length - 1) / 2) * fs * 1.25 + fs * 0.36;
+    t += `<text x="${x + w / 2}" y="${yy}" text-anchor="middle" font-size="${fs}" font-weight="800" fill="#2a2420" font-family="${FONT}">${ln}</text>`;
+  });
+  let tail;
+  if (kind === 'think') {
+    const mx = (bx + tx) / 2, my = (by + ty) / 2;
+    tail = `<circle cx="${tx}" cy="${ty}" r="6" ${L('#fff', 3)}/><circle cx="${mx}" cy="${my}" r="10" ${L('#fff', 3)}/>`;
+    return tail + `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${h / 2}" ${L('#ffffff', 3.4)} stroke-dasharray="2 7"/>` + t;
+  }
+  tail = `<path d="M${bx - 14} ${by} L ${tx} ${ty} L ${bx + 14} ${by} Z" ${L('#ffffff', 3.4)}/>`;
+  const cover = `<path d="M${bx - 12} ${by} L ${bx + 12} ${by}" stroke="#fff" stroke-width="6"/>`;
+  const fill = kind === 'shout' ? '#fff6c8' : '#ffffff';
+  return tail.replace('#ffffff', fill) + `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${Math.min(h / 2, 26)}" ${L(fill, 3.4)}/>` + cover.replace('#fff"', fill + '"') + t;
+}
+
+
+
+// ===== 場景與道具（600×450 一格）=====
+const PW = 600, PH = 450;
+
+function sky(c = '#cfe9f8', h = 330) { return `<rect width="${PW}" height="${h}" fill="${c}"/>`; }
+function ground(y, c, line = true) { return `<rect y="${y}" width="${PW}" height="${PH - y}" fill="${c}"/>` + (line ? `<line x1="0" y1="${y}" x2="${PW}" y2="${y}" stroke="${LINE}" stroke-width="3"/>` : ''); }
+function cloudP(x, y, s = 1) { return `<path transform="translate(${x} ${y}) scale(${s})" d="M-60,20 C-80,20 -80,-8 -56,-8 C-54,-34 -16,-40 -6,-18 C4,-42 48,-38 46,-8 C70,-10 72,20 50,20 Z" fill="#fff"/>`; }
+function win(x, y, w = 150, h = 120) { return `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="8" ${L('#cfe9f8')}/><line x1="${x + w / 2}" y1="${y}" x2="${x + w / 2}" y2="${y + h}" stroke="${LINE}" stroke-width="3.6"/>`; }
+function label(x, y, text, fill = '#fff', col = '#2a2420', fs = 24) {
+  const w = text.length * fs + 24;
+  return `<rect x="${x - w / 2}" y="${y - fs * 0.85}" width="${w}" height="${fs * 1.4}" rx="8" ${L(fill, 3)}/><text x="${x}" y="${y + fs * 0.28}" text-anchor="middle" font-size="${fs}" font-weight="800" fill="${col}" font-family="${FONT}">${text}</text>`;
+}
+
+// --- 室內 ---
+function bgKitchen(table) {
+  let o = `<rect width="${PW}" height="${PH}" fill="#fbefd9"/>` + ground(330, '#e2c79b') + win(40, 70);
+  if (table !== undefined) o += tableP(table, 300);
+  return o;
+}
+function tableP(x, y, w = 190) { return `<rect x="${x}" y="${y}" width="${w}" height="22" rx="6" ${L('#b98552')}/><rect x="${x + 18}" y="${y + 20}" width="18" height="${430 - y}" ${L('#9a6b43')}/><rect x="${x + w - 36}" y="${y + 20}" width="18" height="${430 - y}" ${L('#9a6b43')}/>`; }
+function bgHome() { return `<rect width="${PW}" height="${PH}" fill="#fdf1dc"/>` + ground(330, '#d9b98e') + win(400, 60, 150, 120) + `<rect x="30" y="200" width="170" height="130" rx="14" ${L('#8fb8d9')}/><rect x="30" y="245" width="170" height="40" rx="10" ${L('#a9cbe6')}/>`; }
+function bgClinic() {
+  return `<rect width="${PW}" height="${PH}" fill="#eaf6f2"/>` + ground(330, '#cfe0d6')
+    + `<g transform="translate(520 80)"><rect x="-34" y="-34" width="68" height="68" rx="14" ${L('#ffffff')}/><path d="M-10 -24 h20 v14 h14 v20 h-14 v14 h-20 v-14 h-14 v-20 h14 Z" fill="#e25c4b"/></g>`;
+}
+function bowl(x, y, s = 1, steam = true) {
+  let o = `<g transform="translate(${x} ${y}) scale(${s})"><path d="M-46 -4 Q-43 34 0 37 Q43 34 46 -4 Z" ${L('#ffffff')}/><path d="M-43 9 Q0 22 43 9" ${LN('#5c8fd6', 5)}/><ellipse cx="0" cy="-4" rx="46" ry="9" ${L('#e9a441')}/>`;
+  if (steam) for (const dx of [-18, 0, 18]) o += `<path d="M${dx} -20 q-8 -10 0 -20 q8 -10 0 -20" ${LN('#b9c3cf', 4.5)}/>`;
+  return o + '</g>';
+}
+function toyCar(x, y) { return `<g transform="translate(${x} ${y})"><rect x="-30" y="-22" width="60" height="22" rx="8" ${L('#e25c4b')}/><rect x="-16" y="-36" width="30" height="16" rx="5" ${L('#9ed0ee')}/><circle cx="-17" cy="2" r="8" fill="${LINE}"/><circle cx="17" cy="2" r="8" fill="${LINE}"/></g>`; }
+function shake(x, y, w) { return `<path d="M${x - w} ${y} q-12 14 0 28 M${x - w - 14} ${y - 8} q-14 22 0 44 M${x + w} ${y} q12 14 0 28 M${x + w + 14} ${y - 8} q14 22 0 44" ${LN(LINE, 4)}/>`; }
+
+// --- 街道 ---
+function bgStreet() {
+  let o = sky() + cloudP(470, 60, 0.8);
+  const houses = [[0, 150, 140, '#f4d6b0', '#c0583f'], [150, 120, 130, '#dfe8c9', '#6b8e4e'], [290, 160, 140, '#f6e0e6', '#b0506a'], [440, 130, 160, '#e4dcf2', '#6b5b95']];
+  for (const [x, top, w, wall, roof] of houses) {
+    o += `<rect x="${x + 6}" y="${top}" width="${w - 12}" height="${330 - top}" ${L(wall)}/><path d="M${x} ${top + 4} L ${x + w / 2} ${top - 40} L ${x + w} ${top + 4} Z" ${L(roof)}/>`
+      + `<rect x="${x + 22}" y="${top + 30}" width="34" height="34" rx="4" ${L('#cfe9f8', 3)}/><rect x="${x + w - 56}" y="${top + 30}" width="34" height="34" rx="4" ${L('#cfe9f8', 3)}/>`;
+  }
+  return o + ground(330, '#d9d2c5') + `<rect y="330" width="${PW}" height="14" fill="#bfb6a6"/>`;
+}
+function dog(x, y, s = 1, flip = false, bark = true) {
+  const sx = flip ? -s : s;
+  let o = `<g transform="translate(${x} ${y}) scale(${sx} ${s})">`
+    + `<path d="M-50 -40 C-80 -60 -84 -90 -70 -98" ${LN(LINE, 15)}/><path d="M-50 -40 C-80 -60 -84 -90 -70 -98" ${LN('#c58a4e', 8)}/>`
+    + [-44, -20, 20, 42].map(lx => `<rect x="${lx - 9}" y="-30" width="18" height="34" rx="8" ${L('#b07640')}/>`).join('')
+    + `<ellipse cx="0" cy="-40" rx="60" ry="32" ${L('#c58a4e')}/><ellipse cx="-4" cy="-30" rx="32" ry="15" fill="#e8c49a"/>`
+    + `<circle cx="58" cy="-80" r="36" ${L('#c58a4e')}/>`
+    + `<path d="M34 -108 C22 -138 44 -142 54 -114 Z" ${L('#7a4f27')}/><path d="M78 -112 C90 -140 104 -132 92 -106 Z" ${L('#7a4f27')}/>`
+    + `<ellipse cx="86" cy="-64" rx="24" ry="17" ${L('#e8c49a')}/><circle cx="104" cy="-70" r="7" fill="${LINE}"/>`
+    + `<path d="M72 -54 L104 -52 Q96 -34 82 -38 Z" ${L('#8a2a24', 3)}/><path d="M76 -54 l4 6 l4 -6 M90 -53 l3 6 l4 -6" fill="#fff" stroke="${LINE}" stroke-width="1.5"/>`
+    + `<path d="M48 -98 L66 -90" ${LN('#1a1a1a', 5)}/><circle cx="62" cy="-84" r="5" fill="#1a1a1a"/>`;
+  if (bark) o += `<path d="M120 -86 L144 -98 M124 -64 L150 -64 M120 -42 L144 -30" ${LN(LINE, 5)}/>`;
+  return o + '</g>';
+}
+function barrier(x, y, s = 1) {
+  let o = `<g transform="translate(${x} ${y}) scale(${s})"><ellipse cx="0" cy="-6" rx="96" ry="22" ${L('#6b4f3a')}/><ellipse cx="0" cy="-10" rx="76" ry="14" fill="#4a3426"/>`
+    + `<rect x="-90" y="-110" width="12" height="104" ${L('#8a8f9c')}/><rect x="78" y="-110" width="12" height="104" ${L('#8a8f9c')}/>`
+    + `<rect x="-100" y="-104" width="200" height="34" rx="4" ${L('#ffffff')}/>`;
+  for (let i = 0; i < 5; i++) o += `<path d="M${-92 + i * 40} -100 l 22 0 l -18 26 l -22 0 Z" fill="#f2b33d"/>`;
+  o += `<path d="M120 -4 L 136 -70 L 152 -4 Z" ${L('#f28a3d')}/><rect x="126" y="-40" width="20" height="10" fill="#fff"/>`;
+  return o + '</g>';
+}
+function xArrow(x, y, dir) {
+  return `<g transform="translate(${x} ${y}) scale(${dir} 1)"><path d="M-44 -12 L8 -12 L8 -30 L46 0 L8 30 L8 12 L-44 12 Z" ${L('#f3b23c')}/></g>`
+    + `<g transform="translate(${x - dir * 4} ${y})"><circle r="22" ${L('#fff', 3)}/><path d="M-10 -10 L10 10 M10 -10 L-10 10" ${LN('#d64545', 7)}/></g>`;
+}
+
+// --- 露營 ---
+function bgCamp() {
+  let o = sky('#cfe9f8', 300) + cloudP(120, 60, 0.8)
+    + `<path d="M0 260 L120 150 L230 240 L360 120 L480 230 L600 160 L600 300 L0 300 Z" fill="#a9c7b5"/>`
+    + ground(300, '#9fd18b', false) + `<path d="M0 300 L600 300" stroke="${LINE}" stroke-width="3"/>`;
+  for (const [tx, ty, s] of [[40, 300, 1], [560, 300, 0.9]]) o += `<g transform="translate(${tx} ${ty}) scale(${s})"><rect x="-8" y="-60" width="16" height="60" ${L('#8a5a2e')}/><path d="M-44 -50 L0 -160 L44 -50 Z" ${L('#4f9a5a')}/></g>`;
+  return o;
+}
+function tent(x, y, up = true, s = 1) {
+  if (!up) return `<g transform="translate(${x} ${y}) scale(${s})"><path d="M-80 -4 Q-60 -40 0 -34 Q60 -40 80 -4 Z" ${L('#f28a3d')}/><path d="M-50 -20 Q0 -30 50 -20" ${LN('#c96a26', 4)}/>`
+    + `<path d="M-120 -6 L-20 -14 M-118 2 L-30 -4" ${LN(LINE, 8)}/><path d="M-120 -6 L-20 -14 M-118 2 L-30 -4" ${LN('#bfc5cf', 4)}/></g>`;
+  return `<g transform="translate(${x} ${y}) scale(${s})"><path d="M-110 0 L0 -150 L110 0 Z" ${L('#f28a3d')}/><path d="M-24 0 L0 -96 L24 0 Z" ${L('#8a3f12')}/><path d="M0 -150 L0 0" ${LN(LINE, 3)}/>`
+    + `<path d="M-110 0 l-22 6 M110 0 l22 6" ${LN(LINE, 4)}/><path d="M-132 6 l0 -14 M132 6 l0 -14" ${LN('#8a8f9c', 6)}/></g>`;
+}
+function backpack(x, y, s = 1) { return `<g transform="translate(${x} ${y}) scale(${s})"><rect x="-40" y="-80" width="80" height="80" rx="18" ${L('#3e7cc0')}/><rect x="-26" y="-44" width="52" height="30" rx="8" ${L('#5e98d8')}/><path d="M-30 -80 Q0 -110 30 -80" ${LN(LINE, 9)}/><path d="M-30 -80 Q0 -110 30 -80" ${LN('#3e7cc0', 4)}/></g>`; }
+function noTool(x, y, s = 1) {
+  return `<g transform="translate(${x} ${y}) scale(${s})"><circle r="52" ${L('#ffffff')}/>`
+    + `<g transform="rotate(-35)"><rect x="-5" y="-10" width="10" height="52" rx="4" ${L('#b07640', 3)}/><rect x="-24" y="-30" width="48" height="20" rx="4" ${L('#8a8f9c', 3)}/></g>`
+    + `<circle r="44" fill="none" stroke="#d64545" stroke-width="9"/><path d="M-31 -31 L31 31" ${LN('#d64545', 9)}/></g>`;
+}
+function stake(x, y, h = 30) { return `<path d="M${x} ${y - h} L ${x} ${y}" ${LN(LINE, 10)}/><path d="M${x} ${y - h} L ${x} ${y}" ${LN('#bfc5cf', 5)}/>`; }
+
+// --- 看醫生 ---
+function bottle(x, y, col, icon, state, s = 1) {
+  const op = state === 'no' ? 0.45 : 1;
+  let o = `<g transform="translate(${x} ${y}) scale(${s})" opacity="${op}"><rect x="-26" y="-74" width="52" height="18" rx="5" ${L('#fff', 3)}/><rect x="-32" y="-58" width="64" height="86" rx="14" ${L(col, 3.4)}/><rect x="-22" y="-40" width="44" height="46" rx="8" ${L('#fff', 2.4)}/>`;
+  if (icon === 'cough') o += `<g transform="translate(0 -17)"><path d="M-13 8 C-21 8 -21 -4 -13 -4 C-13 -14 1 -16 3 -8 C9 -16 21 -10 17 0 C23 2 21 10 15 10 Z" ${L('#bfe3f5', 2)}/></g>`;
+  if (icon === 'tummy') o += `<g transform="translate(0 -17)"><circle r="14" ${L('#f6d9bd', 2)}/><path d="M-6 0 q6 -8 12 0" ${LN(LINE, 2.5)}/></g>`;
+  if (icon === 'band') o += `<g transform="translate(0 -17) rotate(-35)"><rect x="-18" y="-7" width="36" height="14" rx="7" ${L('#f2c6a0', 2)}/><rect x="-6" y="-7" width="12" height="14" fill="#e8a87c"/></g>`;
+  if (state === 'yes') o += `<g transform="translate(26 -70)"><circle r="20" ${L('#2e8b57', 3)}/><path d="M-9 0 L-2 8 L10 -8" ${LN('#fff', 5)}/></g>`;
+  if (state === 'no') o += `<g transform="translate(26 -70)"><circle r="18" ${L('#fff', 3)}/><path d="M-8 -8 L8 8 M8 -8 L-8 8" ${LN('#d64545', 5)}/></g>`;
+  return o + '</g>';
+}
+function coughCloud(x, y, s = 1) { return `<g transform="translate(${x} ${y}) scale(${s})"><path d="M-30 16 C-46 16 -46 -6 -30 -6 C-30 -26 -2 -30 4 -14 C14 -30 40 -20 34 0 C46 2 44 18 30 18 Z" ${L('#bfe3f5', 3)}/><circle cx="-10" cy="4" r="3.5" fill="${LINE}"/><circle cx="4" cy="4" r="3.5" fill="${LINE}"/><circle cx="18" cy="4" r="3.5" fill="${LINE}"/></g>`; }
+function bed(x, y) { return `<rect x="${x}" y="${y}" width="200" height="40" rx="10" ${L('#ffffff')}/><rect x="${x}" y="${y + 38}" width="200" height="16" ${L('#8fb8d9')}/>`; }
+
+// --- 馬路 ---
+function bgCross(green = true) {
+  let o = sky('#d8e8f5', 260) + cloudP(130, 70, 0.8);
+  for (const [bx, bw, bh, col] of [[0, 140, 170, '#e9d8f2'], [150, 120, 210, '#d9cbea'], [280, 150, 150, '#efe3d2'], [440, 160, 190, '#e1d6ee']]) {
+    o += `<rect x="${bx + 4}" y="${260 - bh}" width="${bw - 8}" height="${bh}" ${L(col, 3)}/>`;
+    for (let r = 0; r < Math.floor(bh / 60); r++) for (let c = 0; c < Math.floor(bw / 46); c++) o += `<rect x="${bx + 18 + c * 42}" y="${260 - bh + 18 + r * 56}" width="22" height="30" rx="3" ${L('#fff', 2)}/>`;
+  }
+  o += `<rect y="256" width="${PW}" height="40" ${L('#d7d2ca', 3)}/><rect y="294" width="${PW}" height="160" fill="#6f7480"/>`;
+  for (let i = 0; i < 7; i++) o += `<rect x="${-30 + i * 96}" y="320" width="58" height="140" rx="4" fill="#f7f5f0" transform="skewX(-10)"/>`;
+  o += `<rect x="560" y="120" width="12" height="140" ${L('#5b6170', 3)}/><rect x="534" y="70" width="64" height="90" rx="10" fill="${LINE}"/><rect x="542" y="78" width="48" height="34" rx="6" fill="${green ? '#2b2f3a' : '#e25c4b'}"/><rect x="542" y="118" width="48" height="34" rx="6" fill="${green ? '#20392b' : '#2b2f3a'}"/>`;
+  if (green) o += `<g transform="translate(566 142) scale(.8)" fill="none" stroke="#3dba6a" stroke-width="6" stroke-linecap="round"><circle cx="0" cy="-24" r="5" fill="#3dba6a"/><path d="M0 -16 L-3 4 L-10 18 M-3 4 L6 18 M-2 -12 L-12 -2 M-2 -12 L9 -4"/></g>`;
+  return o;
+}
+
+// --- 操場 ---
+function bgYard() {
+  let o = sky('#cfe9f8', 320) + cloudP(480, 60, 0.9)
+    + `<rect x="0" y="180" width="600" height="140" fill="#f4e3c3"/><rect x="0" y="170" width="600" height="16" fill="#d9824a"/>`;
+  for (let i = 0; i < 6; i++) o += `<rect x="${24 + i * 98}" y="205" width="54" height="48" rx="4" ${L('#9ed0ee', 3)}/>`;
+  return o + ground(320, '#e9c99a');
+}
+function ball(x, y, r = 30) { return `<g transform="translate(${x} ${y})"><circle r="${r}" ${L('#e8823f')}/><path d="M${-r} 0 L${r} 0 M0 ${-r} L0 ${r} M${-r * 0.7} ${-r * 0.7} Q${-r * 0.25} 0 ${-r * 0.7} ${r * 0.7} M${r * 0.7} ${-r * 0.7} Q${r * 0.25} 0 ${r * 0.7} ${r * 0.7}" ${LN(LINE, 3)}/></g>`; }
+function bolt(x, y, s = 1) { return `<path transform="translate(${x} ${y}) scale(${s})" d="M-10 -60 L22 -60 L6 -14 L28 -14 L-14 62 L-2 8 L-24 8 Z" ${L('#ffd447', 4)}/>`; }
+function sparks(x, y) { return `<path d="M${x - 50} ${y - 20} l14 10 l-12 12 l16 10 M${x + 50} ${y - 20} l-14 10 l12 12 l-16 10" ${LN('#e0453a', 5)}/>`; }
+function speed(x, y, dir = 1) { return `<path d="M${x} ${y} l${-dir * 50} 0 M${x + dir * 8} ${y + 20} l${-dir * 40} 0 M${x} ${y + 40} l${-dir * 50} 0" ${LN('#9aa0a8', 6)}/>`; }
+
+
+// ===== 第十一課新增 =====
+// --- 海 ---
+function bgSea(state = 'calm') {
+  const skyC = { calm: '#cfe9f8', wind: '#a9b8c8', storm: '#5f6e84' }[state];
+  let o = sky(skyC, 300);
+  if (state === 'calm') o += `<circle cx="520" cy="70" r="38" ${L('#ffd866', 3)}/>` + cloudP(160, 70, 0.8);
+  else o += [[120, 60], [330, 50], [520, 80]].map(([x, y]) => `<path transform="translate(${x} ${y}) scale(${state === 'storm' ? 1.2 : 1})" d="M-60,20 C-80,20 -80,-8 -56,-8 C-54,-34 -16,-40 -6,-18 C4,-42 48,-38 46,-8 C70,-10 72,20 50,20 Z" fill="${state === 'storm' ? '#3f4a5c' : '#7f8ea0'}"/>`).join('');
+  o += `<rect y="250" width="${PW}" height="200" fill="${state === 'storm' ? '#2f5f8a' : '#4f9fd6'}"/>`;
+  const amp = { calm: 8, wind: 18, storm: 30 }[state];
+  for (let r = 0; r < 4; r++) {
+    let d = `M0 ${270 + r * 50}`;
+    for (let x = 0; x <= 600; x += 60) d += ` q15 ${-amp} 30 0 q15 ${amp} 30 0`;
+    o += `<path d="${d}" ${LN('#e8f6ff', 4)}/>`;
+  }
+  if (state !== 'calm') o += `<path d="M40 120 l60 -6 M60 150 l70 -8 M430 130 l70 -8 M450 160 l60 -6" ${LN('#e8eef4', 5)}/>`;
+  if (state === 'storm') { for (let i = 0; i < 18; i++) { const x = (i * 71) % 600, y = 20 + (i * 53) % 220; o += `<path d="M${x} ${y} l-10 26" ${LN('#cfe0f0', 3)}/>`; } }
+  return o;
+}
+function boat(x, y, s = 1) {
+  return `<g transform="translate(${x} ${y}) scale(${s})"><path d="M-200 -30 L200 -30 L160 40 L-160 40 Z" ${L('#ffffff')}/><path d="M-196 -12 L196 -12" ${LN('#e25c4b', 10)}/>`
+    + `<path d="M-190 -30 L-190 -70 M190 -30 L190 -70 M-190 -66 L190 -66" ${LN(LINE, 7)}/><path d="M-190 -66 L190 -66" ${LN('#c99a62', 3)}/>`
+    + [-120, -40, 40, 120].map(px => `<path d="M${px} -30 L${px} -66" ${LN(LINE, 4)}/>`).join('') + `<circle cx="120" cy="8" r="12" ${L('#9ed0ee', 3)}/><circle cx="-120" cy="8" r="12" ${L('#9ed0ee', 3)}/></g>`;
+}
+function bigWave(x, y, s = 1, flip = false) {
+  return `<g transform="translate(${x} ${y}) scale(${flip ? -s : s} ${s})"><path d="M-160 60 C-150 -40 -60 -150 40 -140 C110 -134 140 -80 110 -50 C90 -80 50 -86 30 -60 C10 -30 40 0 80 10 C40 40 -40 60 -160 60 Z" ${L('#3a7fc0')}/>`
+    + `<path d="M40 -140 C110 -134 140 -80 110 -50 C96 -70 70 -78 52 -66" ${LN('#ffffff', 9)}/><circle cx="120" cy="-60" r="8" fill="#fff"/><circle cx="96" cy="-104" r="6" fill="#fff"/></g>`;
+}
+function bgDock() { return sky('#cfe9f8', 300) + `<circle cx="520" cy="70" r="36" ${L('#ffd866', 3)}/>` + `<rect y="230" width="${PW}" height="80" fill="#4f9fd6"/>` + ground(300, '#c9a27a') + [80, 240, 400, 560].map(px => `<rect x="${px - 8}" y="300" width="16" height="150" ${L('#9a6b43', 3)}/>`).join('') + [0, 1, 2, 3, 4].map(i => `<line x1="0" y1="${330 + i * 25}" x2="600" y2="${330 + i * 25}" stroke="#a5825e" stroke-width="3"/>`).join(''); }
+
+// --- 舞台 ---
+function bgStage(spot = false) {
+  let o = `<rect width="${PW}" height="${PH}" fill="#5a2330"/>` + ground(330, '#b98552');
+  o += `<path d="M0 0 L120 0 Q90 160 110 340 L0 340 Z" ${L('#b0283c')}/><path d="M600 0 L480 0 Q510 160 490 340 L600 340 Z" ${L('#b0283c')}/><path d="M0 0 L600 0 L600 40 Q300 70 0 40 Z" ${L('#c9364b')}/>`;
+  if (spot) o += `<path d="M260 0 L340 0 L460 420 L140 420 Z" fill="#fff6c8" opacity=".35"/>`;
+  return o;
+}
+function audience(y, n = 7, hearts = false) {
+  let o = '';
+  for (let i = 0; i < n; i++) { const x = 40 + i * (520 / (n - 1)); o += `<circle cx="${x}" cy="${y}" r="30" fill="#2a1f1a"/><ellipse cx="${x}" cy="${y + 40}" rx="40" ry="22" fill="#2a1f1a"/>`; if (hearts && i % 2 === 0) o += heart(x + 12, y - 48, 0.7); }
+  return o;
+}
+function heart(x, y, s = 1) { return `<path transform="translate(${x} ${y}) scale(${s})" d="M0 10 C-26 -8 -14 -30 0 -16 C14 -30 26 -8 0 10 Z" ${L('#ff6f91', 3)}/>`; }
+function clap(x, y) { return `<path d="M${x} ${y} l-14 -14 M${x + 10} ${y - 4} l0 -20 M${x + 20} ${y} l14 -14" ${LN('#ffd447', 5)}/>`; }
+
+// --- 溪流 ---
+function bgStream() {
+  let o = sky('#cfe9f8', 220) + `<path d="M0 200 L90 110 L190 190 L300 90 L420 180 L520 100 L600 170 L600 230 L0 230 Z" fill="#8fbf9a"/>`;
+  for (const [tx, s] of [[30, 1], [570, 0.9], [470, 0.7]]) o += `<g transform="translate(${tx} 230) scale(${s})"><rect x="-8" y="-60" width="16" height="60" ${L('#8a5a2e')}/><path d="M-44 -50 L0 -160 L44 -50 Z" ${L('#4f9a5a')}/></g>`;
+  o += `<rect y="228" width="${PW}" height="222" fill="#9fd18b"/><path d="M0 300 C150 280 450 280 600 300 L600 370 C450 350 150 350 0 370 Z" ${L('#6fb8e6')}/>`;
+  o += `<path d="M40 320 q20 -6 40 0 M200 336 q20 -6 40 0 M420 318 q20 -6 40 0" ${LN('#e8f6ff', 4)}/>`;
+  return o;
+}
+function stone(x, y, w = 70, bad = false) { return `<ellipse cx="${x}" cy="${y}" rx="${w / 2}" ry="14" ${L(bad ? '#a89a8a' : '#9aa0a8')}/><path d="M${x - w / 4} ${y - 5} q${w / 4} -6 ${w / 2} 0" ${LN('#c3c8ce', 4)}/>`; }
+function okMark(x, y, ok) { return ok ? `<g transform="translate(${x} ${y})"><circle r="18" ${L('#2e8b57', 3)}/><path d="M-8 0 L-2 7 L9 -7" ${LN('#fff', 5)}/></g>` : `<g transform="translate(${x} ${y})"><circle r="18" ${L('#fff', 3)}/><path d="M-7 -7 L7 7 M7 -7 L-7 7" ${LN('#d64545', 5)}/></g>`; }
+function stick(x1, y1, x2, y2) { return `<path d="M${x1} ${y1} L${x2} ${y2}" ${LN(LINE, 10)}/><path d="M${x1} ${y1} L${x2} ${y2}" ${LN('#a6763f', 5)}/>`; }
+
+// --- 積木 ---
+const BLK = ['#e25c4b', '#3e7cc0', '#f3b23c', '#4f9a5a', '#9b7bd8'];
+function blocks(x, y, n = 5, fallen = false) {
+  let o = '';
+  for (let i = 0; i < n; i++) {
+    const c = BLK[i % BLK.length];
+    if (!fallen) o += `<rect x="${x - 30}" y="${y - (i + 1) * 40}" width="60" height="40" rx="5" ${L(c)}/>`;
+    else { const px = x - 120 + i * 58 + (i % 2) * 10, py = y - 20 - (i % 3) * 6, r = (i * 37) % 60 - 30; o += `<rect x="-28" y="-18" width="56" height="36" rx="5" transform="translate(${px} ${py}) rotate(${r})" ${L(c)}/>`; }
+  }
+  return o;
+}
+function fallingBlocks(x, y) {
+  return [0, 1, 2, 3, 4].map(i => `<rect x="-28" y="-18" width="56" height="36" rx="5" transform="translate(${x + i * 18} ${y - i * 42}) rotate(${i * 14})" ${L(BLK[i])}/>`).join('')
+    + `<path d="M${x + 110} ${y - 170} l16 -12 M${x + 118} ${y - 130} l20 -2 M${x + 112} ${y - 92} l16 10" ${LN(LINE, 5)}/>`;
+}
+
+// --- 操場跑道 ---
+function bgTrack() {
+  let o = sky('#cfe9f8', 220) + cloudP(460, 70, 0.8) + `<rect y="200" width="${PW}" height="40" fill="#9fd18b"/>`;
+  o += `<rect y="238" width="${PW}" height="212" fill="#d9644a"/>`;
+  for (let i = 0; i < 4; i++) o += `<line x1="0" y1="${270 + i * 50}" x2="600" y2="${270 + i * 50}" stroke="#fff" stroke-width="4"/>`;
+  return o;
+}
+function wings(x, y, s = 1) {
+  const w = d => `<path transform="translate(${x + d * 14} ${y}) scale(${d * s} ${s})" d="M0 0 C14 -18 34 -22 44 -14 C34 -10 30 -4 36 0 C26 0 22 6 26 10 C14 10 6 6 0 0 Z" ${L('#ffffff', 2.6)}/>`;
+  return w(-1) + w(1);
+}
+function shoeBox(x, y) { return `<g transform="translate(${x} ${y})"><rect x="-40" y="-26" width="80" height="44" rx="6" ${L('#f28a3d')}/><rect x="-44" y="-34" width="88" height="14" rx="5" ${L('#f6a35c')}/><path d="M-10 -6 h20" ${LN('#fff', 5)}/></g>`; }
+function trophy(x, y, s = 1) { return `<g transform="translate(${x} ${y}) scale(${s})"><path d="M-26 -50 L26 -50 L22 -16 Q0 4 -22 -16 Z" ${L('#ffd447')}/><path d="M-26 -44 q-22 4 -12 22 q6 6 14 4 M26 -44 q22 4 12 22 q-6 6 -14 4" ${LN(LINE, 5)}/><rect x="-6" y="-8" width="12" height="16" ${L('#ffd447', 3)}/><rect x="-22" y="6" width="44" height="12" rx="3" ${L('#b07640', 3)}/></g>`; }
+function medal(x, y) { return `<g transform="translate(${x} ${y})"><path d="M-10 -34 L0 -10 L10 -34" ${LN('#e25c4b', 6)}/><circle r="14" ${L('#ffd447', 3)}/><text y="6" text-anchor="middle" font-size="16" font-weight="900" fill="${LINE}" font-family="${FONT}">1</text></g>`; }
+
+// --- 教室 ---
+function bgClass() {
+  let o = `<rect width="${PW}" height="${PH}" fill="#f4ecd8"/>` + ground(340, '#d9b98e');
+  o += `<rect x="70" y="40" width="300" height="150" rx="8" fill="#355e4c" stroke="#8a6a45" stroke-width="10"/>` + win(430, 60, 130, 120);
+  return o;
+}
+function desk(x, y = 330, w = 200) { return `<rect x="${x - w / 2}" y="${y}" width="${w}" height="20" rx="5" ${L('#c8955f')}/><rect x="${x - w / 2 + 12}" y="${y + 18}" width="14" height="${440 - y}" ${L('#8a8f9c', 3)}/><rect x="${x + w / 2 - 26}" y="${y + 18}" width="14" height="${440 - y}" ${L('#8a8f9c', 3)}/>`; }
+function eraser(x, y, ghost = false) {
+  if (ghost) return `<rect x="${x - 26}" y="${y - 16}" width="52" height="18" rx="4" fill="none" stroke="${LINE}" stroke-width="3" stroke-dasharray="6 6"/>`;
+  return `<rect x="${x - 26}" y="${y - 16}" width="52" height="18" rx="4" ${L('#ffffff', 3)}/><rect x="${x - 26}" y="${y - 16}" width="22" height="18" rx="4" ${L('#3e7cc0', 3)}/>`;
+}
+function qmark(x, y, s = 1) { return `<g transform="translate(${x} ${y}) scale(${s})"><path d="M-10 -12 C-10 -30 16 -32 16 -14 C16 -3 3 -2 3 9" ${LN(LINE, 12)}/><path d="M-10 -12 C-10 -30 16 -32 16 -14 C16 -3 3 -2 3 9" ${LN('#9b7bd8', 7)}/><circle cx="3" cy="23" r="6" ${L('#9b7bd8', 3)}/></g>`; }
+function sparkleP(x, y, s = 1) { return `<path transform="translate(${x} ${y}) scale(${s})" d="M0 -20 Q3 -3 20 0 Q3 3 0 20 Q-3 3 -20 0 Q-3 -3 0 -20 Z" ${L('#ffd447', 2.5)}/>`; }
+
+function bgHall() { let o = `<rect width="${PW}" height="${PH}" fill="#4a2a34"/><rect y="300" width="${PW}" height="150" fill="#6b3a44"/>`; for (let r = 0; r < 2; r++) for (let i = 0; i < 7; i++) o += `<rect x="${10 + i * 86}" y="${310 + r * 50}" width="70" height="40" rx="10" ${L('#b0283c', 3)}/>`; return o + `<path d="M0 0 L600 0 L600 30 Q300 56 0 30 Z" ${L('#c9364b')}/>`; }
+
+// ===== 成語庫：每個成語 = 出處 + 意思 + 例句 + 四格漫畫 =====
+// 新增成語：照下面格式加一筆，panels 放四格（每格 600×450）。
+const K = o => person(Object.assign({ s: 0.85, y: 415 }, o));
+
+const LIBRARY = [
+  // ---------------- 康軒 五上 第九課 ----------------
+  {
+    id: 'jintui', name: '進退維谷',
+    src: { ver: '康軒', grade: '五年級', term: '上學期', lesson: '第九課', title: '在挫折中成長' },
+    meaning: '往前走不行，往後退也不行，不知道該怎麼辦。',
+    example: ['小明前面有大狗擋路，後面的路又在施工，真是', '。'],
+    roles: ['小明', '大狗'],
+    hint: '「進退」是往前和往後；「谷」是山谷，比喻困難的處境。',
+    panels: [
+      () => bgStreet() + label(480, 300, '小華家 →', '#fff7d6')
+        + K({ who: 'boy2', x: 200, mood: 'happy', legs: 'walk', armL: 'down', armR: 'wave', look: 1 })
+        + bubble(250, 18, 230, 70, 252, 175, '快到小華家了！', 28),
+      () => bgStreet()
+        + K({ who: 'boy2', x: 150, mood: 'shock', armL: 'stop', armR: 'stop', look: 1 })
+        + dog(400, 420, 0.95, true)
+        + bubble(20, 18, 290, 70, 205, 180, '哇！大狗擋住路了！', 28)
+        + bubble(400, 110, 130, 62, 420, 290, '汪汪！', 30, 'shout'),
+      () => bgStreet() + barrier(170, 430, 0.95)
+        + K({ who: 'boy2', x: 440, mood: 'nervous', armL: 'mouth', armR: 'down', look: -1 })
+        + label(170, 300, '施工中', '#f3b23c', '#2a2420', 26)
+        + bubble(250, 14, 330, 70, 385, 185, '後面在施工，也不能走……', 26),
+      () => bgStreet() + barrier(40, 430, 0.75) + dog(560, 430, 0.7, true, false)
+        + K({ who: 'boy2', x: 300, mood: 'oops', armL: 'head', armR: 'down' })
+        + xArrow(140, 230, -1) + xArrow(460, 230, 1)
+        + bubble(110, 14, 380, 70, 240, 185, '前面不行，後面也不行……', 26),
+    ],
+  },
+  {
+    id: 'zhanzhan', name: '戰戰兢兢',
+    src: { ver: '康軒', grade: '五年級', term: '上學期', lesson: '第九課', title: '在挫折中成長' },
+    meaning: '因為害怕出錯，而非常小心謹慎的樣子。',
+    example: ['弟弟', '地端著一大碗熱湯，一步一步慢慢走，深怕打翻了。'],
+    roles: ['弟弟', '媽媽'],
+    hint: '「戰戰」是害怕得發抖；「兢兢」是小心謹慎。',
+    panels: [
+      () => bgKitchen() + `<rect x="470" y="210" width="130" height="120" ${L('#d6dde4')}/>`
+        + K({ who: 'boy', x: 190, mood: 'happy', armL: 'down', armR: 'give', look: 1 })
+        + K({ who: 'mom', x: 440, mood: 'happy', armR: 'give', flip: true })
+        + bowl(318, 285, 0.8)
+        + bubble(160, 14, 220, 88, 405, 190, '幫我把湯\n端到桌上喔！', 28)
+        + bubble(20, 24, 110, 64, 120, 190, '好！', 30),
+      () => bgKitchen()
+        + person({ who: 'boy', x: 280, y: 520, s: 1.25, mood: 'nervous', armL: 'holdwide', armR: 'holdwide', item: bowl(0, -100, 1.25) })
+        + bubble(390, 30, 190, 92, 360, 150, '好滿……\n好燙……', 28),
+      () => bgKitchen(400)
+        + K({ who: 'boy', x: 200, y: 412, mood: 'nervous', armL: 'holdwide', armR: 'holdwide', legs: 'tiptoe', look: 1, item: bowl(0, -104, 1.0) })
+        + shake(200, 300, 82) + toyCar(330, 424)
+        + bubble(300, 24, 280, 70, 250, 150, '小心……慢慢走……', 26),
+      () => bgKitchen(250) + bowl(345, 292, 0.8)
+        + K({ who: 'boy', x: 150, y: 412, mood: 'relief', armL: 'up', armR: 'up' })
+        + K({ who: 'mom', x: 500, y: 412, mood: 'joy', armR: 'wave', flip: true })
+        + bubble(14, 14, 250, 66, 95, 190, '呼～沒有打翻！', 26)
+        + bubble(290, 100, 140, 62, 455, 220, '好棒！', 28),
+    ],
+  },
+  {
+    id: 'chishou', name: '赤手空拳',
+    src: { ver: '康軒', grade: '五年級', term: '上學期', lesson: '第九課', title: '在挫折中成長' },
+    meaning: '手上沒有拿任何工具或武器，只靠一雙手。',
+    example: ['露營時忘了帶工具，爸爸', '就把帳篷搭好了。'],
+    roles: ['爸爸', '小明'],
+    hint: '「赤手」是空著手；「空拳」是拳頭裡什麼都沒有。',
+    panels: [
+      () => bgCamp() + tent(300, 420, false, 0.8) + backpack(500, 425, 0.9)
+        + K({ who: 'boy2', x: 130, mood: 'happy', armR: 'wave' })
+        + K({ who: 'dad', x: 410, mood: 'oops', armL: 'down', armR: 'give', look: 1 })
+        + bubble(170, 14, 250, 66, 350, 180, '咦？工具箱呢？', 28),
+      () => bgCamp() + tent(420, 430, false, 0.8)
+        + K({ who: 'boy2', x: 170, mood: 'shock', armL: 'mouth', armR: 'stop', look: 1 })
+        + noTool(440, 210, 1.0)
+        + bubble(20, 14, 300, 66, 110, 185, '我們忘了帶槌子！', 28),
+      () => bgCamp() + tent(150, 430, false, 0.6)
+        + K({ who: 'dad', x: 300, mood: 'effort', armL: 'press', armR: 'press', legs: 'wide' }) + stake(300, 424, 96)
+        + `<path d="M276 414 l-22 -8 M276 424 l-24 4 M324 414 l22 -8 M324 424 l24 4" ${LN(LINE, 4)}/>`
+        + bubble(20, 14, 290, 66, 240, 185, '沒關係，用手就好！', 26),
+      () => bgCamp() + tent(300, 400, true, 0.95)
+        + K({ who: 'boy2', x: 110, mood: 'joy', armL: 'up', armR: 'up' })
+        + K({ who: 'dad', x: 500, mood: 'proud', armL: 'hip', armR: 'hip' })
+        + bubble(14, 14, 220, 66, 60, 195, '爸爸好厲害！', 26)
+        + bubble(400, 14, 170, 66, 556, 200, '搭好了！', 28),
+    ],
+  },
+  {
+    id: 'duizheng', name: '對症下藥',
+    src: { ver: '康軒', grade: '五年級', term: '上學期', lesson: '第九課', title: '在挫折中成長' },
+    meaning: '先找出問題的原因，再用對的方法解決。',
+    example: ['醫生找出弟弟咳嗽的原因，再', '，弟弟很快就好了。'],
+    roles: ['弟弟', '媽媽', '醫生'],
+    hint: '「症」是病症；「下藥」是開藥。針對病症開藥。也可以用在生活中：找出問題的原因，再用對的方法解決。',
+    panels: [
+      () => bgHome()
+        + K({ who: 'boy', x: 190, mood: 'sick', armL: 'down', armR: 'mouth', look: 1 }) + coughCloud(290, 210, 0.9)
+        + K({ who: 'mom', x: 470, mood: 'nervous', armL: 'down', armR: 'give', flip: true })
+        + bubble(20, 14, 200, 66, 130, 190, '咳咳！咳咳咳！', 26, 'shout')
+        + bubble(226, 8, 190, 58, 420, 190, '怎麼一直咳嗽？', 24),
+      () => bgClinic()
+        + K({ who: 'boy', x: 190, mood: 'sick', armL: 'down', armR: 'down', look: 1 })
+        + K({ who: 'doctor', x: 420, mood: 'calm', armL: 'down', armR: 'give', flip: true })
+        + bubble(150, 10, 250, 60, 376, 185, '是喉嚨發炎了！', 26),
+      () => bgClinic() + `<rect x="40" y="150" width="380" height="16" rx="4" ${L('#b98552')}/>`
+        + bottle(100, 136, '#e98a8a', 'tummy', 'no') + bottle(230, 136, '#f2c46d', 'band', 'no') + bottle(360, 136, '#7fc4a0', 'cough', 'yes')
+        + K({ who: 'doctor', x: 470, mood: 'happy', armL: 'down', armR: 'point', flip: true, look: -1 })
+        + bubble(30, 220, 300, 66, 410, 260, '要吃止咳的藥。', 28),
+      () => bgHome()
+        + K({ who: 'boy', x: 200, mood: 'joy', armL: 'up', armR: 'up' })
+        + K({ who: 'mom', x: 450, mood: 'joy', armR: 'wave', flip: true })
+        + bubble(14, 14, 260, 66, 150, 190, '不咳了！好舒服！', 26)
+        + bubble(280, 100, 140, 58, 405, 195, '太好了！', 28),
+    ],
+  },
+  {
+    id: 'fulao', name: '扶老攜幼',
+    src: { ver: '康軒', grade: '五年級', term: '上學期', lesson: '第九課', title: '在挫折中成長' },
+    meaning: '扶著老人、牽著小孩，照顧老人和小孩。',
+    example: ['過馬路時，哥哥', '，一手扶著奶奶，一手牽著妹妹。'],
+    roles: ['哥哥', '奶奶', '妹妹'],
+    hint: '「扶」是攙扶；「攜」是牽著；「老」是老人；「幼」是小孩。',
+    panels: [
+      () => bgCross()
+        + K({ who: 'grandma', x: 170, y: 430, mood: 'nervous', armL: 'down', armR: 'down', cane: 'L', look: 1 })
+        + K({ who: 'sister', x: 320, y: 430, mood: 'nervous', armL: 'mouth', armR: 'down' })
+        + bubble(250, 14, 270, 66, 225, 185, '車子好多，好可怕……', 24),
+      () => bgCross() + speed(560, 250, -1)
+        + K({ who: 'boy2', name: '哥哥', x: 420, y: 430, mood: 'talk', legs: 'run', armL: 'wave', armR: 'down', look: -1 })
+        + K({ who: 'grandma', x: 130, y: 430, mood: 'happy', cane: 'L', look: 1 })
+        + bubble(150, 14, 300, 66, 362, 190, '我來幫忙！', 30),
+      () => bgCross()
+        + K({ who: 'grandma', x: 150, y: 430, mood: 'happy', armL: 'down', armR: 'link', cane: 'L', look: 1 })
+        + K({ who: 'boy2', name: '哥哥', x: 300, y: 430, mood: 'talk', armL: 'link', armR: 'link', legs: 'walk' })
+        + K({ who: 'sister', x: 430, y: 430, mood: 'happy', armL: 'link', armR: 'down', look: -1 })
+        + bubble(330, 14, 250, 66, 330, 150, '慢慢走喔！', 28),
+      () => bgCross()
+        + K({ who: 'grandma', x: 150, y: 430, mood: 'joy', armL: 'down', armR: 'wave', cane: 'L' })
+        + K({ who: 'boy2', name: '哥哥', x: 300, y: 430, mood: 'proud', armL: 'hip', armR: 'hip' })
+        + K({ who: 'sister', x: 450, y: 430, mood: 'joy', armL: 'up', armR: 'up' })
+        + bubble(14, 14, 190, 66, 100, 200, '謝謝你！', 28)
+        + bubble(370, 14, 216, 66, 450, 150, '哥哥好棒！', 28),
+    ],
+  },
+  {
+    id: 'yichu', name: '一觸即發',
+    src: { ver: '康軒', grade: '五年級', term: '上學期', lesson: '第九課', title: '在挫折中成長' },
+    meaning: '情況非常緊張，好像碰一下就會馬上爆發。',
+    example: ['兩個同學為了搶球吵了起來，氣氛', '，大家都很緊張。'],
+    roles: ['小明', '小華', '小美', '老師'],
+    hint: '「觸」是碰到；「即」是馬上；「發」是爆發。原本是說弓已經拉滿，一碰就射出去。',
+    panels: [
+      () => bgYard()
+        + K({ who: 'boy2', x: 200, mood: 'shout', armL: 'hold', armR: 'grab', look: 1 })
+        + K({ who: 'girl2', x: 400, mood: 'angry', armR: 'grab', flip: true })
+        + ball(300, 302, 30)
+        + bubble(14, 14, 280, 66, 140, 190, '是我先拿到的！', 26, 'shout'),
+      () => bgYard()
+        + K({ who: 'boy2', x: 170, mood: 'angry', armL: 'hip', armR: 'grab', look: 1 })
+        + K({ who: 'girl2', x: 430, mood: 'shout', armR: 'grab', armL: 'hip', flip: true })
+        + ball(300, 302, 30) + bolt(300, 190, 0.8) + sparks(300, 190)
+        + bubble(330, 14, 250, 66, 490, 190, '明明是我先！', 26, 'shout'),
+      () => bgYard()
+        + K({ who: 'boy2', x: 300, y: 372, s: 0.62, mood: 'angry', armR: 'grab', look: 1 })
+        + K({ who: 'girl2', x: 500, y: 372, s: 0.62, mood: 'angry', armR: 'grab', flip: true })
+        + bolt(400, 220, 0.6) + sparks(400, 220)
+        + K({ who: 'girl', x: 130, y: 430, s: 0.85, mood: 'nervous', armL: 'mouth', armR: 'down', look: 1 })
+        + bubble(14, 14, 256, 88, 190, 195, '怎麼辦？\n他們要吵起來了！', 24),
+      () => bgYard()
+        + K({ who: 'boy2', x: 100, mood: 'shock', armR: 'down', look: 1 })
+        + K({ who: 'girl2', x: 500, mood: 'shock', armR: 'down', flip: true })
+        + K({ who: 'teacher', x: 300, mood: 'talk', armL: 'stop', armR: 'stop', legs: 'walk' })
+        + ball(420, 430, 22)
+        + bubble(120, 8, 360, 88, 232, 180, '先停下來！\n我們輪流玩。', 28),
+    ],
+  },
+
+  // ---------------- 康軒 五上 第十一課 ----------------
+  {
+    id: 'jingtao', name: '驚濤駭浪',
+    src: { ver: '康軒', grade: '五年級', term: '上學期', lesson: '第十一課', title: '與達駭黑熊走入山林' },
+    meaning: '又大又可怕的海浪，也比喻非常危險的情況。',
+    example: ['我們搭的船在海上遇到', '，大家都緊緊抓住欄杆。'],
+    roles: ['小明', '爸爸'],
+    hint: '「濤」和「浪」都是大浪；「驚」和「駭」都是害怕。讓人害怕的大浪。',
+    panels: [
+      () => bgSea('calm')
+        + K({ who: 'boy2', x: 230, y: 410, mood: 'joy', armL: 'down', armR: 'wave' })
+        + K({ who: 'dad', x: 390, y: 410, mood: 'happy', armL: 'down', armR: 'point', flip: true, look: -1 })
+        + boat(300, 380, 1.2)
+        + bubble(20, 14, 200, 66, 175, 190, '出海囉！', 30),
+      () => bgSea('wind')
+        + K({ who: 'boy2', x: 230, y: 410, mood: 'nervous', armL: 'head', armR: 'down', look: 1 })
+        + K({ who: 'dad', x: 390, y: 410, mood: 'think', armL: 'down', armR: 'down', flip: true })
+        + boat(300, 380, 1.2)
+        + bubble(330, 14, 250, 66, 440, 175, '風怎麼變大了？', 26),
+      () => bgSea('storm') + bigWave(470, 300, 1.25, true) + bolt(110, 110, 0.7)
+        + `<g transform="rotate(-9 300 380)">`
+        + K({ who: 'boy2', x: 230, y: 410, mood: 'shock', armL: 'press', armR: 'press' })
+        + K({ who: 'dad', x: 390, y: 410, mood: 'shout', armL: 'press', armR: 'press', flip: true })
+        + boat(300, 380, 1.2) + `</g>`
+        + bubble(14, 14, 250, 66, 330, 190, '抓緊欄杆！', 30, 'shout'),
+      () => bgDock()
+        + K({ who: 'boy2', x: 200, mood: 'relief', armL: 'down', armR: 'down' })
+        + K({ who: 'dad', x: 420, mood: 'relief', armL: 'down', armR: 'hip', flip: true })
+        + bubble(14, 14, 250, 66, 150, 190, '終於上岸了……', 28)
+        + bubble(330, 14, 250, 66, 470, 120, '剛剛好可怕！', 28),
+    ],
+  },
+  {
+    id: 'qingguo', name: '傾國傾城',
+    src: { ver: '康軒', grade: '五年級', term: '上學期', lesson: '第十一課', title: '與達駭黑熊走入山林' },
+    meaning: '形容女子長得非常美麗，讓所有人都看呆了。',
+    example: ['話劇表演時，小美扮成公主，美得', '，全場都看呆了。'],
+    roles: ['小美', '小華', '小明', '老師'],
+    hint: '「傾」是倒下、為她著迷；「國」「城」是全國、全城的人。美到全國全城的人都為她著迷。',
+    panels: [
+      () => bgStage()
+        + K({ who: 'princess', x: 210, mood: 'nervous', armL: 'hold', armR: 'hold' })
+        + K({ who: 'girl2', x: 420, mood: 'joy', armL: 'down', armR: 'point', flip: true, look: -1 })
+        + bubble(14, 50, 220, 66, 160, 190, '我好緊張……', 28)
+        + bubble(330, 30, 250, 66, 450, 160, '你好漂亮喔！', 28),
+      () => bgStage(true)
+        + K({ who: 'princess', x: 300, y: 360, mood: 'proud', armL: 'wave', armR: 'hip' })
+        + audience(410, 7, true)
+        + sparkleP(200, 160) + sparkleP(410, 130) + sparkleP(430, 240)
+        + bubble(380, 30, 200, 66, 520, 360, '哇——！', 32),
+      () => bgHall() + audience(440, 6)
+        + K({ who: 'boy2', x: 170, mood: 'shock', armL: 'mouth', armR: 'down' }) + heart(240, 160, 1) + heart(110, 140, 0.8)
+        + K({ who: 'teacher', x: 430, mood: 'shock', armL: 'down', armR: 'mouth', flip: true }) + heart(500, 120, 0.9)
+        + bubble(14, 14, 230, 66, 130, 160, '好美……', 30)
+        + bubble(240, 14, 220, 66, 395, 160, '看呆了！', 30),
+      () => bgStage(true)
+        + K({ who: 'princess', x: 300, y: 360, mood: 'joy', armL: 'up', armR: 'up' })
+        + audience(410, 7) + clap(70, 360) + clap(240, 360) + clap(410, 360) + clap(560, 360)
+        + bubble(14, 14, 260, 66, 250, 190, '謝謝大家！', 30)
+        + bubble(400, 60, 180, 60, 470, 360, '啪啪啪！', 28, 'shout'),
+    ],
+  },
+  {
+    id: 'bubu', name: '步步為營',
+    src: { ver: '康軒', grade: '五年級', term: '上學期', lesson: '第十一課', title: '與達駭黑熊走入山林' },
+    meaning: '每走一步都很小心，先做好準備，不冒險。',
+    example: ['過溪的時候，小明', '，每踩一顆石頭都先試試看穩不穩。'],
+    roles: ['小明', '小華'],
+    hint: '「步步」是每一步；「為營」是紮營、做好防守。每前進一步就先做好準備。',
+    panels: [
+      () => bgStream() + stone(190, 362) + stone(280, 338) + stone(370, 318)
+        + K({ who: 'girl2', x: 470, y: 292, s: 0.55, mood: 'joy', armL: 'down', armR: 'wave', flip: true })
+        + K({ who: 'boy2', x: 130, y: 445, s: 0.75, mood: 'think', armL: 'down', armR: 'down', look: 1 })
+        + bubble(250, 10, 220, 62, 450, 150, '快過來呀！', 28),
+      () => bgStream() + stone(220, 362) + stone(300, 338) + stone(380, 318)
+        + K({ who: 'boy2', x: 120, y: 445, s: 0.75, mood: 'calm', armL: 'down', armR: 'give', look: 1 })
+        + stick(193, 352, 222, 362) + `<path d="M196 346 L 220 362" ${LN('#a6763f', 1)}/>`
+        + bubble(220, 14, 330, 66, 150, 200, '先試試看穩不穩。', 26),
+      () => bgStream() + stone(220, 362) + stone(310, 338, 70, true) + stone(330, 372) + stone(420, 330)
+        + shake(310, 312, 40) + okMark(310, 296, false) + okMark(360, 360, true)
+        + K({ who: 'boy2', x: 200, y: 364, s: 0.68, mood: 'think', armL: 'down', armR: 'point', look: 1 })
+        + bubble(250, 14, 320, 66, 240, 160, '這顆會晃，換那顆。', 26),
+      () => bgStream() + stone(220, 362) + stone(300, 338) + stone(380, 318)
+        + K({ who: 'boy2', x: 420, y: 294, s: 0.58, mood: 'joy', armL: 'up', armR: 'up' })
+        + K({ who: 'girl2', x: 520, y: 294, s: 0.58, mood: 'joy', armL: 'down', armR: 'wave', flip: true })
+        + bubble(30, 14, 290, 66, 400, 170, '安全過河了！', 30),
+    ],
+  },
+  {
+    id: 'yixiao', name: '一笑置之',
+    src: { ver: '康軒', grade: '五年級', term: '上學期', lesson: '第十一課', title: '與達駭黑熊走入山林' },
+    meaning: '笑一笑就放到一邊，不把事情放在心上。',
+    example: ['小華不小心撞倒積木，小明只是', '，還邀她一起重新蓋。'],
+    roles: ['小明', '小華'],
+    hint: '「置」是放；「之」是這件事。笑一笑，就把這件事放到一旁。',
+    panels: [
+      () => bgHome() + blocks(380, 420, 5)
+        + K({ who: 'boy2', x: 220, mood: 'proud', armL: 'hip', armR: 'point', look: 1 })
+        + bubble(330, 14, 250, 88, 300, 160, '我的城堡\n蓋好了！', 28),
+      () => bgHome() + fallingBlocks(270, 420) + speed(560, 260, -1)
+        + K({ who: 'girl2', x: 470, mood: 'shock', legs: 'run', armL: 'stop', armR: 'stop', look: -1 })
+        + bubble(20, 14, 200, 66, 420, 170, '啊！', 34, 'shout'),
+      () => bgHome() + blocks(300, 430, 5, true)
+        + K({ who: 'girl2', x: 450, mood: 'sad', armL: 'down', armR: 'down', flip: true, look: -1 })
+        + K({ who: 'boy2', x: 160, mood: 'joy', armL: 'hip', armR: 'wave', look: 1 })
+        + bubble(14, 14, 280, 66, 110, 190, '哈哈，沒關係！', 28)
+        + bubble(340, 14, 240, 66, 490, 180, '對不起……', 28),
+      () => bgHome() + blocks(300, 425, 3)
+        + K({ who: 'boy2', x: 160, mood: 'joy', armL: 'down', armR: 'give', look: 1 })
+        + K({ who: 'girl2', x: 440, mood: 'joy', armL: 'give', armR: 'down', flip: true, look: -1 })
+        + bubble(120, 14, 360, 66, 300, 180, '我們一起再蓋一次！', 28),
+    ],
+  },
+  {
+    id: 'ruhu', name: '如虎添翼',
+    src: { ver: '康軒', grade: '五年級', term: '上學期', lesson: '第十一課', title: '與達駭黑熊走入山林' },
+    meaning: '本來就很厲害，又得到幫助，變得更厲害。',
+    example: ['小華本來就跑得很快，穿上新跑鞋後更是', '。'],
+    roles: ['小華', '老師', '小明'],
+    hint: '「添」是加上；「翼」是翅膀。老虎本來就很兇猛，再加上翅膀，就更厲害了。',
+    panels: [
+      () => bgTrack() + speed(170, 300, 1)
+        + K({ who: 'girl2', x: 330, y: 420, mood: 'joy', legs: 'run', armL: 'down', armR: 'wave' }) + medal(330, 270)
+        + K({ who: 'boy2', x: 110, y: 400, s: 0.6, mood: 'nervous', legs: 'run' })
+        + bubble(360, 14, 220, 66, 360, 160, '我跑第一！', 28),
+      () => bgTrack()
+        + K({ who: 'teacher', x: 420, mood: 'happy', armL: 'down', armR: 'give', flip: true, look: -1 }) + shoeBox(318, 306)
+        + K({ who: 'girl2', x: 190, mood: 'shock', armL: 'down', armR: 'give', look: 1 })
+        + bubble(260, 6, 320, 60, 460, 110, '送你一雙新跑鞋！', 26),
+      () => bgTrack() + speed(150, 280, 1) + speed(150, 350, 1)
+        + K({ who: 'girl2', x: 330, y: 420, mood: 'joy', legs: 'run', armL: 'down', armR: 'down' })
+        + wings(287, 413, 1.25) + wings(350, 403, 1.25)
+        + bubble(360, 14, 220, 66, 370, 160, '哇！好輕！', 28),
+      () => bgTrack()
+        + K({ who: 'girl2', x: 220, mood: 'proud', armL: 'down', armR: 'up' }) + trophy(278, 212, 1)
+        + K({ who: 'boy2', x: 450, mood: 'joy', armL: 'up', armR: 'up', flip: true })
+        + bubble(330, 14, 250, 66, 460, 140, '你更厲害了！', 28),
+    ],
+  },
+  {
+    id: 'buyi', name: '不翼而飛',
+    src: { ver: '康軒', grade: '五年級', term: '上學期', lesson: '第十一課', title: '與達駭黑熊走入山林' },
+    meaning: '東西沒有翅膀卻飛走了，比喻東西突然不見了。',
+    example: ['弟弟才轉頭一下，桌上的橡皮擦就', '了。'],
+    roles: ['弟弟', '小美'],
+    hint: '「翼」是翅膀。沒有翅膀，卻好像飛走一樣，形容東西突然不見。',
+    panels: [
+      () => bgClass() + desk(300, 330) + eraser(340, 330)
+        + K({ who: 'boy', x: 200, mood: 'happy', armL: 'down', armR: 'point', look: 1 })
+        + bubble(330, 200, 250, 66, 350, 300, '橡皮擦放這裡。', 26),
+      () => bgClass() + desk(260, 330) + eraser(300, 330)
+        + K({ who: 'boy', x: 200, mood: 'happy', armL: 'down', armR: 'down', look: 1 })
+        + K({ who: 'girl', x: 470, mood: 'talk', armL: 'down', armR: 'point', flip: true, look: -1 })
+        + bubble(300, 14, 280, 66, 470, 160, '弟弟，你看窗外！', 26),
+      () => bgClass() + desk(300, 330) + eraser(340, 330, true) + qmark(340, 290, 0.9)
+        + K({ who: 'boy', x: 200, mood: 'shock', armL: 'down', armR: 'head' })
+        + bubble(330, 190, 250, 66, 270, 230, '咦？橡皮擦呢？', 26),
+      () => bgClass() + desk(300, 330)
+        + K({ who: 'boy', x: 170, mood: 'oops', armL: 'head', armR: 'down', look: -1 })
+        + K({ who: 'girl', x: 450, mood: 'think', armL: 'down', armR: 'mouth', flip: true })
+        + qmark(310, 230, 1) + qmark(560, 210, 0.8)
+        + bubble(14, 14, 300, 66, 140, 180, '到底跑去哪了？', 28),
+    ],
+  },
+];
+
+</script>
+<script>
+// ================= 舞台縮放 =================
+const stage = document.getElementById('stage');
+function fit() { const s = Math.min(innerWidth / 1280, innerHeight / 720); stage.style.transform = `scale(${s})`; }
+addEventListener('resize', fit); fit();
+
+// ================= 顏色（依今天的順序配色）=================
+const PAL = [
+  { tint: '#fde3cc', dark: '#a84e12' }, { tint: '#d9e9fa', dark: '#255d96' }, { tint: '#fbd9e1', dark: '#9e3550' },
+  { tint: '#d6f0df', dark: '#2b6b45' }, { tint: '#e7defa', dark: '#5e40a0' }, { tint: '#fbeec2', dark: '#8a5f0a' },
+  { tint: '#d3f0ee', dark: '#1f6b68' }, { tint: '#f0e2d6', dark: '#7a4a2a' },
+];
+
+// ================= 聲音（全部用程式合成，不需網路）=================
+let AC = null, sfxOn = true, bgmOn = true, bgmTimer = null, bgmGain = null;
+function ac() { if (!AC) { AC = new (window.AudioContext || window.webkitAudioContext)(); } if (AC.state === 'suspended') AC.resume(); return AC; }
+function tone(f, t0, dur, type = 'sine', vol = 0.18, dest) {
+  const a = ac(), o = a.createOscillator(), g = a.createGain();
+  o.type = type; o.frequency.setValueAtTime(f, a.currentTime + t0);
+  g.gain.setValueAtTime(0.0001, a.currentTime + t0);
+  g.gain.exponentialRampToValueAtTime(vol, a.currentTime + t0 + 0.015);
+  g.gain.exponentialRampToValueAtTime(0.0001, a.currentTime + t0 + dur);
+  o.connect(g).connect(dest || a.destination); o.start(a.currentTime + t0); o.stop(a.currentTime + t0 + dur + 0.05);
+  return o;
+}
+function noise(t0, dur, vol = 0.2, f0 = 400, f1 = 3000) {
+  const a = ac(), n = a.sampleRate * dur, buf = a.createBuffer(1, n, a.sampleRate), d = buf.getChannelData(0);
+  for (let i = 0; i < n; i++) d[i] = Math.random() * 2 - 1;
+  const s = a.createBufferSource(), bp = a.createBiquadFilter(), g = a.createGain();
+  s.buffer = buf; bp.type = 'bandpass'; bp.Q.value = 1.2;
+  bp.frequency.setValueAtTime(f0, a.currentTime + t0); bp.frequency.exponentialRampToValueAtTime(f1, a.currentTime + t0 + dur);
+  g.gain.setValueAtTime(vol, a.currentTime + t0); g.gain.exponentialRampToValueAtTime(0.0001, a.currentTime + t0 + dur);
+  s.connect(bp).connect(g).connect(a.destination); s.start(a.currentTime + t0);
+}
+const SFX = {
+  pick:    () => { tone(660, 0, .09, 'triangle', .2); tone(990, .06, .12, 'triangle', .18); },             // 勾選成語
+  unpick:  () => { tone(660, 0, .09, 'triangle', .18); tone(440, .06, .12, 'triangle', .16); },           // 取消勾選
+  click:   () => tone(880, 0, .06, 'square', .06),                                                          // 一般按鈕
+  start:   () => [523, 659, 784, 1047].forEach((f, i) => tone(f, i * .11, .28, 'triangle', .22)),          // 開始上課
+  page:    () => noise(0, .28, .25, 300, 2500),                                                             // 換頁
+  right:   () => { [523, 659, 784, 1047, 1319].forEach((f, i) => tone(f, i * .08, .3, 'triangle', .22)); [2093, 2637].forEach((f, i) => tone(f, .45 + i * .07, .25, 'sine', .08)); }, // 答對
+  wrong:   () => { tone(196, 0, .18, 'square', .12); tone(164, .2, .28, 'square', .12); },                // 答錯
+  reveal:  () => { tone(1047, 0, .35, 'sine', .16); tone(1568, .09, .45, 'sine', .12); },                  // 翻開意思/例句
+  zoomIn:  () => { tone(500, 0, .12, 'sine', .15); tone(750, .05, .15, 'sine', .12); },                    // 放大漫畫
+  zoomOut: () => { tone(750, 0, .12, 'sine', .12); tone(500, .05, .15, 'sine', .1); },                     // 關閉放大
+  flip:    () => { noise(0, .12, .18, 1500, 600); tone(1200, .08, .1, 'triangle', .12); },                // 翻複習卡
+  hint:    () => tone(784, 0, .2, 'sine', .14),                                                             // 字義提示
+  finish:  () => [523, 659, 784, 659, 784, 1047].forEach((f, i) => tone(f, i * .14, .35, 'triangle', .2)), // 上完了
+};
+function play(name) { if (sfxOn) try { SFX[name](); } catch (e) {} }
+
+// 背景音樂：輕快的五聲音階小循環
+const MEL = [392, 440, 523, 440, 587, 523, 440, 392, 330, 392, 440, 392, 330, 294, 330, 392];
+const BASS = [131, 131, 175, 175, 147, 147, 196, 196];
+let step = 0;
+function bgmStart() {
+  if (bgmTimer || !bgmOn) return;
+  const a = ac(); bgmGain = a.createGain(); bgmGain.gain.value = 0.35; bgmGain.connect(a.destination);
+  step = 0;
+  bgmTimer = setInterval(() => {
+    if (step % 2 === 0) tone(MEL[(step / 2) % MEL.length], 0, .42, 'triangle', .05, bgmGain);
+    if (step % 4 === 0) tone(BASS[(step / 4) % BASS.length], 0, .8, 'sine', .07, bgmGain);
+    step++;
+  }, 230);
+}
+function bgmStop() { clearInterval(bgmTimer); bgmTimer = null; if (bgmGain) { try { bgmGain.disconnect(); } catch (e) {} } }
+function syncToggles() {
+  document.querySelectorAll('.bgmBtn').forEach(b => b.textContent = bgmOn ? '🎵 音樂：開' : '🎵 音樂：關');
+  document.querySelectorAll('.sfxBtn').forEach(b => b.textContent = sfxOn ? '🔊 音效：開' : '🔇 音效：關');
+}
+document.querySelectorAll('.bgmBtn').forEach(b => b.onclick = () => { bgmOn = !bgmOn; if (bgmOn) bgmStart(); else bgmStop(); syncToggles(); play('click'); });
+document.querySelectorAll('.sfxBtn').forEach(b => b.onclick = () => { sfxOn = !sfxOn; syncToggles(); play('click'); });
+
+// ================= 成語庫畫面 =================
+const BYID = Object.fromEntries(LIBRARY.map(x => [x.id, x]));
+let today = [];
+try { today = JSON.parse(localStorage.getItem('idiomKitToday') || '[]').filter(id => BYID[id]); } catch (e) { today = []; }
+function save() { try { localStorage.setItem('idiomKitToday', JSON.stringify(today)); } catch (e) {} }
+
+// ---- 選課：版本 → 年級＋學期 → 第幾課（像生字賓果）----
+const VERS = ['康軒', '翰林', '南一'];
+const GRADES = ['一年級', '二年級', '三年級', '四年級', '五年級', '六年級'];
+const TERMS = ['上學期', '下學期'];
+const CN = '一二三四五六七八九十';
+function lessonNo(t) { const m = String(t).match(/第(.+)課/); if (!m) return 99; const x = m[1]; if (/^\d+$/.test(x)) return +x; if (x.length === 1) return CN.indexOf(x) + 1; if (x[0] === '十') return 10 + (CN.indexOf(x[1]) + 1); if (x.length === 2 && x[1] === '十') return (CN.indexOf(x[0]) + 1) * 10; return (CN.indexOf(x[0]) + 1) * 10 + (CN.indexOf(x[2]) + 1); }
+const has = (f) => LIBRARY.some(it => Object.entries(f).every(([k, v]) => it.src[k] === v));
+let pick = { ver: null, grade: null, term: null, lesson: null };
+try { pick = Object.assign(pick, JSON.parse(localStorage.getItem('idiomKitPick') || '{}')); } catch (e) {}
+if (!pick.ver) { const f = LIBRARY[0] && LIBRARY[0].src; if (f) pick = { ver: f.ver, grade: f.grade, term: f.term }; }
+function savePick() { try { localStorage.setItem('idiomKitPick', JSON.stringify(pick)); } catch (e) {} }
+function lessonsNow() {
+  const g = [];
+  for (const it of LIBRARY) {
+    if (it.src.ver !== pick.ver || it.src.grade !== pick.grade || it.src.term !== pick.term) continue;
+    let grp = g.find(x => x.lesson === it.src.lesson);
+    if (!grp) { grp = { lesson: it.src.lesson, title: it.src.title, items: [] }; g.push(grp); }
+    grp.items.push(it);
+  }
+  return g.sort((a, b) => lessonNo(a.lesson) - lessonNo(b.lesson));
+}
+function drawLib() {
+  const lib = document.getElementById('lib');
+  const gradesOf = v => GRADES.filter(gr => has({ ver: v, grade: gr })).join('、');
+  let h = '<div class="step"><span class="sn">1</span>選版本</div><div class="vers">'
+    + VERS.map(v => `<button class="ver ${pick.ver === v ? 'on' : ''}" data-v="${v}"><b>${v}版</b><small>${gradesOf(v) || '還沒有成語'}</small></button>`).join('') + '</div>';
+  if (pick.ver && !has({ ver: pick.ver })) h += `<div class="emptyL">${pick.ver}版還沒有成語。<br>按右上角「➕ 怎麼新增成語？」看新增的方法。</div>`;
+  else if (pick.ver) {
+    h += '<div class="step"><span class="sn">2</span>選年級和學期</div><div class="gt">'
+      + GRADES.map(gr => `<button class="gbtn ${pick.grade === gr ? 'on' : ''} ${has({ ver: pick.ver, grade: gr }) ? '' : 'none'}" data-g="${gr}">${gr}</button>`).join('')
+      + '<span class="sep"></span>'
+      + TERMS.map(t => `<button class="gbtn ${pick.term === t ? 'on' : ''} ${pick.grade && !has({ ver: pick.ver, grade: pick.grade, term: t }) ? 'none' : ''}" data-t="${t}">${t}</button>`).join('') + '</div>';
+  }
+  if (pick.ver && pick.grade && pick.term && has({ ver: pick.ver })) {
+    const ls = lessonsNow();
+    h += `<div class="step"><span class="sn">3</span>選課次<small>${pick.ver}版｜${pick.grade}${pick.term}</small></div>`;
+    if (!ls.length) h += '<div class="emptyL">這個年級學期還沒有成語。<br>按右上角「➕ 怎麼新增成語？」看新增的方法。</div>';
+    else {
+      if (!ls.some(g => g.lesson === pick.lesson)) pick.lesson = ls[ls.length - 1].lesson;
+      h += '<div class="ltabs">' + ls.map(g => { const n = g.items.filter(it => today.includes(it.id)).length; return `<button class="ltab ${g.lesson === pick.lesson ? 'on' : ''}" data-l="${g.lesson}"><b>${g.lesson}</b><small>${g.title ? '〈' + g.title + '〉' : ''}</small>${n ? `<span class="badge">已選 ${n}</span>` : ''}</button>`; }).join('') + '</div>';
+      const grp = ls.find(g => g.lesson === pick.lesson);
+      const allSel = grp.items.every(it => today.includes(it.id));
+      h += `<div class="lesson"><div class="lhead"><span class="sn">4</span><span class="src">勾選成語</span><span class="lcnt">${grp.lesson}・${grp.items.length} 個成語</span><button class="all" data-l="${grp.lesson}">${allSel ? '取消全選' : '整課全選'}</button></div><div class="chips">`;
+      for (const it of grp.items) h += `<button class="chip ${today.includes(it.id) ? 'sel' : ''}" data-id="${it.id}">${it.name}</button>`;
+      h += '</div></div>';
+    }
+  }
+  lib.innerHTML = h;
+  lib.querySelectorAll('.ver').forEach(b => b.onclick = () => { pick.ver = b.dataset.v; if (!has({ ver: pick.ver, grade: pick.grade, term: pick.term })) { const f = LIBRARY.find(it => it.src.ver === pick.ver); pick.grade = f ? f.src.grade : null; pick.term = f ? f.src.term : null; } savePick(); play('click'); drawLib(); });
+  lib.querySelectorAll('.gbtn[data-g]').forEach(b => b.onclick = () => { pick.grade = b.dataset.g; if (!pick.term || !has({ ver: pick.ver, grade: pick.grade, term: pick.term })) { const f = LIBRARY.find(it => it.src.ver === pick.ver && it.src.grade === pick.grade); pick.term = f ? f.src.term : (pick.term || '上學期'); } savePick(); play('click'); drawLib(); });
+  lib.querySelectorAll('.gbtn[data-t]').forEach(b => b.onclick = () => { pick.term = b.dataset.t; savePick(); play('click'); drawLib(); });
+  lib.querySelectorAll('.chip').forEach(b => b.onclick = () => {
+    const id = b.dataset.id;
+    if (today.includes(id)) { today = today.filter(x => x !== id); play('unpick'); } else { today.push(id); play('pick'); }
+    save(); drawLib();
+  });
+  lib.querySelectorAll('.ltab').forEach(b => b.onclick = () => { pick.lesson = b.dataset.l; savePick(); play('click'); drawLib(); });
+  const gs = lessonsNow();
+  lib.querySelectorAll('.all').forEach(b => b.onclick = () => {
+    const grp = gs.find(g => g.lesson === b.dataset.l);
+    const allSel = grp.items.every(it => today.includes(it.id));
+    if (allSel) { today = today.filter(id => !grp.items.some(it => it.id === id)); play('unpick'); }
+    else { grp.items.forEach(it => { if (!today.includes(it.id)) today.push(it.id); }); play('pick'); }
+    save(); drawLib();
+  });
+  const tl = document.getElementById('todayList');
+  tl.innerHTML = today.length ? today.map((id, i) => `<div class="t" style="background:${PAL[i % PAL.length].tint};color:${PAL[i % PAL.length].dark}">${i + 1}. ${BYID[id].name}</div>`).join('')
+    : '<div class="empty">還沒有選成語。<br>點左邊的成語，或按「整課全選」。</div>';
+  document.getElementById('cnt').textContent = today.length;
+  document.getElementById('startBtn').disabled = today.length === 0;
+}
+const addDlg = document.getElementById('addDlg');
+document.getElementById('addBtn').onclick = () => { addDlg.classList.add('on'); play('zoomIn'); };
+document.getElementById('closeDlg').onclick = () => { addDlg.classList.remove('on'); play('zoomOut'); };
+document.getElementById('copyTpl').onclick = async e => {
+  const t = document.getElementById('addTpl'), btn = e.currentTarget;
+  try { await navigator.clipboard.writeText(t.value); btn.textContent = '✔ 已複製'; play('right'); }
+  catch (err) { t.focus(); t.select(); btn.textContent = '請按 Ctrl＋C 複製'; play('click'); }
+  setTimeout(() => btn.textContent = '📋 複製這段文字', 2000);
+};
+document.getElementById('clearBtn').onclick = () => { today = []; save(); drawLib(); play('unpick'); };
+document.getElementById('startBtn').onclick = () => { if (!today.length) return; ac(); play('start'); bgmStart(); startLesson(); };
+
+// ================= 漫畫產生 =================
+const G = 20, M = 20;
+let clipN = 0;
+function comicSvg(item) {
+  const W = M * 2 + PW * 2 + G, H = M * 2 + PH * 2 + G;
+  let o = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="${item.name}的四格漫畫"><rect width="${W}" height="${H}" rx="24" fill="#e9dcc4"/>`;
+  item.panels.forEach((fn, i) => {
+    const x = M + (i % 2) * (PW + G), y = M + Math.floor(i / 2) * (PH + G), cid = 'cl' + (++clipN);
+    o += `<g class="panel" data-p="${i}" transform="translate(${x} ${y})"><defs><clipPath id="${cid}"><rect width="${PW}" height="${PH}" rx="16"/></clipPath></defs><g clip-path="url(#${cid})">${fn()}</g><rect width="${PW}" height="${PH}" rx="16" fill="none" stroke="#3b2a22" stroke-width="6"/><circle cx="30" cy="${PH - 30}" r="21" fill="#3b2a22"/><text x="30" y="${PH - 20}" text-anchor="middle" font-size="26" font-weight="900" fill="#fff" font-family="${FONT}">${i + 1}</text></g>`;
+  });
+  return o + '</svg>';
+}
+function panelSvg(item, i) {
+  const cid = 'cl' + (++clipN);
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${PW} ${PH}"><defs><clipPath id="${cid}"><rect width="${PW}" height="${PH}" rx="16"/></clipPath></defs><g clip-path="url(#${cid})">${item.panels[i]()}</g><rect width="${PW}" height="${PH}" rx="16" fill="none" stroke="#3b2a22" stroke-width="6"/><circle cx="30" cy="${PH - 30}" r="21" fill="#3b2a22"/><text x="30" y="${PH - 20}" text-anchor="middle" font-size="26" font-weight="900" fill="#fff" font-family="${FONT}">${i + 1}</text></svg>`;
+}
+
+// ================= 上課流程 =================
+let pages = [], pi = 0, solved = {};
+function startLesson() {
+  pages = [];
+  shuffledOrder(today.length).forEach((i, k) => { pages.push({ t: 'comic', i, k }); pages.push({ t: 'answer', i, k }); });
+  pages.push({ t: 'review' });
+  pi = 0; solved = {};
+  show('lesson'); render();
+}
+// 漫畫出現的順序：隨機，而且每個成語都不在它上排的同一個位置
+function shuffledOrder(n) {
+  const idx = [...Array(n).keys()];
+  if (n < 2) return idx;
+  for (let tries = 0; tries < 200; tries++) {
+    for (let j = n - 1; j > 0; j--) { const r = Math.floor(Math.random() * (j + 1)); [idx[j], idx[r]] = [idx[r], idx[j]]; }
+    if (idx.every((v, k) => v !== k)) return idx;
+  }
+  return idx.map((_, k) => (k + 1) % n);
+}
+function show(id) { document.querySelectorAll('.screen').forEach(s => s.classList.toggle('on', s.id === id)); }
+function cur() { return pages[pi]; }
+function itemAt(i) { return BYID[today[i]]; }
+
+function drawRow() {
+  const p = cur(), row = document.getElementById('row');
+  row.innerHTML = today.map((id, i) => {
+    const c = PAL[i % PAL.length];
+    let cls = 'pill';
+    if (p.t === 'comic' && !solved[p.i]) cls += ' click';
+    if (p.t === 'answer') cls += i === p.i ? ' cur' : ' dim';
+    if (p.t === 'comic' && solved[p.i] && i === p.i) cls += ' right';
+    return `<button class="${cls}" data-i="${i}" style="background:${c.tint};color:${c.dark}">${BYID[id].name}</button>`;
+  }).join('');
+  row.querySelectorAll('.pill').forEach(b => b.onclick = () => guess(+b.dataset.i, b));
+}
+
+function render() {
+  const p = cur(), body = document.getElementById('body');
+  drawRow();
+  if (p.t === 'comic') {
+    const it = itemAt(p.i);
+    body.innerHTML = `<div class="comic" id="comicBox">${comicSvg(it)}</div>
+      <div class="rp">
+        <div class="card"><h4><span class="num">1</span>照著漫畫演一演</h4>
+          <p>先分配角色，照對話框的台詞演出來。點漫畫的格子可以放大。</p>
+          <div class="roles">${it.roles.map(r => `<span class="role">${r}</span>`).join('')}</div></div>
+        <div class="card"><h4><span class="num">2</span>演完猜一猜</h4>
+          <p>這個漫畫在說哪一個成語？<br>點<b>上面</b>的成語來回答！</p>
+          <div id="fb">${solved[p.i] ? '<span style="color:#2e8b57">答對了！按「下一頁」看解答</span>' : ''}</div></div>
+      </div>`;
+    hookComic(it);
+  } else if (p.t === 'answer') {
+    const it = itemAt(p.i), c = PAL[p.i % PAL.length];
+    const [a, b] = it.example;
+    body.innerHTML = `<div class="comic" id="comicBox">${comicSvg(it)}</div>
+      <div class="rp" style="gap:12px">
+        <div class="ans-title" style="color:${c.dark}">${it.name}</div>
+        <div class="reveal hide" id="rv1"><span class="lab" style="background:${c.tint};color:${c.dark}">意思</span><div class="txt">${it.meaning}</div><div class="cover">👆 點一下看「意思」</div></div>
+        <div class="reveal hide" id="rv2"><span class="lab" style="background:${c.tint};color:${c.dark}">例句</span><div class="txt" style="font-size:27px">${a}<span style="color:${c.dark};text-decoration:underline;text-underline-offset:6px">${it.name}</span>${b}</div><div class="cover">👆 點一下看「例句」</div></div>
+        <button class="hintbtn" id="hintBtn">💡 字義小提示</button><div id="hint">${it.hint || ''}</div>
+      </div>`;
+    hookComic(it);
+    ['rv1', 'rv2'].forEach(id => document.getElementById(id).onclick = e => { const el = e.currentTarget; if (el.classList.contains('hide')) { el.classList.remove('hide'); play('reveal'); } });
+    document.getElementById('hintBtn').onclick = () => { const h = document.getElementById('hint'); h.style.display = h.style.display === 'block' ? 'none' : 'block'; play('hint'); };
+  } else {
+    body.innerHTML = `<div class="rhead">一起複習<small>點卡片翻開意思</small></div><button class="rall" id="rall">全部翻開</button>
+      <div class="rgrid" style="grid-template-columns:repeat(${today.length <= 4 ? 2 : 3},1fr)">${today.map((id, i) => `<div class="rcard" data-i="${i}" style="background:${PAL[i % PAL.length].tint}"><div class="n" style="color:${PAL[i % PAL.length].dark}">${BYID[id].name}</div><div class="m">${BYID[id].meaning}</div><div class="tap">👆 點我翻開</div></div>`).join('')}</div>`;
+    body.querySelectorAll('.rcard').forEach(c => c.onclick = () => { c.classList.toggle('open'); play('flip'); });
+    document.getElementById('rall').onclick = () => { body.querySelectorAll('.rcard').forEach(c => c.classList.add('open')); play('reveal'); };
+  }
+  const last = pi === pages.length - 1;
+  document.getElementById('pageInfo').textContent = p.t === 'review' ? '統整複習' : `第 ${p.k + 1}／${today.length} 個成語　${p.t === 'comic' ? '演一演・猜一猜' : '看解答'}`;
+  document.getElementById('prevBtn').disabled = pi === 0;
+  document.getElementById('nextBtn').textContent = last ? '上完了 🎉' : '下一頁 ▶';
+}
+
+function hookComic(it) {
+  document.querySelectorAll('#comicBox .panel').forEach(g => g.addEventListener('click', e => { e.stopPropagation(); openZoom(it, +g.dataset.p); }));
+}
+const zoom = document.getElementById('zoom');
+let zoomState = null;
+function openZoom(it, i) {
+  zoomState = { it, i };
+  zoom.innerHTML = panelSvg(it, i) + `<div class="zt">第 ${i + 1} 格｜點畫面關閉，← → 換格</div>`;
+  zoom.classList.add('on'); play('zoomIn');
+}
+function closeZoom() { zoom.classList.remove('on'); zoomState = null; play('zoomOut'); }
+zoom.onclick = closeZoom;
+
+function guess(i, btn) {
+  const p = cur();
+  if (p.t !== 'comic' || solved[p.i]) return;
+  const fb = document.getElementById('fb');
+  if (i === p.i) {
+    solved[p.i] = true; play('right'); celebrate();
+    btn.classList.add('right');
+    fb.innerHTML = '<span style="color:#2e8b57">答對了！</span>';
+    setTimeout(() => { if (cur() === p) go(1); }, 1600);
+  } else {
+    play('wrong');
+    btn.classList.remove('wrong'); void btn.offsetWidth; btn.classList.add('wrong');
+    fb.innerHTML = '<span style="color:#d64545">再想想看！漫畫裡發生了什麼事？</span>';
+  }
+}
+function celebrate() {
+  const c = document.getElementById('cele');
+  let h = '<div class="msg">答對了！</div>';
+  const cols = ['#f3b23c', '#e25c4b', '#2f6fb0', '#2e8b57', '#9b7bd8', '#e0679a'];
+  for (let k = 0; k < 40; k++) h += `<div class="conf" style="left:${Math.random() * 1260}px;top:${-Math.random() * 120}px;background:${cols[k % cols.length]};animation-delay:${Math.random() * .4}s"></div>`;
+  c.innerHTML = h; c.classList.add('on');
+  setTimeout(() => c.classList.remove('on'), 1500);
+}
+function go(d) {
+  if (zoomState) closeZoom();
+  const n = pi + d;
+  if (n < 0) return;
+  if (n >= pages.length) { play('finish'); celebrateEnd(); return; }
+  pi = n; play('page'); render();
+}
+function celebrateEnd() {
+  const c = document.getElementById('cele');
+  c.innerHTML = '<div class="msg" style="font-size:90px">今天的成語上完了！</div>'; c.classList.add('on');
+  setTimeout(() => { c.classList.remove('on'); bgmStop(); show('setup'); drawLib(); }, 2200);
+}
+document.getElementById('nextBtn').onclick = () => go(1);
+document.getElementById('prevBtn').onclick = () => go(-1);
+document.getElementById('homeBtn').onclick = () => { play('click'); bgmStop(); show('setup'); drawLib(); };
+
+addEventListener('keydown', e => {
+  if (!document.getElementById('lesson').classList.contains('on')) return;
+  if (zoomState) {
+    if (e.key === 'Escape') closeZoom();
+    if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { const i = (zoomState.i + (e.key === 'ArrowRight' ? 1 : 3)) % 4; openZoom(zoomState.it, i); }
+    return;
+  }
+  if (e.key === 'ArrowRight' || e.key === 'PageDown') go(1);
+  if (e.key === 'ArrowLeft' || e.key === 'PageUp') go(-1);
+  if (e.key === ' ') {
+    e.preventDefault();
+    const hid = document.querySelector('.reveal.hide');
+    if (hid) hid.click(); else go(1);
+  }
+});
+
+syncToggles(); drawLib();
+// 版本更新時保留上課進度
+{
+  const h = window.claude && window.claude.hot;
+  if (h) {
+    h.snapshot(() => ({ today, pi, solved, pages, inLesson: document.getElementById('lesson').classList.contains('on') }));
+    h.ready(d => { if (d && d.inLesson && Array.isArray(d.today) && d.today.every(id => BYID[id])) { today = d.today; startLesson(); if (Array.isArray(d.pages) && d.pages.length === pages.length) pages = d.pages; pi = Math.min(d.pi | 0, pages.length - 1); solved = d.solved || {}; render(); } });
+  }
+}
+</script>
+</body>
+</html>
